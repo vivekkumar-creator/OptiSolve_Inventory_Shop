@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiSolve - Transactions</title>
+    <link rel="stylesheet" href="dashboard-styles.css">
+</head>
+<body>
+    <nav class="navbar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 1rem 0;">
+        <div class="nav-container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center;">
+            <div class="nav-brand">
+                <h1 style="color: white; font-size: 1.5rem; margin: 0;">📊 OptiSolve</h1>
+                <p style="color: rgba(255,255,255,0.8); font-size: 0.85rem; margin: 0;">Transactions</p>
+            </div>
+            <div class="nav-links" style="display: flex; gap: 1rem;">
+                <a href="overview.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">🏠 Home</a>
+                <a id="navAdminLink" href="admin.html" style="display:none; color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">🛡️ Admin</a>
+                <a href="masters.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">📚 Masters</a>
+                <a href="billing.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">💰 Billing</a>
+                <a href="optimize.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">📈 Optimize Inventory</a>
+                <a href="dashboard.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">📊 Daily Dashboard</a>
+                <a href="transactions.html" style="color: white; background: rgba(255,255,255,0.2); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; font-weight: 600;">🧾 Transactions</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>🧾 Billing & Transactions</h1>
+                <div class="header-actions">
+                    <button id="refreshBtn" class="btn btn-secondary">🔄 Refresh</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-grid">
+            <div class="left-column">
+                <section class="section">
+                    <h2>⚡ Quick Actions</h2>
+                    <div class="quick-actions">
+                        <button class="btn btn-primary" onclick="showSaleModal()">📤 Record Sale (Bill)</button>
+                        <button class="btn btn-primary" onclick="showPurchaseModal()">📥 Record Purchase</button>
+                    </div>
+                </section>
+            </div>
+
+            <div class="right-column">
+                <section class="section">
+                    <h2>📊 Recent Activity (7 days)</h2>
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="showTab('sales', this)">Sales</button>
+                        <button class="tab-btn" onclick="showTab('purchases', this)">Purchases</button>
+                    </div>
+                    <div class="tab-content">
+                        <div id="salesTab" class="tab-pane active">
+                            <div class="activity-list" id="salesList">
+                                <p class="no-data">No recent sales</p>
+                            </div>
+                        </div>
+                        <div id="purchasesTab" class="tab-pane">
+                            <div class="activity-list" id="purchasesList">
+                                <p class="no-data">No recent purchases</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <div id="saleModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSaleModal()">&times;</span>
+            <h2>📤 Record Sale</h2>
+            <form id="saleForm">
+                <div class="form-group">
+                    <label>Item Name:</label>
+                    <select id="saleItemName" required>
+                        <option value="">Select Item...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Quantity:</label>
+                    <input type="number" id="saleQuantity" min="0.01" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Unit Price (₹):</label>
+                    <input type="number" id="saleUnitPrice" min="0.01" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Sale Date:</label>
+                    <input type="date" id="saleDate" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Record Sale</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="purchaseModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePurchaseModal()">&times;</span>
+            <h2>📥 Record Purchase</h2>
+            <form id="purchaseForm">
+                <div class="form-group">
+                    <label>Item Name:</label>
+                    <select id="purchaseItemName" required>
+                        <option value="">Select Item...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Quantity:</label>
+                    <input type="number" id="purchaseQuantity" min="0.01" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Unit Cost (₹):</label>
+                    <input type="number" id="purchaseUnitCost" min="0.01" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Supplier (Optional):</label>
+                    <input type="text" id="purchaseSupplier">
+                </div>
+                <div class="form-group">
+                    <label>Purchase Date:</label>
+                    <input type="date" id="purchaseDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Expiry Date (Optional):</label>
+                    <input type="date" id="purchaseExpiry">
+                </div>
+                <button type="submit" class="btn btn-primary">Record Purchase</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="auth-guard.js"></script>
+    <script src="transactions.js"></script>
+</body>
+</html>

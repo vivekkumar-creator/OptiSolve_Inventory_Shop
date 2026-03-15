@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiSolve - AI-Powered Inventory Optimization</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>📊 OptiSolve</h1>
+                <p class="tagline">AI-Powered Inventory Optimization</p>
+            </div>
+            <div class="nav-links" id="navLinks" style="display:none;">
+                <a href="index.html" class="nav-link active">🏠 Home</a>
+                <a href="admin.html" class="nav-link" id="navAdminLink" style="display:none;">🛡️ Admin</a>
+                <a href="optimize.html" class="nav-link">📈 Optimize Inventory</a>
+                <a href="dashboard.html" class="nav-link">📊 Daily Dashboard</a>
+                <a href="transactions.html" class="nav-link">🧾 Transactions</a>
+            </div>
+            <!-- Auth buttons shown when logged out -->
+            <div class="nav-auth" id="navAuthButtons">
+                <button class="btn-nav-login" id="navLoginBtn" type="button">Login</button>
+                <button class="btn-nav-signup" id="navSignupBtn" type="button">Sign Up</button>
+            </div>
+            <!-- User panel shown when logged in -->
+            <div class="nav-user-panel" id="navUserPanel" style="display:none;">
+                <span class="nav-user-name" id="navUserName"></span>
+                <button class="btn-nav-logout" id="navLogoutBtn" type="button">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Auth Modal Overlay -->
+    <div id="authModal" class="auth-modal-overlay" style="display:none;" role="dialog" aria-modal="true" aria-label="Login or Sign Up">
+        <div class="auth-modal-box">
+            <button class="auth-modal-close" id="authModalClose" type="button" aria-label="Close">&times;</button>
+            <div class="auth-header">
+                <h2>Welcome to OptiSolve</h2>
+                <p>Login or create your account to securely manage inventory and sales.</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button id="loginTabBtn" class="auth-tab active" type="button">Login</button>
+                <button id="signupTabBtn" class="auth-tab" type="button">Sign Up</button>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <div class="auth-field">
+                    <label for="loginEmail">Email</label>
+                    <input id="loginEmail" type="email" required autocomplete="email" placeholder="you@shop.com">
+                </div>
+                <div class="auth-field">
+                    <label for="loginPassword">Password</label>
+                    <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn-primary auth-submit">🔐 Login</button>
+            </form>
+
+            <form id="signupForm" class="auth-form" style="display:none;">
+                <div class="auth-grid">
+                    <div class="auth-field">
+                        <label for="signupName">Full Name</label>
+                        <input id="signupName" type="text" required placeholder="Shop Owner Name">
+                    </div>
+                    <div class="auth-field">
+                        <label for="signupBusiness">Business Name</label>
+                        <input id="signupBusiness" type="text" placeholder="ABC Medical Store">
+                    </div>
+                </div>
+                <div class="auth-field">
+                    <label for="signupEmail">Email</label>
+                    <input id="signupEmail" type="email" required autocomplete="email" placeholder="you@shop.com">
+                </div>
+                <div class="auth-grid">
+                    <div class="auth-field">
+                        <label for="signupPassword">Password</label>
+                        <input id="signupPassword" type="password" required autocomplete="new-password" placeholder="Minimum 8 characters">
+                    </div>
+                    <div class="auth-field">
+                        <label for="signupPasswordConfirm">Confirm Password</label>
+                        <input id="signupPasswordConfirm" type="password" required autocomplete="new-password" placeholder="Re-enter password">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary auth-submit">✅ Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1>Transform Your Inventory Management</h1>
+            <p class="subtitle">AI-Powered Optimization for Maximum Efficiency</p>
+            <p class="hero-description">
+                Reduce costs by up to 35%, minimize stockouts, and make data-driven decisions with our intelligent inventory optimization system.
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap;">
+                <button class="btn-primary btn-large" onclick="handleCTA('optimize.html')">🚀 Start Optimizing Now</button>
+                <button class="btn-secondary btn-large" onclick="handleCTA('dashboard.html')">📊 View Dashboard</button>
+            </div>
+        </section>
+
+        <!-- Features Grid -->
+        <section class="features-section" style="margin-top: 4rem;">
+            <h2 style="text-align: center; margin-bottom: 3rem;">Why Choose OptiSolve?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Powered Forecasting</h3>
+                    <p>Advanced exponential smoothing predicts future demand from your sales history with high accuracy</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Cost Optimization</h3>
+                    <p>Economic Order Quantity (EOQ) balances ordering and holding costs to minimize total expenses</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Multiple Strategies</h3>
+                    <p>Choose from EOQ, periodic review (monthly/quarterly), min-max, or VEN-based medical optimization</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>ABC Analysis</h3>
+                    <p>Automatically categorizes items by value to focus your attention on high-impact inventory</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <h3>Smart Reorder Points</h3>
+                    <p>Calculates optimal ROP with safety stock to prevent stockouts while avoiding overstock</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💊</div>
+                    <h3>VEN Classification</h3>
+                    <p>Medical-specific optimization: Vital, Essential, Non-essential categorization for pharmacies</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Start Guide -->
+        <section class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; margin-top: 3rem;">
+            <h2 style="color: white; text-align: center; margin-bottom: 2rem;">Get Started in 3 Simple Steps</h2>
+            <div class="steps-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📤</div>
+                    <h3 style="color: white; margin-bottom: 0.5rem;">1. Upload Data</h3>
+                    <p style="color: rgba(255,255,255,0.9);">Upload your inventory master file and optional sales history for AI forecasting</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">⚙️</div>
+                    <h3 style="color: white; margin-bottom: 0.5rem;">2. Optimize</h3>
+                    <p style="color: rgba(255,255,255,0.9);">Choose your strategy and let OptiSolve calculate optimal order quantities</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📊</div>
+                    <h3 style="color: white; margin-bottom: 0.5rem;">3. Track Daily</h3>
+                    <p style="color: rgba(255,255,255,0.9);">Load results to dashboard and manage your inventory operations seamlessly</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn-primary btn-large" style="background: white; color: #667eea; border:none; cursor:pointer;" onclick="handleCTA('optimize.html')">Get Started Free →</button>
+            </div>
+        </section>
+
+        <!-- Industry Support -->
+        <section style="margin-top: 4rem; text-align: center;">
+            <h2 style="margin-bottom: 2rem;">Trusted by Businesses Across Industries</h2>
+            <div style="display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; color: #64748b; font-size: 1.2rem;">
+                <div>
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">💊</div>
+                    <p>Pharmacy</p>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🍽️</div>
+                    <p>Restaurant</p>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">👔</div>
+                    <p>Textile</p>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🛒</div>
+                    <p>Retail</p>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🏭</div>
+                    <p>Manufacturing</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer style="margin-top: 4rem; padding: 2rem; background: #f8fafc; text-align: center; color: #64748b;">
+        <p>&copy; 2026 OptiSolve. AI-Powered Inventory Optimization for Smart Businesses.</p>
+    </footer>
+
+    <script src="auth.js"></script>
+</body>
+</html>

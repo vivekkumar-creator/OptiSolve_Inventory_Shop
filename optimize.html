@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Optimization - OptiSolve</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>📊 OptiSolve</h1>
+                <p class="tagline">Inventory Optimization</p>
+            </div>
+            <div class="nav-links">
+                <a href="overview.html" class="nav-link">🏠 Home</a>
+                <a href="admin.html" class="nav-link" id="navAdminLink" style="display:none;">🛡️ Admin</a>
+                <a href="masters.html" class="nav-link">📚 Masters</a>
+                <a href="billing.html" class="nav-link">💰 Billing</a>
+                <a href="optimize.html" class="nav-link active">📈 Optimize Inventory</a>
+                <a href="dashboard.html" class="nav-link">📊 Daily Dashboard</a>
+                <a href="transactions.html" class="nav-link">🧾 Transactions</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Mode Selection -->
+        <section class="card">
+            <h2>Optimization Mode</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+                <div class="mode-card" id="firstTimeMode" onclick="selectMode('firstTime')" style="border: 2px solid #e2e8f0; padding: 1.5rem; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                    <div style="font-size: 3rem; text-align: center; margin-bottom: 1rem;">📤</div>
+                    <h3 style="text-align: center; margin-bottom: 0.5rem;">First Time Setup</h3>
+                    <p style="text-align: center; color: #64748b;">Upload inventory & sales history CSV files</p>
+                </div>
+                <div class="mode-card" id="reoptimizeMode" onclick="selectMode('reoptimize')" style="border: 2px solid #e2e8f0; padding: 1.5rem; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                    <div style="font-size: 3rem; text-align: center; margin-bottom: 1rem;">🔄</div>
+                    <h3 style="text-align: center; margin-bottom: 0.5rem;">Re-optimize Existing</h3>
+                    <p style="text-align: center; color: #64748b;">Use current inventory & latest sales data</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 1: Upload Files (First Time Only) -->
+        <section class="card" id="uploadSection" style="display: none;">
+            <h2>Step 1: Upload Your Data</h2>
+            
+            <!-- Inventory Master Upload -->
+            <div style="margin-bottom: 2rem;">
+                <h3>📦 Inventory Master File (Required)</h3>
+                <p class="hint">Upload your inventory with: item_name, unit_cost, current_stock (CSV)</p>
+                
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📁</div>
+                    <p>Drag & drop your file here or click to browse</p>
+                    <input type="file" id="fileInput" accept=".csv,.xlsx" style="display: none;">
+                </div>
+
+                <div id="fileInfo" class="file-info" style="display: none;">
+                    <h3>File Preview</h3>
+                    <div id="fileDetails"></div>
+                    <div id="dataPreview"></div>
+                </div>
+            </div>
+
+            <!-- Sales History Upload -->
+            <div style="margin-bottom: 2rem;">
+                <h3>📊 Sales History File (Optional but Recommended)</h3>
+                <p class="hint">Upload past sales data for AI demand forecasting: date, item_name, quantity_sold (CSV)</p>
+                
+                <div class="upload-area" id="salesUploadArea" style="border-color: #10b981;">
+                    <div class="upload-icon">📈</div>
+                    <p>Drag & drop sales history or click to browse</p>
+                    <input type="file" id="salesFileInput" accept=".csv" style="display: none;">
+                </div>
+
+                <div id="salesFileInfo" class="file-info" style="display: none;">
+                    <h3>Sales History Preview</h3>
+                    <div id="salesFileDetails"></div>
+                    <p style="margin-top: 1rem; padding: 1rem; background: #ecfdf5; border-radius: 8px; color: #059669;">
+                        <strong>✨ AI Forecasting Enabled:</strong> System will predict future demand from your sales patterns
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 2: Optimization Parameters -->
+        <section class="card" id="step-parameters" style="display: none;">
+            <h2 id="parametersTitle">Optimization Parameters</h2>
+            <p class="hint" id="parametersHint">Choose your optimization strategy</p>
+            
+            <div class="param-grid">
+                <div class="param-item">
+                    <label for="orderingStrategy">Ordering Strategy</label>
+                    <select id="orderingStrategy">
+                        <option value="eoq" selected>EOQ - Optimal Cost (Recommended)</option>
+                        <option value="periodic_monthly">Periodic Review - Monthly</option>
+                        <option value="periodic_quarterly">Periodic Review - Quarterly (3 months)</option>
+                        <option value="periodic_biannual">Periodic Review - Bi-Annual (6 months)</option>
+                        <option value="min_max">Min-Max (s,S) Policy</option>
+                        <option value="ven_critical">VEN-Based (Medical Critical Items)</option>
+                    </select>
+                    <p class="hint" style="font-size: 0.8rem; margin-top: 0.3rem;">Choose ordering frequency</p>
+                </div>
+                <div class="param-item">
+                    <label for="budgetConstraint">Budget Constraint (Optional)</label>
+                    <input type="number" id="budgetConstraint" placeholder="e.g., 50000">
+                </div>
+                <div class="param-item">
+                    <label for="serviceLevel">Service Level (%)</label>
+                    <select id="serviceLevel">
+                        <option value="0.90">90% - Normal</option>
+                        <option value="0.95" selected>95% - Good</option>
+                        <option value="0.99">99% - Critical</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn-primary btn-large" id="optimizeBtn" onclick="runOptimization()">
+                🚀 Optimize My Inventory
+            </button>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+            <div class="spinner"></div>
+            <p>Optimizing your inventory...</p>
+        </div>
+
+        <!-- Results Section -->
+        <section class="card" id="resultsSection" style="display: none;">
+            <h2>📊 Optimization Results</h2>
+            
+            <!-- Savings Banner -->
+            <div class="savings-banner" id="savingsBanner" style="display: none;">
+                <div class="savings-content">
+                    <div class="savings-icon">💰</div>
+                    <div>
+                        <h3>Potential Annual Savings</h3>
+                        <p class="savings-value" id="savingsAmount">₹0</p>
+                        <p class="savings-detail" id="savingsDetail">By following OptiSolve recommendations</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="summary-grid" id="summaryCards">
+                <div class="summary-card">
+                    <div class="summary-icon">💰</div>
+                    <div class="summary-content">
+                        <h3>Optimized Annual Cost</h3>
+                        <p class="summary-value" id="totalCost">₹0</p>
+                        <p class="summary-subtitle" id="costBreakdown" style="font-size: 0.75rem; color: #64748b; margin-top: 0.25rem;"></p>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">📦</div>
+                    <div class="summary-content">
+                        <h3>Total Items</h3>
+                        <p class="summary-value" id="totalItems">0</p>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">🔄</div>
+                    <div class="summary-content">
+                        <h3>Orders Per Year</h3>
+                        <p class="summary-value" id="totalOrders">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABC Analysis Chart -->
+            <div class="chart-container">
+                <h3>ABC Analysis</h3>
+                <canvas id="abcChart"></canvas>
+            </div>
+
+            <!-- Results Table -->
+            <div class="results-container">
+                <h3>Detailed Optimization Results</h3>
+                <div class="table-wrapper">
+                    <table id="resultsTable">
+                        <thead>
+                            <tr>
+                                <th>Item Name</th>
+                                <th>VEN</th>
+                                <th>Order Quantity</th>
+                                <th>Reorder Point</th>
+                                <th>Safety Stock</th>
+                                <th>Orders/Year</th>
+                                <th>Annual Cost</th>
+                                <th>Recommendation</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="recommendations-container">
+                <h3>💡 Key Recommendations</h3>
+                <ul id="recommendationsList"></ul>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap;">
+                <button class="btn-success" onclick="loadIntoDashboard()">✅ Load to Daily Dashboard</button>
+                <button class="btn-secondary" onclick="downloadResults()">⬇️ Download Report</button>
+                <button class="btn-secondary" onclick="window.print()">🖨️ Print Results</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="auth-guard.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

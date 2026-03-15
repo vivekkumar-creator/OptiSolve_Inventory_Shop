@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiSolve — Admin Panel</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>📊 OptiSolve</h1>
+                <p class="tagline">Admin Panel</p>
+            </div>
+            <div class="nav-links">
+                <a href="overview.html" class="nav-link">🏠 Home</a>
+                <a href="#" class="nav-link active" data-tab="section-overview">🛡️ Overview</a>
+                <a href="#" class="nav-link" data-tab="section-trends">💊 Medicine Trends</a>
+                <a href="#" class="nav-link" data-tab="section-purchases">📦 Purchases</a>
+                <a href="#" class="nav-link" data-tab="section-finance">💰 Finance</a>
+                <a href="#" class="nav-link" data-tab="section-app-purchases">💳 App Purchases</a>
+                <a href="#" class="nav-link" data-tab="section-subscription-plans">📋 Subscription Plans</a>
+                <a href="#" class="nav-link" data-tab="section-phase0-blueprint">⚙️ System Settings</a>
+                <a href="#" class="nav-link" data-tab="section-error-logs">🧯 Error Logs</a>
+            </div>
+            <div class="nav-user-panel" id="navUserPanel">
+                <span class="nav-user-name" id="navUserName"></span>
+                <button class="btn-nav-logout" id="navLogoutBtn" type="button">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+
+        <!-- Page Header -->
+        <div class="admin-header">
+            <div>
+                <h1>🛡️ Admin Panel</h1>
+                <p>Manage users, roles, and monitor platform activity.</p>
+            </div>
+        </div>
+
+        <!-- ═══ TAB: Overview ═══ -->
+        <div id="section-overview" class="admin-section active">
+
+            <!-- Stats Cards -->
+            <div class="admin-stats-grid" id="statsGrid">
+                <div class="admin-stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-value" id="statTotal">—</div>
+                    <div class="stat-label">Total Users</div>
+                </div>
+                <div class="admin-stat-card stat-green">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-value" id="statActive">—</div>
+                    <div class="stat-label">Active</div>
+                </div>
+                <div class="admin-stat-card stat-red">
+                    <div class="stat-icon">🚫</div>
+                    <div class="stat-value" id="statInactive">—</div>
+                    <div class="stat-label">Inactive</div>
+                </div>
+                <div class="admin-stat-card stat-purple">
+                    <div class="stat-icon">🏪</div>
+                    <div class="stat-value" id="statOwners">—</div>
+                    <div class="stat-label">Owners</div>
+                </div>
+                <div class="admin-stat-card stat-blue">
+                    <div class="stat-icon">👤</div>
+                    <div class="stat-value" id="statStaff">—</div>
+                    <div class="stat-label">Staff</div>
+                </div>
+            </div>
+
+            <!-- Finance KPI Cards (shop activity) -->
+            <div class="admin-finance-grid" id="financeKpiGrid">
+                <div class="admin-stat-card stat-blue">
+                    <div class="stat-icon">💸</div>
+                    <div class="stat-value" id="finSales">—</div>
+                    <div class="stat-label">Sales (30d)</div>
+                </div>
+                <div class="admin-stat-card stat-purple">
+                    <div class="stat-icon">🧾</div>
+                    <div class="stat-value" id="finPurchases">—</div>
+                    <div class="stat-label">Purchases (30d)</div>
+                </div>
+                <div class="admin-stat-card stat-green">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-value" id="finNet">—</div>
+                    <div class="stat-label">Gross Margin (30d)</div>
+                </div>
+            </div>
+
+            <!-- Users Table -->
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h2>Registered Users</h2>
+                    <button class="btn-refresh" id="refreshBtn" type="button">🔄 Refresh</button>
+                </div>
+                <div id="usersTableWrap">
+                    <table class="admin-table" id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Business</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Last Login</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr><td colspan="9" class="table-loading">Loading users…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div><!-- /section-overview -->
+
+        <!-- ═══ TAB: Medicine Trends ═══ -->
+        <div id="section-trends" class="admin-section">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h2>💊 Top Medicine Trends (Last 30 Days)</h2>
+                </div>
+                <div id="topSellingWrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Qty Sold</th>
+                                <th>Sales Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="topSellingBody">
+                            <tr><td colspan="3" class="table-loading">Loading trends…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div><!-- /section-trends -->
+
+        <!-- ═══ TAB: Purchases ═══ -->
+        <div id="section-purchases" class="admin-section">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h2>📦 Top Purchases (Last 30 Days)</h2>
+                </div>
+                <div id="topPurchasedWrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Qty Purchased</th>
+                                <th>Purchase Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="topPurchasedBody">
+                            <tr><td colspan="3" class="table-loading">Loading purchases…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div><!-- /section-purchases -->
+
+        <!-- ═══ TAB: Finance ═══ -->
+        <div id="section-finance" class="admin-section">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h2>💰 Daily Finance Trend (Last 14 Days)</h2>
+                </div>
+                <div id="dailyFinanceWrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Sales</th>
+                                <th>Purchases</th>
+                                <th>Net</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dailyFinanceBody">
+                            <tr><td colspan="4" class="table-loading">Loading finance trend…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div><!-- /section-finance -->
+
+        <!-- ═══ TAB: App Purchases ═══ -->
+        <div id="section-app-purchases" class="admin-section">
+
+            <!-- App Revenue KPI Cards -->
+            <div class="admin-finance-grid">
+                <div class="admin-stat-card" style="border-top-color:#0ea5e9;">
+                    <div class="stat-icon">💳</div>
+                    <div class="stat-value" id="appRevenue">—</div>
+                    <div class="stat-label">App Revenue (30d)</div>
+                </div>
+                <div class="admin-stat-card" style="border-top-color:#f59e0b;">
+                    <div class="stat-icon">🧾</div>
+                    <div class="stat-value" id="appPurchasesCount">—</div>
+                    <div class="stat-label">App Purchases (30d)</div>
+                </div>
+            </div>
+
+            <!-- App Purchases Table -->
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h2>💳 Application Purchases (Post-Trial)</h2>
+                </div>
+                <div id="appPurchaseWrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>User Email</th>
+                                <th>Plan</th>
+                                <th>Cycle</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appPurchasesBody">
+                            <tr><td colspan="6" class="table-loading">Loading app purchase finance…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div><!-- /section-app-purchases -->
+
+        <!-- ═══ TAB: Subscription Plans ═══ -->
+        <div id="section-subscription-plans" class="admin-section">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h2>📋 Manage Subscription Plans</h2>
+                    <button class="btn-refresh" id="savePlansBtn" type="button">💾 Save Plans</button>
+                </div>
+                <p style="margin:0 0 0.8rem 0; color:#64748b; font-size:0.9rem;">These plans and prices are shown to users and used as server-side billing source of truth.</p>
+                <div style="overflow:auto; border:1px solid #e2e8f0; border-radius:8px;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Plan Name</th>
+                                <th>Description</th>
+                                <th>Monthly (₹)</th>
+                                <th>Yearly (₹)</th>
+                                <th>Currency</th>
+                                <th>Sort</th>
+                                <th>Active</th>
+                            </tr>
+                        </thead>
+                        <tbody id="subscriptionPlansBody">
+                            <tr><td colspan="8" class="table-loading">Loading plans...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p id="plansMessage" style="margin:0.7rem 0 0 0; font-weight:600;"></p>
+            </div>
+        </div><!-- /section-subscription-plans -->
+
+        <!-- ═══ TAB: Phase 0 Blueprint (System Settings) ═══ -->
+        <div id="section-phase0-blueprint" class="admin-section">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h2>⚙️ System Settings & Configuration</h2>
+                </div>
+                <p style="margin:0 0 1.2rem 0; color:#64748b; font-size:0.9rem;">Configure business profile, GST/billing policy, compliance rules, and operator permissions.</p>
+                
+                <!-- Tabs for different setting categories -->
+                <div style="display:flex; gap:0.5rem; margin-bottom:1.5rem; border-bottom:1px solid #e2e8f0; flex-wrap:wrap;">
+                    <button class="btn-setting-tab active" data-category="business">🏢 Business</button>
+                    <button class="btn-setting-tab" data-category="billing">📄 Billing</button>
+                    <button class="btn-setting-tab" data-category="gst">💹 GST & Tax</button>
+                    <button class="btn-setting-tab" data-category="compliance">⚖️ Compliance</button>
+                    <button class="btn-setting-tab" data-category="permissions">🔐 Permissions</button>
+                </div>
+                
+                <!-- Business Settings -->
+                <div id="category-business" class="setting-category active">
+                    <h3>Business Profile</h3>
+                    <div class="form-group">
+                        <label>Legal Name</label>
+                        <input type="text" id="business_legal_name" class="form-input" placeholder="e.g., ABC Pharmacy Pvt Ltd">
+                    </div>
+                    <div class="form-group">
+                        <label>Display Name</label>
+                        <input type="text" id="business_display_name" class="form-input" placeholder="e.g., ABC Pharmacy">
+                    </div>
+                    <div class="form-group">
+                        <label>GSTIN</label>
+                        <input type="text" id="business_gstin" class="form-input" placeholder="27ABCDE1234F1Z5" maxlength="15">
+                    </div>
+                    <div class="form-group">
+                        <label>Drug License Number</label>
+                        <input type="text" id="business_drug_license_no" class="form-input" placeholder="AP-G-DLN-1234567">
+                    </div>
+                    <div class="form-group">
+                        <label>FSSAI Number</label>
+                        <input type="text" id="business_fssai_no" class="form-input" placeholder="10123456789000" maxlength="14">
+                    </div>
+                    <div class="form-group">
+                        <label>State</label>
+                        <input type="text" id="business_state_code" class="form-input" placeholder="Andhra Pradesh">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="business_phone" class="form-input" placeholder="+91-XXXXXXXXXX">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="business_email" class="form-input" placeholder="info@abcpharmacy.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <textarea id="business_address" class="form-input" placeholder="Street, City, Postal Code" rows="3" style="resize:vertical;"></textarea>
+                    </div>
+                </div>
+                
+                <!-- Billing Settings -->
+                <div id="category-billing" class="setting-category" style="display:none;">
+                    <h3>Billing Policy</h3>
+                    <div class="form-group">
+                        <label>Invoice Prefix</label>
+                        <input type="text" id="billing_invoice_prefix" class="form-input" placeholder="INV" maxlength="10">
+                    </div>
+                    <div class="form-group">
+                        <label>Invoice Start Number</label>
+                        <input type="number" id="billing_invoice_start_number" class="form-input" placeholder="1" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Invoice Number Padding (digits)</label>
+                        <input type="number" id="billing_invoice_number_padding" class="form-input" placeholder="6" min="4" max="10">
+                    </div>
+                    <div class="form-group">
+                        <label>Invoice Reset Period</label>
+                        <select id="billing_invoice_reset" class="form-input">
+                            <option value="financial_year">Financial Year</option>
+                            <option value="calendar_year">Calendar Year</option>
+                            <option value="never">Never Reset</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="display:flex; align-items:center; gap:0.5rem;">
+                        <input type="checkbox" id="billing_allow_credit_sales" class="form-checkbox">
+                        <label style="margin:0;">Allow Credit/Due Sales</label>
+                    </div>
+                    <div class="form-group">
+                        <label>Default Payment Mode</label>
+                        <select id="billing_default_payment_mode" class="form-input">
+                            <option value="cash">Cash</option>
+                            <option value="card">Card</option>
+                            <option value="cheque">Cheque</option>
+                            <option value="upi">UPI</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- GST & Tax Settings -->
+                <div id="category-gst" class="setting-category" style="display:none;">
+                    <h3>GST & Tax Configuration</h3>
+                    <div class="form-group">
+                        <label>Default Mode</label>
+                        <select id="gst_default_mode" class="form-input">
+                            <option value="intra_state">Intra-State</option>
+                            <option value="inter_state">Inter-State</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="display:flex; align-items:center; gap:0.5rem;">
+                        <input type="checkbox" id="gst_prices_include_tax" class="form-checkbox">
+                        <label style="margin:0;">Prices Include Tax</label>
+                    </div>
+                    <div class="form-group">
+                        <label>Rounding Mode</label>
+                        <select id="gst_rounding_mode" class="form-input">
+                            <option value="nearest_rupee">Nearest Rupee</option>
+                            <option value="round_up">Round Up</option>
+                            <option value="round_down">Round Down</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tax Slabs (%)</label>
+                        <p style="color:#64748b; font-size:0.85rem; margin:0.3rem 0 0.6rem 0;">Comma-separated list of all GST slabs applicable</p>
+                        <input type="text" id="gst_tax_slabs" class="form-input" placeholder="0,5,12,18">
+                    </div>
+                </div>
+                
+                <!-- Compliance Settings -->
+                <div id="category-compliance" class="setting-category" style="display:none;">
+                    <h3>Compliance & Drug Tracking</h3>
+                    <div class="form-group" style="display:flex; align-items:center; gap:0.5rem;">
+                        <input type="checkbox" id="compliance_track_schedule_h" class="form-checkbox">
+                        <label style="margin:0;">Track Schedule H Drugs</label>
+                    </div>
+                    <div class="form-group" style="display:flex; align-items:center; gap:0.5rem;">
+                        <input type="checkbox" id="compliance_track_schedule_h1" class="form-checkbox">
+                        <label style="margin:0;">Track Schedule H1 Drugs</label>
+                    </div>
+                    <div class="form-group" style="display:flex; align-items:center; gap:0.5rem;">
+                        <input type="checkbox" id="compliance_track_schedule_x" class="form-checkbox">
+                        <label style="margin:0;">Track Schedule X Drugs</label>
+                    </div>
+                    <div class="form-group" style="display:flex; align-items:center; gap:0.5rem;">
+                        <input type="checkbox" id="compliance_enable_narcotics_register" class="form-checkbox">
+                        <label style="margin:0;">Enable Narcotics Register</label>
+                    </div>
+                    <div class="form-group" style="display:flex; align-items:center; gap:0.5rem;">
+                        <input type="checkbox" id="compliance_allow_expired_sale" class="form-checkbox">
+                        <label style="margin:0;">Allow Selling Expired Stock (not recommended)</label>
+                    </div>
+                </div>
+                
+                <!-- Permissions/Roles Settings -->
+                <div id="category-permissions" class="setting-category" style="display:none;">
+                    <h3>Operator Permissions by Role</h3>
+                    <div id="permissionsGrid" style="display:grid; gap:1.2rem;">
+                        <!-- Filled by JavaScript -->
+                    </div>
+                </div>
+                
+                <div style="margin-top:1.5rem; display:flex; gap:0.8rem;">
+                    <button id="savePhase0Btn" class="btn-primary" type="button">💾 Save Settings</button>
+                    <button id="resetPhase0Btn" class="btn-secondary" type="button">↻ Reset</button>
+                </div>
+                <p id="phase0Message" style="margin:0.7rem 0 0 0; font-weight:600;"></p>
+            </div>
+        </div><!-- /section-phase0-blueprint -->
+
+        <!-- ═══ TAB: Error Logs ═══ -->
+        <div id="section-error-logs" class="admin-section">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h2>🧯 Backend Error Logs</h2>
+                    <div style="display:flex; gap:0.6rem; align-items:center;">
+                        <select id="errorLogType" class="role-select" style="min-width:130px;">
+                            <option value="stderr" selected>stderr</option>
+                            <option value="stdout">stdout</option>
+                        </select>
+                        <select id="errorLogLines" class="role-select" style="min-width:130px;">
+                            <option value="100">Last 100</option>
+                            <option value="200" selected>Last 200</option>
+                            <option value="500">Last 500</option>
+                        </select>
+                        <button class="btn-refresh" id="refreshErrorLogsBtn" type="button">🔄 Refresh Logs</button>
+                    </div>
+                </div>
+                <p id="errorLogMeta" style="margin:0 0 0.8rem 0; color:#64748b; font-size:0.9rem;">Loading...</p>
+                <pre id="errorLogsOutput" style="background:#0f172a; color:#e2e8f0; padding:0.9rem; border-radius:8px; max-height:420px; overflow:auto; margin:0; font-size:0.82rem; line-height:1.4;">Loading logs...</pre>
+            </div>
+        </div><!-- /section-error-logs -->
+
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiSolve - My Profile</title>
+    <link rel="stylesheet" href="dashboard-styles.css">
+    <style>
+        .profile-panels {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .profile-panel {
+            margin-bottom: 1rem;
+        }
+
+        .profile-panel-toggle {
+            width: 100%;
+            border: 1px solid #dbe3ef;
+            border-radius: 12px;
+            background: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.25rem;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #5b6fd8;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+        }
+
+        .profile-panel-toggle:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(91, 111, 216, 0.14);
+            background: #f8fbff;
+        }
+
+        .profile-panel-toggle .panel-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .profile-panel-toggle .panel-chevron {
+            font-size: 1.05rem;
+            transition: transform 0.2s ease;
+        }
+
+        .profile-panel-toggle.expanded .panel-chevron {
+            transform: rotate(180deg);
+        }
+
+        .profile-panel-body {
+            margin-top: 0.75rem;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(-6px);
+            transition: max-height 0.32s ease, opacity 0.24s ease, transform 0.24s ease;
+        }
+
+        .profile-panel-body.expanded {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .profile-panel-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 1rem 0;">
+        <div class="nav-container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center;">
+            <div class="nav-brand">
+                <h1 style="color: white; font-size: 1.5rem; margin: 0;">📊 OptiSolve</h1>
+                <p style="color: rgba(255,255,255,0.8); font-size: 0.85rem; margin: 0;">My Profile</p>
+            </div>
+            <div class="nav-links" style="display: flex; gap: 1rem; align-items:center;">
+                <a href="overview.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">🏠 Home</a>
+                <a id="navAdminLink" href="admin.html" style="display:none; color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">🛡️ Admin</a>
+                <a href="masters.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">📚 Masters</a>
+                <a href="optimize.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">📈 Optimize Inventory</a>
+                <a href="dashboard.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">📊 Daily Dashboard</a>
+                <a href="transactions.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">🧾 Transactions</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="profile-panels">
+            <div class="profile-panel">
+                <button type="button" class="profile-panel-toggle expanded" data-target="profileDetailsBody" aria-expanded="true">
+                    <span class="panel-label">👤 My Profile</span>
+                    <span class="panel-chevron">▾</span>
+                </button>
+                <div id="profileDetailsBody" class="profile-panel-body expanded">
+                    <section class="profile-panel-card">
+                        <form id="profileForm" style="display: grid; gap: 1rem; margin-top: 0.2rem;">
+                <div>
+                    <label for="fullName" style="display:block; font-weight:600; margin-bottom:0.4rem;">Full Name</label>
+                    <input id="fullName" type="text" required style="width:100%; padding:0.75rem; border:1px solid #d1d5db; border-radius:8px;">
+                </div>
+
+                <div>
+                    <label for="email" style="display:block; font-weight:600; margin-bottom:0.4rem;">Email</label>
+                    <input id="email" type="email" required style="width:100%; padding:0.75rem; border:1px solid #d1d5db; border-radius:8px;">
+                </div>
+
+                <div>
+                    <label for="businessName" style="display:block; font-weight:600; margin-bottom:0.4rem;">Business Name</label>
+                    <input id="businessName" type="text" placeholder="Optional" style="width:100%; padding:0.75rem; border:1px solid #d1d5db; border-radius:8px;">
+                </div>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+                    <div>
+                        <label style="display:block; font-weight:600; margin-bottom:0.4rem;">Role</label>
+                        <input id="role" type="text" readonly style="width:100%; padding:0.75rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px;">
+                    </div>
+                    <div>
+                        <label style="display:block; font-weight:600; margin-bottom:0.4rem;">Status</label>
+                        <input id="status" type="text" readonly style="width:100%; padding:0.75rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px;">
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+                    <div>
+                        <label style="display:block; font-weight:600; margin-bottom:0.4rem;">Created At</label>
+                        <input id="createdAt" type="text" readonly style="width:100%; padding:0.75rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px;">
+                    </div>
+                    <div>
+                        <label style="display:block; font-weight:600; margin-bottom:0.4rem;">Last Login</label>
+                        <input id="lastLogin" type="text" readonly style="width:100%; padding:0.75rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px;">
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:0.75rem; margin-top:0.5rem;">
+                    <button id="saveBtn" type="submit" class="btn btn-primary">💾 Save Changes</button>
+                    <button id="reloadBtn" type="button" class="btn btn-secondary">↻ Reload</button>
+                </div>
+
+                <p id="profileMessage" style="margin:0.25rem 0 0 0; font-weight:600;"></p>
+                        </form>
+                    </section>
+                </div>
+            </div>
+
+            <div class="profile-panel">
+                <button type="button" class="profile-panel-toggle" data-target="profileTransactionsPanelBody" aria-expanded="false">
+                    <span class="panel-label">🧾 Recent Transactions</span>
+                    <span class="panel-chevron">▾</span>
+                </button>
+                <div id="profileTransactionsPanelBody" class="profile-panel-body">
+                    <section class="profile-panel-card">
+
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-top: 0.75rem;">
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem;">
+                    <div style="font-size:0.8rem; color:#64748b;">This Month Sales</div>
+                    <div id="salesMonthTotal" style="font-weight:700; font-size:1.1rem;">₹0</div>
+                </div>
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem;">
+                    <div style="font-size:0.8rem; color:#64748b;">This Month Purchases</div>
+                    <div id="purchasesMonthTotal" style="font-weight:700; font-size:1.1rem;">₹0</div>
+                </div>
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem;">
+                    <div style="font-size:0.8rem; color:#64748b;">Sales Count</div>
+                    <div id="salesMonthCount" style="font-weight:700; font-size:1.1rem;">0</div>
+                </div>
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem;">
+                    <div style="font-size:0.8rem; color:#64748b;">Purchase Count</div>
+                    <div id="purchasesMonthCount" style="font-weight:700; font-size:1.1rem;">0</div>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:0.75rem; align-items:end; flex-wrap:wrap; margin-top:1rem;">
+                <div>
+                    <label for="downloadMonth" style="display:block; font-weight:600; margin-bottom:0.4rem;">Download Month</label>
+                    <input id="downloadMonth" type="month" style="padding:0.6rem; border:1px solid #d1d5db; border-radius:8px;">
+                </div>
+                <button id="downloadMonthlyBtn" type="button" class="btn btn-secondary">⬇️ Download Monthly CSV</button>
+            </div>
+
+            <div style="margin-top:1rem; max-height:360px; overflow:auto; border:1px solid #e2e8f0; border-radius:8px;">
+                <table style="width:100%; border-collapse:collapse;">
+                    <thead>
+                        <tr style="background:#667eea; color:#fff; position:sticky; top:0;">
+                            <th style="padding:0.65rem; text-align:left;">Type</th>
+                            <th style="padding:0.65rem; text-align:left;">Date</th>
+                            <th style="padding:0.65rem; text-align:left;">Item</th>
+                            <th style="padding:0.65rem; text-align:right;">Qty</th>
+                            <th style="padding:0.65rem; text-align:right;">Unit</th>
+                            <th style="padding:0.65rem; text-align:right;">Total</th>
+                            <th style="padding:0.65rem; text-align:left;">Supplier</th>
+                        </tr>
+                    </thead>
+                    <tbody id="profileTransactionsBody">
+                        <tr>
+                            <td colspan="7" style="padding:0.8rem; text-align:center; color:#64748b;">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p id="profileTxnMessage" style="margin:0.6rem 0 0 0; font-weight:600;"></p>
+                    </section>
+                </div>
+            </div>
+
+            <div class="profile-panel">
+                <button type="button" class="profile-panel-toggle" data-target="profileSecurityPanelBody" aria-expanded="false">
+                    <span class="panel-label">🔐 Account Security</span>
+                    <span class="panel-chevron">▾</span>
+                </button>
+                <div id="profileSecurityPanelBody" class="profile-panel-body">
+                    <section class="profile-panel-card">
+                        <div style="margin-bottom: 0.8rem; color:#64748b; font-size:0.9rem;">Last password change: <strong id="passwordChangedAt">-</strong></div>
+                        <form id="passwordForm" style="display:grid; gap:0.9rem; max-width: 520px;">
+                            <div>
+                                <label for="currentPassword" style="display:block; font-weight:600; margin-bottom:0.4rem;">Current Password</label>
+                                <input id="currentPassword" type="password" required style="width:100%; padding:0.75rem; border:1px solid #d1d5db; border-radius:8px;">
+                            </div>
+                            <div>
+                                <label for="newPassword" style="display:block; font-weight:600; margin-bottom:0.4rem;">New Password</label>
+                                <input id="newPassword" type="password" required minlength="8" style="width:100%; padding:0.75rem; border:1px solid #d1d5db; border-radius:8px;">
+                            </div>
+                            <div>
+                                <label for="confirmPassword" style="display:block; font-weight:600; margin-bottom:0.4rem;">Confirm New Password</label>
+                                <input id="confirmPassword" type="password" required minlength="8" style="width:100%; padding:0.75rem; border:1px solid #d1d5db; border-radius:8px;">
+                            </div>
+                            <div>
+                                <button id="changePasswordBtn" type="submit" class="btn btn-primary">🔒 Change Password</button>
+                            </div>
+                            <p id="passwordMessage" style="margin:0; font-weight:600;"></p>
+                        </form>
+                    </section>
+                </div>
+            </div>
+
+            <div class="profile-panel">
+                <button type="button" class="profile-panel-toggle" data-target="profileBillingPanelBody" aria-expanded="false">
+                    <span class="panel-label">💳 Subscription & Billing</span>
+                    <span class="panel-chevron">▾</span>
+                </button>
+                <div id="profileBillingPanelBody" class="profile-panel-body">
+                    <section class="profile-panel-card">
+                        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:0.75rem; margin-bottom:1rem;">
+                            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem;">
+                                <div style="font-size:0.8rem; color:#64748b;">Current Plan</div>
+                                <div id="billingPlan" style="font-weight:700; font-size:1.05rem;">-</div>
+                            </div>
+                            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem;">
+                                <div style="font-size:0.8rem; color:#64748b;">Billing Cycle</div>
+                                <div id="billingCycle" style="font-weight:700; font-size:1.05rem;">-</div>
+                            </div>
+                            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem;">
+                                <div style="font-size:0.8rem; color:#64748b;">Amount</div>
+                                <div id="billingAmount" style="font-weight:700; font-size:1.05rem;">₹0</div>
+                            </div>
+                            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem;">
+                                <div style="font-size:0.8rem; color:#64748b;">Next Billing Date</div>
+                                <div id="billingNextDate" style="font-weight:700; font-size:1.05rem;">-</div>
+                            </div>
+                        </div>
+
+                        <div style="margin:0 0 1rem 0; padding:0.7rem; border:1px solid #e2e8f0; border-radius:8px; background:#f8fafc;">
+                            <div style="font-size:0.82rem; color:#64748b;">Trial Status</div>
+                            <div id="billingTrialStatus" style="font-weight:700; color:#334155;">-</div>
+                        </div>
+
+                        <h3 style="margin:0 0 0.6rem 0;">Available Plans</h3>
+                        <div style="max-height:220px; overflow:auto; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:1rem;">
+                            <table style="width:100%; border-collapse:collapse;">
+                                <thead>
+                                    <tr style="background:#667eea; color:#fff; position:sticky; top:0;">
+                                        <th style="padding:0.6rem; text-align:left;">Plan</th>
+                                        <th style="padding:0.6rem; text-align:left;">Description</th>
+                                        <th style="padding:0.6rem; text-align:right;">Monthly</th>
+                                        <th style="padding:0.6rem; text-align:right;">Yearly</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="availablePlansBody">
+                                    <tr><td colspan="4" style="padding:0.75rem; text-align:center; color:#64748b;">Loading plans...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h3 style="margin:0 0 0.6rem 0;">Invoices</h3>
+                        <div style="max-height:260px; overflow:auto; border:1px solid #e2e8f0; border-radius:8px;">
+                            <table style="width:100%; border-collapse:collapse;">
+                                <thead>
+                                    <tr style="background:#667eea; color:#fff; position:sticky; top:0;">
+                                        <th style="padding:0.6rem; text-align:left;">Date</th>
+                                        <th style="padding:0.6rem; text-align:left;">Plan</th>
+                                        <th style="padding:0.6rem; text-align:left;">Cycle</th>
+                                        <th style="padding:0.6rem; text-align:right;">Amount</th>
+                                        <th style="padding:0.6rem; text-align:left;">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="invoiceTableBody">
+                                    <tr><td colspan="5" style="padding:0.75rem; text-align:center; color:#64748b;">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p id="billingMessage" style="margin:0.6rem 0 0 0; font-weight:600;"></p>
+                    </section>
+                </div>
+            </div>
+
+            <div class="profile-panel">
+                <button type="button" class="profile-panel-toggle" data-target="profileNotificationPanelBody" aria-expanded="false">
+                    <span class="panel-label">🔔 Notification Preferences</span>
+                    <span class="panel-chevron">▾</span>
+                </button>
+                <div id="profileNotificationPanelBody" class="profile-panel-body">
+                    <section class="profile-panel-card">
+                        <form id="notificationForm" style="display:grid; gap:0.9rem; max-width:540px;">
+                            <label style="display:flex; align-items:center; gap:0.5rem; font-weight:600;">
+                                <input id="notifyEmail" type="checkbox"> Email alerts for low stock
+                            </label>
+                            <label style="display:flex; align-items:center; gap:0.5rem; font-weight:600;">
+                                <input id="notifyWhatsapp" type="checkbox"> WhatsApp alerts for low stock
+                            </label>
+                            <div>
+                                <label for="whatsappNumber" style="display:block; font-weight:600; margin-bottom:0.4rem;">WhatsApp Number</label>
+                                <input id="whatsappNumber" type="text" placeholder="e.g., +91XXXXXXXXXX" style="width:100%; padding:0.75rem; border:1px solid #d1d5db; border-radius:8px;">
+                            </div>
+                            <div>
+                                <button id="saveNotificationBtn" type="submit" class="btn btn-primary">💾 Save Preferences</button>
+                            </div>
+                            <p id="notificationMessage" style="margin:0; font-weight:600;"></p>
+                        </form>
+                    </section>
+                </div>
+            </div>
+
+            <div class="profile-panel">
+                <button type="button" class="profile-panel-toggle" data-target="profilePrivacyPanelBody" aria-expanded="false">
+                    <span class="panel-label">🛡️ Data & Privacy</span>
+                    <span class="panel-chevron">▾</span>
+                </button>
+                <div id="profilePrivacyPanelBody" class="profile-panel-body">
+                    <section class="profile-panel-card">
+                        <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+                            <button id="exportDataBtn" type="button" class="btn btn-secondary">⬇️ Export My Data</button>
+                        </div>
+
+                        <div style="margin-top:1rem; padding:0.9rem; border:1px solid #fecaca; background:#fff1f2; border-radius:8px; max-width:620px;">
+                            <h3 style="margin:0 0 0.5rem 0; color:#b91c1c;">Delete Account</h3>
+                            <p style="margin:0 0 0.8rem 0; color:#7f1d1d; font-size:0.9rem;">This permanently deletes your account and all associated data. This action cannot be undone.</p>
+                            <form id="deleteAccountForm" style="display:grid; gap:0.65rem;">
+                                <input id="deletePassword" type="password" placeholder="Enter password" required style="padding:0.7rem; border:1px solid #fca5a5; border-radius:8px;">
+                                <input id="deleteConfirmText" type="text" placeholder="Type DELETE to confirm" required style="padding:0.7rem; border:1px solid #fca5a5; border-radius:8px;">
+                                <div>
+                                    <button id="deleteAccountBtn" type="submit" class="btn" style="background:#dc2626; color:#fff;">🗑️ Delete Account</button>
+                                </div>
+                            </form>
+                        </div>
+                        <p id="privacyMessage" style="margin:0.7rem 0 0 0; font-weight:600;"></p>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth-guard.js"></script>
+    <script src="profile.js"></script>
+</body>
+</html>

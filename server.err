@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "C:\Users\Vivek\Documents\Workspace\OptiSolve_Inventory_Shop\app.py", line 1772, in <module>
+    get_db()
+    ~~~~~~^^
+  File "C:\Users\Vivek\Documents\Workspace\OptiSolve_Inventory_Shop\app.py", line 39, in get_db
+    if not hasattr(g, '_db'):
+           ~~~~~~~^^^^^^^^^^
+  File "C:\Users\Vivek\Documents\Workspace\OptiSolve_Inventory_Shop\.venv\Lib\site-packages\werkzeug\local.py", line 311, in __get__
+    obj = instance._get_current_object()
+  File "C:\Users\Vivek\Documents\Workspace\OptiSolve_Inventory_Shop\.venv\Lib\site-packages\werkzeug\local.py", line 508, in _get_current_object
+    raise RuntimeError(unbound_message) from None
+RuntimeError: Working outside of application context.
+
+This typically means that you attempted to use functionality that needed
+the current application. To solve this, set up an application context
+with app.app_context(). See the documentation for more information.

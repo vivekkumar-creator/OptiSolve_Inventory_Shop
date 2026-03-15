@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiSolve - Daily Dashboard</title>
+    <link rel="stylesheet" href="dashboard-styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 1rem 0;">
+        <div class="nav-container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center;">
+            <div class="nav-brand">
+                <h1 style="color: white; font-size: 1.5rem; margin: 0;">📊 OptiSolve</h1>
+                <p style="color: rgba(255,255,255,0.8); font-size: 0.85rem; margin: 0;">Daily Dashboard</p>
+            </div>
+            <div class="nav-links" style="display: flex; gap: 1rem;">
+                <a href="overview.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">🏠 Home</a>
+                <a id="navAdminLink" href="admin.html" style="display:none; color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">🛡️ Admin</a>
+                <a href="masters.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">📚 Masters</a>
+                <a href="billing.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">💰 Billing</a>
+                <a href="optimize.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">📈 Optimize Inventory</a>
+                <a href="dashboard.html" style="color: white; background: rgba(255,255,255,0.2); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; font-weight: 600;">📊 Daily Dashboard</a>
+                <a href="transactions.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">🧾 Transactions</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📊 OptiSolve Daily Dashboard</h1>
+                <div class="header-actions">
+                    <button id="refreshBtn" class="btn btn-secondary">🔄 Refresh</button>
+                    <a href="optimize.html" class="btn btn-secondary">⚙️ Optimize More Items</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="summary-cards" id="summaryCards">
+            <div class="card">
+                <div class="card-icon">📦</div>
+                <div class="card-content">
+                    <h3>Total Items</h3>
+                    <p class="card-value" id="totalItems">-</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚠️</div>
+                <div class="card-content">
+                    <h3>Need Reorder</h3>
+                    <p class="card-value critical" id="needReorder">-</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">❌</div>
+                <div class="card-content">
+                    <h3>Out of Stock</h3>
+                    <p class="card-value critical" id="outOfStock">-</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">💰</div>
+                <div class="card-content">
+                    <h3>Inventory Value</h3>
+                    <p class="card-value" id="inventoryValue">-</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">📈</div>
+                <div class="card-content">
+                    <h3>Today's Sales</h3>
+                    <p class="card-value" id="todaySales">-</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔔</div>
+                <div class="card-content">
+                    <h3>Active Alerts</h3>
+                    <p class="card-value warning" id="activeAlerts">-</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Getting Started Guide (shown when no inventory) -->
+        <section class="getting-started-section" id="gettingStarted" style="display:none;">
+            <div class="getting-started-card">
+                <h2>👋 Welcome to Your Daily Dashboard!</h2>
+                <p>To start tracking your inventory, follow these steps:</p>
+                <div class="steps">
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <div class="step-content">
+                            <h3>Go to Import & Optimize</h3>
+                            <p>Click the "Import & Optimize" link in the navigation menu above</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <div class="step-content">
+                            <h3>Upload Your Data</h3>
+                            <p>Select your business type and upload your sales history or inventory data</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <div class="step-content">
+                            <h3>Get Optimized Results</h3>
+                            <p>Click "Optimize" to calculate EOQ, reorder points, and safety stock</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">4</span>
+                        <div class="step-content">
+                            <h3>Load to Dashboard</h3>
+                            <p>Click "Load to Daily Dashboard" to start daily tracking</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="index.html" class="btn btn-primary btn-large">📊 Go to Import & Optimize Now</a>
+            </div>
+        </section>
+
+        <!-- Alerts Section -->
+        <section class="alerts-section" id="alertsSection" style="display:none;">
+            <h2>🔔 Active Alerts</h2>
+            <div id="alertsList" class="alerts-list"></div>
+        </section>
+
+        <!-- Main Content Grid -->
+        <div class="content-grid">
+            <!-- Left Column -->
+            <div class="left-column">
+                <!-- Current Inventory -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2>📦 Current Inventory</h2>
+                        <input type="text" id="inventorySearch" placeholder="🔍 Search items..." class="search-input">
+                    </div>
+                    <div class="table-container inventory-table-container">
+                        <table id="inventoryTable">
+                            <thead>
+                                <tr>
+                                    <th>Item Name</th>
+                                    <th>Current Stock</th>
+                                    <th>Reorder Point</th>
+                                    <th>Next Expiry Date</th>
+                                    <th>Days to Expiry</th>
+                                    <th>Status</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventoryTableBody">
+                                <tr>
+                                    <td colspan="7" class="no-data">No inventory data. Import and optimize first.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Reorder Recommendations -->
+                <section class="section">
+                    <h2>🛒 Items to Reorder</h2>
+                    <div class="table-container reorder-table-container">
+                        <table id="reorderTable">
+                            <thead>
+                                <tr>
+                                    <th>Item Name</th>
+                                    <th>Current Stock</th>
+                                    <th>Suggested Order</th>
+                                    <th>Unit Cost</th>
+                                    <th>Total Cost</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reorderTableBody">
+                                <tr>
+                                    <td colspan="5" class="no-data">No items need reordering</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Right Column -->
+            <div class="right-column">
+                <!-- Smart Order Assistant -->
+                <section class="section">
+                    <h2>🧠 Smart Order Assistant</h2>
+                    <div class="smart-order-controls">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="smartOrderBudget">Budget (₹, optional)</label>
+                            <input type="number" id="smartOrderBudget" min="0" step="0.01" placeholder="e.g. 50000">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="smartOrderStrategy">Ordering Strategy</label>
+                            <select id="smartOrderStrategy">
+                                <option value="eoq" selected>EOQ</option>
+                                <option value="periodic_monthly">Periodic Monthly</option>
+                                <option value="periodic_quarterly">Periodic Quarterly</option>
+                                <option value="periodic_biannual">Periodic Bi-Annual</option>
+                                <option value="min_max">Min-Max</option>
+                                <option value="ven_critical">VEN Critical</option>
+                            </select>
+                        </div>
+                        <button id="smartOrderRunBtn" class="btn btn-primary">Generate Recommendations</button>
+                    </div>
+
+                    <div id="smartOrderSummary" class="smart-order-summary" style="display:none;"></div>
+
+                    <div class="table-container smart-order-table-container">
+                        <table id="smartOrderTable">
+                            <thead>
+                                <tr>
+                                    <th>Item Name</th>
+                                    <th>Urgency</th>
+                                    <th>Recommended Qty</th>
+                                    <th>Unit Cost</th>
+                                    <th>Estimated Cost</th>
+                                    <th>Reason</th>
+                                </tr>
+                            </thead>
+                            <tbody id="smartOrderTableBody">
+                                <tr>
+                                    <td colspan="6" class="no-data">Click "Generate Recommendations" to see smart order suggestions.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Item Details Modal -->
+    <div id="itemDetailsModal" class="modal">
+        <div class="modal-content modal-content-wide">
+            <span class="close" onclick="closeItemDetails()">&times;</span>
+            <h2 id="detailsItemName" style="margin-bottom: 8px; color: #667eea;"></h2>
+            <p id="detailsItemStatus" style="margin-bottom: 16px; font-size: 13px; color: #888;"></p>
+
+            <!-- Tabs -->
+            <div class="details-tabs">
+                <button class="details-tab active" onclick="switchDetailsTab('overview', this)">📊 Overview</button>
+                <button class="details-tab" onclick="switchDetailsTab('sales', this)">📈 Sales History (90d)</button>
+                <button class="details-tab" onclick="switchDetailsTab('purchases', this)">📥 Purchase History</button>
+            </div>
+
+            <!-- Loading -->
+            <div id="detailsLoadingMsg" style="text-align:center; padding: 40px; color: #667eea; font-size: 15px;">⏳ Loading details...</div>
+
+            <!-- Overview Tab -->
+            <div id="overviewTab" class="details-tab-content" style="display:none;">
+                <div class="details-metrics-grid" id="detailsMetricsGrid"></div>
+                <div id="detailsReorderNote" class="reorder-recommendation" style="display:none;"></div>
+            </div>
+
+            <!-- Sales Tab -->
+            <div id="salesTab" class="details-tab-content" style="display:none;">
+                <canvas id="salesTrendChart" height="110"></canvas>
+                <div class="table-container" style="max-height: 220px; margin-top: 16px;">
+                    <table>
+                        <thead><tr><th>Date</th><th>Qty Sold</th><th>Unit Price</th><th>Total Amount</th></tr></thead>
+                        <tbody id="recentSalesBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Purchases Tab -->
+            <div id="purchasesTab" class="details-tab-content" style="display:none;">
+                <div class="table-container" style="max-height: 380px;">
+                    <table>
+                        <thead><tr><th>Date</th><th>Qty</th><th>Unit Cost</th><th>Total</th><th>Supplier</th></tr></thead>
+                        <tbody id="recentPurchasesBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth-guard.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

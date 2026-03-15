@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiSolve — Billing & Transactions</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="billing-styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 1rem 0;">
+        <div class="nav-container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center;">
+            <div class="nav-brand">
+                <h1 style="color: white; font-size: 1.5rem; margin: 0;">📊 OptiSolve</h1>
+                <p style="color: rgba(255,255,255,0.8); font-size: 0.85rem; margin: 0;">Billing System</p>
+            </div>
+            <div class="nav-links" style="display: flex; gap: 1rem;">
+                <a href="overview.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">🏠 Home</a>
+                <a href="masters.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">📚 Masters</a>
+                <a href="billing.html" style="color: white; background: rgba(255,255,255,0.2); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; font-weight: 600;">💰 Billing</a>
+                <a href="optimize.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">📈 Optimize Inventory</a>
+                <a href="dashboard.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">📊 Daily Dashboard</a>
+                <a href="transactions.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">🧾 Transactions</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="billing-container">
+        <!-- Bill Form Header -->
+        <div class="bill-header-section">
+            <div class="bill-header-row">
+                <div class="bill-header-item">
+                    <label>Bill No.</label>
+                    <span id="billNumber" class="bill-value">-</span>
+                </div>
+                <div class="bill-header-item">
+                    <label>Date</label>
+                    <span id="billDate" class="bill-value">-</span>
+                </div>
+            </div>
+            
+            <div class="bill-header-row">
+                <div class="bill-header-item-large">
+                    <label>Customer</label>
+                    <select id="customerSelect" class="bill-select">
+                        <option value="">-- Select Customer --</option>
+                    </select>
+                </div>
+                <div class="bill-header-item">
+                    <label>Credit Limit</label>
+                    <span id="customerCreditLimit" class="bill-value">₹0</span>
+                </div>
+            </div>
+
+            <div class="bill-header-row">
+                <div class="bill-header-item-large">
+                    <label>Search & Add Item</label>
+                    <input type="text" id="itemSearch" class="bill-select" placeholder="Medicine name or code...">
+                </div>
+                <div id="searchResults" class="search-results" style="display:none;">
+                    <div id="itemsList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Item Details Form (Hidden) -->
+        <div id="itemDetailsForm" class="item-details-form" style="display:none;">
+            <div class="form-row-inline">
+                <div class="form-item">
+                    <label>Item</label>
+                    <input type="text" id="selectedItemName" class="bill-input" disabled>
+                </div>
+                <div class="form-item">
+                    <label>Rate</label>
+                    <input type="number" id="itemUnitPrice" class="bill-input" min="0" step="0.01">
+                </div>
+                <div class="form-item">
+                    <label>Qty</label>
+                    <input type="number" id="itemQuantity" class="bill-input" value="1" min="1" step="0.01">
+                </div>
+                <div class="form-item">
+                    <label>Batch</label>
+                    <input type="text" id="itemBatchNumber" class="bill-input">
+                </div>
+                <div class="form-item">
+                    <label>Expiry</label>
+                    <input type="date" id="itemExpiryDate" class="bill-input">
+                </div>
+                <button type="button" id="addToCartBtn" class="btn-add">Add</button>
+            </div>
+        </div>
+
+        <!-- Items Table -->
+        <div class="bill-table-section">
+            <table class="bill-items-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Batch</th>
+                        <th>Qty</th>
+                        <th>Rate</th>
+                        <th>GST%</th>
+                        <th>Amount</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="cartTableBody">
+                    <tr id="emptyCart"><td colspan="7" style="text-align:center; color:#999; padding:40px;">No items added yet</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Bill Footer Section -->
+        <div class="bill-footer-section">
+            <div class="footer-left">
+                <div class="footer-item">
+                    <label>Remarks</label>
+                    <input type="text" class="footer-input" placeholder="Notes...">
+                </div>
+            </div>
+            
+            <div class="footer-right">
+                <div class="footer-row">
+                    <span class="footer-label">Subtotal:</span>
+                    <span id="summarySubtotal" class="footer-value">₹0.00</span>
+                </div>
+                
+                <div class="footer-row">
+                    <span class="footer-label">Total GST:</span>
+                    <span id="summaryGST" class="footer-value">₹0.00</span>
+                </div>
+                
+                <div class="footer-row">
+                    <label class="footer-label">Discount (₹):</label>
+                    <input type="number" id="discountAmount" class="footer-input-small" value="0" min="0" step="0.01" onchange="updateTotal()">
+                </div>
+                
+                <div class="footer-row total">
+                    <span class="footer-label-total">Total Amount:</span>
+                    <span id="summaryTotal" class="footer-value-total">₹0.00</span>
+                </div>
+                
+                <div class="footer-row">
+                    <label class="footer-label">Payment Mode *</label>
+                    <select id="paymentMode" class="footer-select">
+                        <option value="">Select mode</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="bill-action-buttons">
+            <button type="button" id="finalizeBillBtn" class="btn-finalize">✓ Finalize Bill</button>
+            <button type="button" id="resetBillBtn" class="btn-reset">↻ Reset</button>
+        </div>
+
+        <!-- Status Message -->
+        <div id="statusMessage" class="status-message"></div>
+    </div>
+
+    <script src="billing.js"></script>
+</body>
+</html>

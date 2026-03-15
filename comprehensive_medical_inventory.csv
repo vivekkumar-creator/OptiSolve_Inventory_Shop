@@ -1,0 +1,26 @@
+item_id,item_name,generic_name,strength,form,category,manufacturer,unit_cost,supply_price,current_stock,reorder_level,max_stock,shelf_life_days,expiry_date,annual_demand,supplier,gst_percentage,batch_number,storage_temp,storage_condition
+MED001,Paracetamol,Paracetamol,500mg,Tablet,Analgesic/Antipyretic,Cipla,2.50,2.00,650,200,1000,730,2027-03-13,5200,Pharma Supplier A,5,BTH202503001,Room Temperature,Dry Place
+MED002,Amoxicillin,Amoxicillin Trihydrate,250mg,Capsule,Antibiotic,GSK,5.75,4.50,480,150,800,545,2027-02-15,3800,Global Pharma,5,BTH202502015,Room Temperature,Dry Place
+MED003,Ibuprofen,Ibuprofen,400mg,Tablet,Analgesic/Anti-inflammatory,Ranbaxy,4.25,3.30,420,150,600,730,2027-03-13,3200,Pharma Supplier A,5,BTH202503002,Room Temperature,Dry Place
+MED004,Metformin,Metformin Hydrochloride,500mg,Tablet,Antidiabetic,Novartis,1.80,1.40,1200,400,1800,730,2027-03-13,8500,Global Pharma,5,BTH202503003,Room Temperature,Dry Place
+MED005,Omeprazole,Omeprazole,20mg,Capsule,Gastric Protection,Mylan,3.50,2.80,680,200,1000,730,2027-03-13,4200,Premium Pharma,5,BTH202503004,Room Temperature,Dry Place
+MED006,Atorvastatin,Atorvastatin Calcium,10mg,Tablet,Cholesterol Management,Cipla,8.50,6.75,320,100,500,730,2027-03-13,2400,Global Pharma,5,BTH202503005,Room Temperature,Dry Place
+MED007,Aspirin,Acetylsalicylic Acid,75mg,Tablet,Antiplatelet,Bayer,1.50,1.20,950,300,1500,730,2027-03-13,6800,Pharma Supplier A,5,BTH202503006,Room Temperature,Dry Place
+MED008,Vitamin C,Ascorbic Acid,500mg,Tablet,Vitamin Supplement,Merck,3.25,2.50,280,100,500,365,2027-03-13,2100,Premium Pharma,5,BTH202503007,Room Temperature,Dry Place
+MED009,Multivitamin,Multivitamin Minerals,Combination,Capsule,Vitamin Supplement,Abbott,7.25,5.80,160,50,300,365,2027-03-13,1280,Pharma Supplier A,5,BTH202503008,Room Temperature,Dry Place
+MED010,Cough Syrup,Dextromethorphan + Chlorpheniramine,5ml/5ml,Liquid,Cough Suppressant,Benadryl,8.50,6.80,220,80,400,180,2026-09-13,1850,Global Pharma,5,BTH202509001,Room Temperature,Dry Place
+MED011,Antibiotic Ointment,Neomycin + Bacitracin,1%,Ointment,Topical Antibiotic,Cipla,5.50,4.30,115,40,200,730,2027-03-13,890,Premium Pharma,5,BTH202503009,Room Temperature,Dry Place
+MED012,Pain Relief Gel,Diclofenac Sodium,1%,Gel,Topical Analgesic,Voltaren,9.50,7.60,180,60,300,730,2027-03-13,1420,Pharma Supplier A,5,BTH202503010,Room Temperature,Dry Place
+MED013,Antacid Tablets,Calcium Carbonate,500mg,Tablet,Gastric Relief,Rolaids,3.80,3.00,350,120,600,545,2027-02-15,2800,Global Pharma,5,BTH202502016,Room Temperature,Dry Place
+MED014,Antiseptic Liquid,Povidone Iodine,5%,Liquid,Disinfectant,Savlon,6.80,5.40,125,40,250,545,2027-02-15,980,Premium Pharma,5,BTH202502017,Room Temperature,Dry Place
+MED015,Insulin Injection,Human Insulin,100IU/ml,Injectable,Antidiabetic,Novo Nordisk,45.00,36.00,60,20,100,90,2026-06-13,450,Premium Pharma,5,BTH202506001,-2 to 8°C,Refrigerated
+MED016,Diabetes Test Strips,Glucose Testing,Individual,Strip,Diagnostic,AccuChek,28.00,22.40,85,30,150,365,2027-03-13,650,Pharma Supplier A,5,BTH202503011,Room Temperature,Dry Place
+MED017,Bandages Sterile,Sterile Gauze,10x10cm,Dressing,First Aid,3M,4.25,3.40,200,70,400,1095,2028-03-13,1600,Global Pharma,5,BTH202503012,Room Temperature,Dry Place
+MED018,Thermometer Digital,Electronic Thermometer,Digital,Device,Diagnostic,Omron,12.50,10.00,35,10,60,1460,2029-03-13,280,Premium Pharma,5,BTH202503013,Room Temperature,Dry Place
+MED019,Blood Pressure Monitor,Automatic BP Monitor,Digital,Device,Diagnostic,Omron,85.00,68.00,15,5,30,1825,2030-03-13,120,Premium Pharma,5,BTH202503014,Room Temperature,Dry Place
+MED020,First Aid Kit,Complete First Aid Kit,Standard,Kit,Emergency Kit,Acme,22.50,18.00,25,10,50,1460,2029-03-13,180,Pharma Supplier A,5,BTH202503015,Room Temperature,Dry Place
+MED021,Syrup for Cough,Guaifenesin + Codeine,5ml,Liquid,Cough Suppressant,Searle,7.50,6.00,300,100,500,180,2026-09-13,2400,Global Pharma,5,BTH202509002,Room Temperature,Dry Place
+MED022,Eye Drops,Moxifloxacin,0.5%,Drops,Ophthalmic,Vigamox,15.00,12.00,80,25,150,365,2027-03-13,640,Premium Pharma,5,BTH202503016,Room Temperature,Dry Place
+MED023,Muscle Relaxant,Metaxalone,400mg,Tablet,Muscle Relaxer,Robbins,6.75,5.40,200,70,350,730,2027-03-13,1600,Pharma Supplier A,5,BTH202503017,Room Temperature,Dry Place
+MED024,Allergy Tablet,Cetirizine Hydrochloride,10mg,Tablet,Antihistamine,Cipla,4.50,3.60,420,150,600,730,2027-03-13,3300,Global Pharma,5,BTH202503018,Room Temperature,Dry Place
+MED025,Sleeping Pill,Melatonin,5mg,Tablet,Sleep Aid,Natrol,8.75,7.00,150,50,250,730,2027-03-13,1200,Premium Pharma,5,BTH202503019,Room Temperature,Dry Place

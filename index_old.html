@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiSolve - Smart Inventory Optimization</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>📊 OptiSolve</h1>
+                <p class="tagline">Smart Inventory Optimization for Small Businesses</p>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="active">Import & Optimize</a>
+                <a href="dashboard.html" class="btn-dashboard">📊 Daily Dashboard</a>
+                <a href="#industries">Industries</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Optimize Your Inventory. Maximize Your Profits.</h2>
+            <p>Upload your inventory data and get AI-powered recommendations in minutes</p>
+            <button class="btn-primary" onclick="scrollToUpload()">Get Started Free</button>
+        </div>
+    </section>
+
+    <!-- Main Application -->
+    <main class="container main-content">
+        
+        <!-- Step 1: Select Business Type -->
+        <section class="card" id="step-business-type">
+            <h2>Step 1: Select Your Business Type</h2>
+            <div class="business-types" id="businessTypes">
+                <div class="business-card" data-type="textile">
+                    <div class="icon">👔</div>
+                    <h3>Textile Shop</h3>
+                    <p>Clothing, fabrics, garments</p>
+                </div>
+                <div class="business-card" data-type="medical">
+                    <div class="icon">💊</div>
+                    <h3>Medical Store</h3>
+                    <p>Pharmacy, medicines, healthcare</p>
+                </div>
+                <div class="business-card" data-type="restaurant">
+                    <div class="icon">🍽️</div>
+                    <h3>Restaurant</h3>
+                    <p>Food service, catering</p>
+                </div>
+                <div class="business-card" data-type="retail">
+                    <div class="icon">🏪</div>
+                    <h3>Retail Store</h3>
+                    <p>General retail, shops</p>
+                </div>
+                <div class="business-card" data-type="general">
+                    <div class="icon">📦</div>
+                    <h3>Other</h3>
+                    <p>General business</p>
+                </div>
+            </div>
+            <div id="businessTypeSelected" class="selection-info" style="display: none;">
+                <p>Selected: <strong id="selectedBusinessName"></strong></p>
+            </div>
+        </section>
+
+        <!-- Step 2: Upload Data -->
+        <section class="card" id="step-upload" style="display: none;">
+            <h2>Step 2: Upload Your Data</h2>
+            
+            <!-- Inventory Master Upload -->
+            <div style="margin-bottom: 2rem;">
+                <h3>📦 Inventory Master File</h3>
+                <p class="hint">Required: item_name, unit_cost, current_stock (Excel/CSV)</p>
+                
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📁</div>
+                    <p>Drag & drop inventory file or click to browse</p>
+                    <input type="file" id="fileInput" accept=".xlsx,.xls,.csv,.xml" style="display: none;">
+                </div>
+
+                <div id="fileInfo" class="file-info" style="display: none;">
+                    <h3>Inventory Preview</h3>
+                    <div id="fileDetails"></div>
+                    <div id="dataPreview"></div>
+                </div>
+            </div>
+
+            <!-- Sales History Upload -->
+            <div style="margin-bottom: 2rem;">
+                <h3>📊 Sales History File (Optional but Recommended)</h3>
+                <p class="hint">Upload past sales data for AI demand forecasting: date, item_name, quantity_sold (CSV)</p>
+                
+                <div class="upload-area" id="salesUploadArea" style="border-color: #10b981;">
+                    <div class="upload-icon">📈</div>
+                    <p>Drag & drop sales history or click to browse</p>
+                    <input type="file" id="salesFileInput" accept=".csv" style="display: none;">
+                </div>
+
+                <div id="salesFileInfo" class="file-info" style="display: none;">
+                    <h3>Sales History Preview</h3>
+                    <div id="salesFileDetails"></div>
+                    <p style="margin-top: 1rem; padding: 1rem; background: #ecfdf5; border-radius: 8px; color: #059669;">
+                        <strong>✨ AI Forecasting Enabled:</strong> System will predict future demand from your sales patterns
+                    </p>
+                </div>
+            </div>
+
+            <div class="upload-progress" id="uploadProgress" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p id="progressText">Uploading...</p>
+            </div>
+        </section>
+
+        <!-- Step 3: Optimization Parameters (Optional) -->
+        <section class="card" id="step-parameters" style="display: none;">
+            <h2>Step 3: Optimization Parameters (Optional)</h2>
+            <p class="hint">These are automatically calculated but you can customize them</p>
+            
+            <div class="param-grid">
+                <div class="param-item">
+                    <label for="orderingStrategy">Ordering Strategy</label>
+                    <select id="orderingStrategy">
+                        <option value="eoq" selected>EOQ - Optimal Cost (Recommended)</option>
+                        <option value="periodic_monthly">Periodic Review - Monthly</option>
+                        <option value="periodic_quarterly">Periodic Review - Quarterly (3 months)</option>
+                        <option value="periodic_biannual">Periodic Review - Bi-Annual (6 months)</option>
+                        <option value="min_max">Min-Max (s,S) Policy</option>
+                        <option value="ven_critical">VEN-Based (Medical Critical Items)</option>
+                    </select>
+                    <p class="hint" style="font-size: 0.8rem; margin-top: 0.3rem;">Choose ordering frequency</p>
+                </div>
+                <div class="param-item">
+                    <label for="budgetConstraint">Budget Constraint (Optional)</label>
+                    <input type="number" id="budgetConstraint" placeholder="e.g., 50000">
+                </div>
+                <div class="param-item">
+                    <label for="serviceLevel">Service Level (%)</label>
+                    <select id="serviceLevel">
+                        <option value="0.90">90% - Normal</option>
+                        <option value="0.95" selected>95% - Good</option>
+                        <option value="0.99">99% - Critical</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn-primary btn-large" id="optimizeBtn" onclick="runOptimization()">
+                🚀 Optimize My Inventory
+            </button>
+        </section>
+
+        <!-- Results Section -->
+        <section class="card" id="step-results" style="display: none;">
+            <h2>📊 Optimization Results</h2>
+            
+            <!-- Savings Banner -->
+            <div class="savings-banner" id="savingsBanner" style="display: none;">
+                <div class="savings-content">
+                    <div class="savings-icon">💰</div>
+                    <div>
+                        <h3>Potential Annual Savings</h3>
+                        <p class="savings-value" id="savingsAmount">₹0</p>
+                        <p class="savings-detail" id="savingsDetail">By following OptiSolve recommendations</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="summary-grid" id="summaryCards">
+                <div class="summary-card">
+                    <div class="summary-icon">💰</div>
+                    <div class="summary-content">
+                        <h3>Optimized Annual Cost</h3>
+                        <p class="summary-value" id="totalCost">$0</p>
+                        <p class="summary-subtitle" id="costBreakdown" style="font-size: 0.75rem; color: #64748b; margin-top: 0.25rem;"></p>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">📦</div>
+                    <div class="summary-content">
+                        <h3>Total Items</h3>
+                        <p class="summary-value" id="totalItems">0</p>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">🔄</div>
+                    <div class="summary-content">
+                        <h3>Orders Per Year</h3>
+                        <p class="summary-value" id="totalOrders">0</p>
+                        <p class="summary-subtitle" style="font-size: 0.75rem; color: #64748b; margin-top: 0.25rem;">vs random ordering</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABC Analysis Chart -->
+            <div class="chart-container">
+                <h3>ABC Analysis - Inventory Classification</h3>
+                <canvas id="abcChart"></canvas>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="recommendations" id="recommendations">
+                <h3>💡 Recommendations</h3>
+                <ul id="recommendationsList"></ul>
+            </div>
+
+            <!-- Detailed Results Table -->
+            <div class="results-table-container">
+                <h3>Detailed Optimization Results</h3>
+                <div class="table-controls">
+                    <input type="text" id="searchTable" placeholder="Search items..." onkeyup="filterTable()">
+                    <button class="btn-secondary" onclick="exportResults()">📥 Export to Excel</button>
+                </div>
+                <div class="table-wrapper">
+                    <table id="resultsTable">
+                        <thead>
+                            <tr>
+                                <th>Item Name</th>
+                                <th>VEN</th>
+                                <th>Order Quantity</th>
+                                <th>Reorder Point</th>
+                                <th>Safety Stock</th>
+                                <th>Orders/Year</th>
+                                <th>Annual Cost</th>
+                                <th>Recommendation</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn-secondary" onclick="startOver()">Start Over</button>
+                <button class="btn-success" onclick="loadIntoDashboard()">✅ Load to Daily Dashboard</button>
+                <button class="btn-primary" onclick="downloadReport()">📄 Download Full Report</button>
+            </div>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+            <div class="spinner"></div>
+            <p>Optimizing your inventory...</p>
+        </div>
+
+    </main>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2>How OptiSolve Works</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Select Business Type</h3>
+                    <p>Choose your industry to get customized optimization models</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Upload Data</h3>
+                    <p>Upload inventory data from Excel, Tally, or CSV</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Get Results</h3>
+                    <p>Receive optimal order quantities and reorder points</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Save Money</h3>
+                    <p>Implement recommendations to reduce inventory costs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 OptiSolve. Making inventory optimization accessible to everyone.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

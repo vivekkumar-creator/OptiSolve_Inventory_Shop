@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiSolve — Masters Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="masters-styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>📚 OptiSolve Billing</h1>
+                <p class="tagline">Masters Management</p>
+            </div>
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+                <a href="#" class="nav-link active" data-tab="section-overview">📚 Masters</a>
+                <a href="#" class="nav-link" data-tab="section-transactions">💳 Billing</a>
+                <a href="profile.html" class="nav-link">👤 Profile</a>
+            </div>
+            <div class="nav-user-panel" id="navUserPanel">
+                <span class="nav-user-name" id="navUserName"></span>
+                <button class="btn-nav-logout" id="navLogoutBtn" type="button">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="masters-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>📚 Masters Management</h1>
+            <p>Configure and manage your inventory, customer, and supplier masters.</p>
+        </div>
+
+        <div class="masters-section">
+            <!-- Master Tabs -->
+            <div class="master-tabs">
+                <button class="master-tab-btn active" data-master="units">📏 Units</button>
+                <button class="master-tab-btn" data-master="packing">📦 Packing Types</button>
+                <button class="master-tab-btn" data-master="items">💊 Items</button>
+                <button class="master-tab-btn" data-master="customers">👥 Customers</button>
+                <button class="master-tab-btn" data-master="suppliers">🏢 Suppliers</button>
+            </div>
+
+            <!-- ═══ Units Master ═══ -->
+            <div id="section-units" class="master-section active">
+                <div class="master-card">
+                    <div class="master-card-header">
+                        <h2>📏 Units Master</h2>
+                        <button id="addUnitBtn" class="btn-add" type="button">➕ Add Unit</button>
+                    </div>
+                    
+                    <!-- Add/Edit Units Form -->
+                    <form id="unitForm" class="master-form" style="display:none;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Unit Code *</label>
+                                <input type="text" id="unitCode" class="form-input" placeholder="e.g., TAB, ML, GM" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Unit Name *</label>
+                                <input type="text" id="unitName" class="form-input" placeholder="e.g., Tablet, Milliliter" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Short Name</label>
+                                <input type="text" id="unitShortName" class="form-input" placeholder="e.g., T, ML, G">
+                            </div>
+                            <div class="form-group">
+                                <label>Decimal Places</label>
+                                <input type="number" id="unitDecimalPlaces" class="form-input" value="2" min="0" max="4">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-submit">💾 Save Unit</button>
+                            <button type="button" class="btn-cancel" onclick="document.getElementById('unitForm').style.display='none';">Cancel</button>
+                        </div>
+                        <p id="unitMessage" class="form-message"></p>
+                    </form>
+
+                    <!-- Units Table -->
+                    <div class="master-table-wrap">
+                        <table class="master-table">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Name</th>
+                                    <th>Short</th>
+                                    <th>Decimals</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="unitsTableBody">
+                                <tr><td colspan="5" class="table-loading">Loading units...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ Packing Types Master ═══ -->
+            <div id="section-packing" class="master-section" style="display:none;">
+                <div class="master-card">
+                    <div class="master-card-header">
+                        <h2>📦 Packing Types Master</h2>
+                        <button id="addPackingBtn" class="btn-add" type="button">➕ Add Packing</button>
+                    </div>
+
+                    <form id="packingForm" class="master-form" style="display:none;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Packing Name *</label>
+                                <input type="text" id="packingName" class="form-input" placeholder="e.g., Strip, Box, Vial" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Short Code</label>
+                                <input type="text" id="packingShortCode" class="form-input" placeholder="e.g., STR, BOX, VIAL">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-submit">💾 Save Packing</button>
+                            <button type="button" class="btn-cancel" onclick="document.getElementById('packingForm').style.display='none';">Cancel</button>
+                        </div>
+                        <p id="packingMessage" class="form-message"></p>
+                    </form>
+
+                    <div class="master-table-wrap">
+                        <table class="master-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Short Code</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="packingTableBody">
+                                <tr><td colspan="3" class="table-loading">Loading packing types...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ Items Master ═══ -->
+            <div id="section-items" class="master-section" style="display:none;">
+                <div class="master-card">
+                    <div class="master-card-header">
+                        <h2>💊 Items Master</h2>
+                        <button id="addItemBtn" class="btn-add" type="button">➕ Add Item</button>
+                    </div>
+
+                    <form id="itemForm" class="master-form" style="display:none;">
+                        <div class="form-section-title">Basic Information</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Item Code</label>
+                                <input type="text" id="itemCode" class="form-input" placeholder="Auto-generated if empty">
+                            </div>
+                            <div class="form-group">
+                                <label>Item Name *</label>
+                                <input type="text" id="itemName" class="form-input" placeholder="Medicine/Product Name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-section-title">Classification</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>HSN Code</label>
+                                <input type="text" id="itemHsnCode" class="form-input" placeholder="30049090">
+                            </div>
+                            <div class="form-group">
+                                <label>SAC Code</label>
+                                <input type="text" id="itemSacCode" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>GST Slab (%)</label>
+                                <select id="itemGstSlab" class="form-input">
+                                    <option value="0">0%</option>
+                                    <option value="5">5%</option>
+                                    <option value="12">12%</option>
+                                    <option value="18" selected>18%</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-section-title">Manufacturer & Company</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Company/Distributor</label>
+                                <input type="text" id="itemCompany" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>Manufacturer</label>
+                                <input type="text" id="itemManufacturer" class="form-input">
+                            </div>
+                        </div>
+
+                        <div class="form-section-title">Units & Packing</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Unit</label>
+                                <select id="itemUnit" class="form-input"></select>
+                            </div>
+                            <div class="form-group">
+                                <label>Packing Type</label>
+                                <select id="itemPacking" class="form-input"></select>
+                            </div>
+                            <div class="form-group">
+                                <label>Qty per Pack</label>
+                                <input type="number" id="itemPackingQty" class="form-input" value="1" min="1" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="form-section-title">Pricing & Stock</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>MRP</label>
+                                <input type="number" id="itemMrp" class="form-input" min="0" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label>Purchase Rate</label>
+                                <input type="number" id="itemPurchaseRate" class="form-input" min="0" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label>Selling Rate</label>
+                                <input type="number" id="itemSellingRate" class="form-input" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="form-section-title">Shelf Life & Stock Levels</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Shelf Life (days)</label>
+                                <input type="number" id="itemShelfLife" class="form-input" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Rack Location</label>
+                                <input type="text" id="itemRackLocation" class="form-input" placeholder="e.g., A-01">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Minimum Stock</label>
+                                <input type="number" id="itemMinStock" class="form-input" min="0" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label>Maximum Stock</label>
+                                <input type="number" id="itemMaxStock" class="form-input" min="0" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label>Reorder Qty</label>
+                                <input type="number" id="itemReorderQty" class="form-input" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="form-section-title">Compliance Flags</div>
+                        <div class="form-checkboxes">
+                            <div>
+                                <input type="checkbox" id="itemScheduleH" class="form-checkbox">
+                                <label for="itemScheduleH">Schedule H Drug</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="itemScheduleH1" class="form-checkbox">
+                                <label for="itemScheduleH1">Schedule H1 Drug</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="itemScheduleX" class="form-checkbox">
+                                <label for="itemScheduleX">Schedule X Drug</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="itemNarcotic" class="form-checkbox">
+                                <label for="itemNarcotic">Narcotic</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="itemRequiresPrescription" class="form-checkbox">
+                                <label for="itemRequiresPrescription">Requires Prescription</label>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-submit">💾 Save Item</button>
+                            <button type="button" class="btn-cancel" onclick="document.getElementById('itemForm').style.display='none';">Cancel</button>
+                        </div>
+                        <p id="itemMessage" class="form-message"></p>
+                    </form>
+
+                    <div class="master-table-wrap">
+                        <table class="master-table">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Name</th>
+                                    <th>HSN</th>
+                                    <th>Company</th>
+                                    <th>MRP</th>
+                                    <th>Purchase Rate</th>
+                                    <th>GST %</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="itemsTableBody">
+                                <tr><td colspan="8" class="table-loading">Loading items...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ Customers Master ═══ -->
+            <div id="section-customers" class="master-section" style="display:none;">
+                <div class="master-card">
+                    <div class="master-card-header">
+                        <h2>👥 Customers Master</h2>
+                        <button id="addCustomerBtn" class="btn-add" type="button">➕ Add Customer</button>
+                    </div>
+
+                    <form id="customerForm" class="master-form" style="display:none;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Customer Code</label>
+                                <input type="text" id="customerCode" class="form-input" placeholder="Auto-generated if empty">
+                            </div>
+                            <div class="form-group">
+                                <label>Customer Name *</label>
+                                <input type="text" id="customerName" class="form-input" placeholder="Full Name" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Customer Type</label>
+                                <select id="customerType" class="form-input">
+                                    <option value="">Select Type</option>
+                                    <option value="retail">Retail</option>
+                                    <option value="wholesale">Wholesale</option>
+                                    <option value="hospital">Hospital</option>
+                                    <option value="clinic">Clinic</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="customerPhone" class="form-input">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="customerEmail" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>GSTIN</label>
+                                <input type="text" id="customerGstin" class="form-input" placeholder="27ABCDE1234F1Z5">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Address</label>
+                                <textarea id="customerAddress" class="form-input" rows="2"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" id="customerCity" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>State</label>
+                                <input type="text" id="customerState" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>Postal Code</label>
+                                <input type="text" id="customerPostalCode" class="form-input">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Credit Limit (₹)</label>
+                                <input type="number" id="customerCreditLimit" class="form-input" min="0" step="100">
+                            </div>
+                            <div class="form-group">
+                                <label>Credit Days</label>
+                                <input type="number" id="customerCreditDays" class="form-input" min="0">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-submit">💾 Save Customer</button>
+                            <button type="button" class="btn-cancel" onclick="document.getElementById('customerForm').style.display='none';">Cancel</button>
+                        </div>
+                        <p id="customerMessage" class="form-message"></p>
+                    </form>
+
+                    <div class="master-table-wrap">
+                        <table class="master-table">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Name</th>
+                                    <th>Type</th>
+                                    <th>Phone</th>
+                                    <th>City</th>
+                                    <th>Credit Limit</th>
+                                    <th>Outstanding</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customersTableBody">
+                                <tr><td colspan="8" class="table-loading">Loading customers...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ Suppliers Master ═══ -->
+            <div id="section-suppliers" class="master-section" style="display:none;">
+                <div class="master-card">
+                    <div class="master-card-header">
+                        <h2>🏢 Suppliers Master</h2>
+                        <button id="addSupplierBtn" class="btn-add" type="button">➕ Add Supplier</button>
+                    </div>
+
+                    <form id="supplierForm" class="master-form" style="display:none;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Supplier Code</label>
+                                <input type="text" id="supplierCode" class="form-input" placeholder="Auto-generated if empty">
+                            </div>
+                            <div class="form-group">
+                                <label>Supplier Name *</label>
+                                <input type="text" id="supplierName" class="form-input" placeholder="Full Name" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="supplierPhone" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="supplierEmail" class="form-input">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>GSTIN</label>
+                                <input type="text" id="supplierGstin" class="form-input" placeholder="27ABCDE1234F1Z5">
+                            </div>
+                            <div class="form-group">
+                                <label>Drug License No.</label>
+                                <input type="text" id="supplierDrugLicense" class="form-input">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Address</label>
+                                <textarea id="supplierAddress" class="form-input" rows="2"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" id="supplierCity" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>State</label>
+                                <input type="text" id="supplierState" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>Postal Code</label>
+                                <input type="text" id="supplierPostalCode" class="form-input">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Credit Limit (₹)</label>
+                                <input type="number" id="supplierCreditLimit" class="form-input" min="0" step="100">
+                            </div>
+                            <div class="form-group">
+                                <label>Credit Days</label>
+                                <input type="number" id="supplierCreditDays" class="form-input" min="0">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-submit">💾 Save Supplier</button>
+                            <button type="button" class="btn-cancel" onclick="document.getElementById('supplierForm').style.display='none';">Cancel</button>
+                        </div>
+                        <p id="supplierMessage" class="form-message"></p>
+                    </form>
+
+                    <div class="master-table-wrap">
+                        <table class="master-table">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Name</th>
+                                    <th>Phone</th>
+                                    <th>City</th>
+                                    <th>Drug License</th>
+                                    <th>Credit Limit</th>
+                                    <th>Outstanding</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="suppliersTableBody">
+                                <tr><td colspan="8" class="table-loading">Loading suppliers...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /masters-section -->
+
+    </div><!-- /masters-container -->
+
+    <script src="masters.js"></script>
+</body>
+</html>

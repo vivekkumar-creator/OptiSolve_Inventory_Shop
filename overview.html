@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiSolve - Overview</title>
+    <link rel="stylesheet" href="dashboard-styles.css">
+    <style>
+        .news-page {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 18px;
+        }
+
+        .news-card {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #ffffff;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: #f1f5f9;
+        }
+
+        .news-card-body {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .news-meta {
+            color: #64748b;
+            font-size: 0.84rem;
+        }
+
+        .news-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1f2937;
+            line-height: 1.35;
+        }
+
+        .news-desc {
+            color: #475569;
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 1rem 0;">
+        <div class="nav-container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center;">
+            <div class="nav-brand">
+                <h1 style="color: white; font-size: 1.5rem; margin: 0;">📊 OptiSolve</h1>
+                <p style="color: rgba(255,255,255,0.8); font-size: 0.85rem; margin: 0;">Overview</p>
+            </div>
+            <div class="nav-links" style="display: flex; gap: 1rem; align-items:center;">
+                <a href="overview.html" style="color: white; background: rgba(255,255,255,0.2); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; font-weight: 600;">🏠 Home</a>
+                <a id="navAdminLink" href="admin.html" style="display:none; color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">🛡️ Admin</a>
+                <a href="masters.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">📚 Masters</a>
+                <a href="billing.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">💰 Billing</a>
+                <a href="optimize.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">📈 Optimize Inventory</a>
+                <a href="dashboard.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">📊 Daily Dashboard</a>
+                <a href="transactions.html" style="color: rgba(255,255,255,0.9); text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">🧾 Transactions</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>🩺 Medicine Insights Hub</h1>
+                <div class="header-actions">
+                    <button id="refreshBtn" class="btn btn-secondary">🔄 Refresh</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="news-page">
+            <section class="section" id="newsSection">
+                <h2>📰 Latest Medicine & Pharma News</h2>
+                <p id="newsUpdatedAt" style="font-size:0.85rem; color:#64748b; margin-bottom:0.8rem;">Loading...</p>
+                <div id="newsList" class="news-grid">
+                    <p class="no-data">Loading latest medicine news...</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="auth-guard.js"></script>
+    <script src="overview.js"></script>
+</body>
+</html>

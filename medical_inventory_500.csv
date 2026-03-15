@@ -1,0 +1,608 @@
+item_name,item_id,generic_name,strength,form,category,manufacturer,unit_cost,supply_price,current_stock,reorder_level,max_stock,shelf_life_days,expiry_date,annual_demand,supplier,gst_percentage,batch_number,storage_temp,storage_condition,lead_time_days,service_level,holding_cost_percentage,ordering_cost,wastage_rate
+Calpol 337mg Blister Pack,MED0001,Paracetamol,10ml,Strip,Analgesic/Antipyretic,Pfizer,2.42,1.71,500,150,1000,730,2028-03-12,1081,Local Distributor,5,BTH20260339393,-2 to 8°C,Refrigerated,9,98,15,58,2.87
+Calpol 578mg Pack of 20,MED0002,Paracetamol,280mg,Injection,Analgesic/Antipyretic,Pfizer,2.51,1.85,682,204,1364,730,2028-03-12,1160,Pharma Supplier A,5,BTH20260320627,Cool Place,Away from Light,6,98,16,75,4.43
+Calpol 537mg Blister Pack,MED0003,Paracetamol,537mg,Strip,Analgesic/Antipyretic,Astra,2.61,1.94,828,248,1656,730,2028-03-12,1003,Pharma Wholesale,5,BTH20260323868,-2 to 8°C,Dry Place,10,90,24,78,0.87
+Calpol 260mg Strip of 15,MED0004,Paracetamol,10ml,Tablet,Analgesic/Antipyretic,Glaxo,2.13,2.13,901,270,1802,730,2028-03-12,1367,Local Distributor,5,BTH20260379295,-2 to 8°C,Refrigerated,5,90,21,86,0.61
+Calpol 1 units Strip of 10,MED0005,Paracetamol,101mg,Capsule,Analgesic/Antipyretic,Lupin,2.45,1.77,532,159,1064,730,2028-03-12,1194,Pharma Wholesale,5,BTH20260321477,Cool Place,Dry Place,4,95,18,86,1.16
+Calpol 172mg Strip of 10,MED0006,Paracetamol,15ml,Strip,Analgesic/Antipyretic,Bayer,2.33,1.95,814,244,1628,730,2028-03-12,1339,Direct Supplier,5,BTH20260346230,Cool Place,Away from Light,9,95,24,98,2.97
+Calpol 292mg Bottle,MED0007,Paracetamol,5ml,Ointment,Analgesic/Antipyretic,Akorn,2.42,1.76,379,113,758,730,2028-03-12,1808,Pharma Wholesale,5,BTH20260354090,-2 to 8°C,Away from Light,9,95,12,51,4.27
+Calpol 797mg Strip of 15,MED0008,Paracetamol,5 units,Capsule,Analgesic/Antipyretic,Bayer,2.67,1.76,496,148,992,730,2028-03-12,1596,Premium Pharma,5,BTH20260383488,Room Temperature,Refrigerated,8,95,25,44,1.04
+Calpol 1 units Strip of 15,MED0009,Paracetamol,15ml,Tablet,Analgesic/Antipyretic,Mylan,2.8,1.77,902,270,1804,730,2028-03-12,1084,Medical Supplies Inc,5,BTH20260332445,Room Temperature,Away from Light,4,90,23,65,0.64
+Calpol 10 units Blister Pack,MED0010,Paracetamol,580mg,Capsule,Analgesic/Antipyretic,Ranbaxy,2.31,1.93,858,257,1716,730,2028-03-12,1950,Pharma Wholesale,5,BTH20260313107,Room Temperature,Refrigerated,8,98,15,84,4.73
+Calpol 554mg Bottle,MED0011,Paracetamol,554mg,Ointment,Analgesic/Antipyretic,Lupin,2.29,2.23,619,185,1238,730,2028-03-12,1209,Premium Pharma,5,BTH20260388353,-2 to 8°C,Dry Place,6,98,25,98,4.34
+Calpol 2 units Bottle,MED0012,Paracetamol,436mg,Capsule,Analgesic/Antipyretic,Pfizer,2.7,1.79,523,156,1046,730,2028-03-12,1595,Direct Supplier,5,BTH20260388230,Cool Place,Away from Light,11,98,10,80,4.79
+Calpol 1 units Pack of 20,MED0013,Paracetamol,1 units,Ointment,Analgesic/Antipyretic,Ranbaxy,2.6,2.24,440,132,880,730,2028-03-12,1292,Pharma Wholesale,5,BTH20260326191,Cool Place,Away from Light,10,95,22,44,2.66
+Calpol 394mg Strip of 15,MED0014,Paracetamol,523mg,Liquid,Analgesic/Antipyretic,Bayer,2.27,1.79,879,263,1758,730,2028-03-12,1337,Local Distributor,5,BTH20260380714,Room Temperature,Away from Light,6,90,10,81,3.19
+Calpol 259mg Strip of 10,MED0015,Paracetamol,353mg,Capsule,Analgesic/Antipyretic,Novartis,2.85,1.99,488,146,976,730,2028-03-12,1737,Local Distributor,5,BTH20260383004,-2 to 8°C,Refrigerated,14,98,14,57,4.61
+Dolo 696mg Pack of 20,MED0016,Paracetamol,696mg,Injection,Analgesic/Antipyretic,Cipla,2.89,2.38,523,156,1046,730,2028-03-12,1891,Local Distributor,5,BTH20260335576,-2 to 8°C,Dry Place,6,98,24,93,2.66
+Dolo 336mg Bottle,MED0017,Paracetamol,119mg,Capsule,Analgesic/Antipyretic,Pfizer,2.87,2.11,376,112,752,730,2028-03-12,1960,Global Pharma,5,BTH20260355729,-2 to 8°C,Dry Place,10,90,11,56,4.52
+Dolo 2 units Strip of 10,MED0018,Paracetamol,498mg,Ointment,Analgesic/Antipyretic,Mylan,2.55,2.02,565,169,1130,730,2028-03-12,1962,Medical Supplies Inc,5,BTH20260310771,-2 to 8°C,Refrigerated,4,98,14,54,1.35
+Dolo 758mg Strip of 15,MED0019,Paracetamol,15ml,Injection,Analgesic/Antipyretic,Pfizer,2.89,2.08,610,183,1220,730,2028-03-12,1629,Direct Supplier,5,BTH20260399315,-2 to 8°C,Refrigerated,9,95,13,74,4.45
+Dolo 272mg Strip of 10,MED0020,Paracetamol,1 units,Ointment,Analgesic/Antipyretic,Glaxo,2.66,2.31,846,253,1692,730,2028-03-12,1709,Pharma Supplier A,5,BTH20260330885,Room Temperature,Away from Light,13,98,11,99,0.76
+Dolo 5 units Strip of 15,MED0021,Paracetamol,259mg,Capsule,Analgesic/Antipyretic,GSK,3.07,2.06,806,241,1612,730,2028-03-12,919,Premium Pharma,5,BTH20260397325,Cool Place,Dry Place,6,90,19,55,1.78
+Dolo 10 units Bottle,MED0022,Paracetamol,442mg,Tablet,Analgesic/Antipyretic,Merck,2.6,2.37,460,138,920,730,2028-03-12,2080,Direct Supplier,5,BTH20260329902,Cool Place,Refrigerated,13,95,17,80,3.78
+Dolo 2 units Blister Pack,MED0023,Paracetamol,2 units,Liquid,Analgesic/Antipyretic,Novartis,3.04,2.5,436,130,872,730,2028-03-12,1357,Global Pharma,5,BTH20260337767,-2 to 8°C,Refrigerated,7,95,21,70,1.47
+Dolo 5 units Blister Pack,MED0024,Paracetamol,317mg,Injection,Analgesic/Antipyretic,Ranbaxy,3.04,2.09,805,241,1610,730,2028-03-12,942,Premium Pharma,5,BTH20260333981,-2 to 8°C,Away from Light,11,90,18,74,4.03
+Dolo 10ml Blister Pack,MED0025,Paracetamol,10ml,Injection,Analgesic/Antipyretic,Sun Pharma,2.49,2.3,340,102,680,730,2028-03-12,1112,Pharma Supplier A,5,BTH20260331227,Cool Place,Away from Light,13,90,22,40,3.29
+Dolo 797mg Pack of 20,MED0026,Paracetamol,70mg,Tablet,Analgesic/Antipyretic,Akorn,2.42,2.22,684,205,1368,730,2028-03-12,1716,Pharma Wholesale,5,BTH20260327507,-2 to 8°C,Away from Light,14,90,22,37,3.46
+Dolo 5ml Blister Pack,MED0027,Paracetamol,340mg,Liquid,Analgesic/Antipyretic,Sun Pharma,3.12,2.27,561,168,1122,730,2028-03-12,1324,Premium Pharma,5,BTH20260326870,-2 to 8°C,Dry Place,4,90,21,48,4.53
+Dolo 895mg Strip of 10,MED0028,Paracetamol,10 units,Capsule,Analgesic/Antipyretic,Akorn,2.68,2.36,300,90,600,730,2028-03-12,1438,Direct Supplier,5,BTH20260328464,Cool Place,Refrigerated,4,98,22,51,0.73
+Dolo 230mg Blister Pack,MED0029,Paracetamol,230mg,Injection,Analgesic/Antipyretic,Lupin,3.15,2.2,301,90,602,730,2028-03-12,1419,Local Distributor,5,BTH20260358920,Cool Place,Refrigerated,8,98,19,82,3.46
+Dolo 10ml Strip of 10,MED0030,Paracetamol,348mg,Injection,Analgesic/Antipyretic,Novartis,2.73,1.98,561,168,1122,730,2028-03-12,1640,Pharma Wholesale,5,BTH20260312674,Cool Place,Away from Light,7,95,15,60,2.46
+Tylenol 105mg Blister Pack,MED0031,Paracetamol,105mg,Injection,Analgesic/Antipyretic,Cipla,2.89,2.38,647,194,1294,730,2028-03-12,1810,Direct Supplier,5,BTH20260318617,Room Temperature,Away from Light,7,95,14,92,2.24
+Tylenol 2 units Strip of 15,MED0032,Paracetamol,2 units,Tablet,Analgesic/Antipyretic,Sun Pharma,2.89,2.15,620,186,1240,730,2028-03-12,1842,Premium Pharma,5,BTH20260386214,-2 to 8°C,Dry Place,8,98,12,93,1.09
+Tylenol 10ml Strip of 15,MED0033,Paracetamol,5 units,Liquid,Analgesic/Antipyretic,Glaxo,3.27,2.31,346,103,692,730,2028-03-12,1611,Pharma Supplier A,5,BTH20260383828,Cool Place,Away from Light,7,98,23,56,2.79
+Tylenol 15ml Strip of 10,MED0034,Paracetamol,5 units,Tablet,Analgesic/Antipyretic,Merck,2.71,2.05,382,114,764,730,2028-03-12,1703,Direct Supplier,5,BTH20260381851,Cool Place,Dry Place,10,90,13,61,4.05
+Tylenol 5 units Strip of 10,MED0035,Paracetamol,5 units,Strip,Analgesic/Antipyretic,Lupin,3.02,2.61,569,170,1138,730,2028-03-12,1113,Premium Pharma,5,BTH20260336255,Cool Place,Refrigerated,14,95,13,78,1.11
+Tylenol 2 units Strip of 10,MED0036,Paracetamol,550mg,Liquid,Analgesic/Antipyretic,Pfizer,2.88,2.65,525,157,1050,730,2028-03-12,1490,Local Distributor,5,BTH20260384796,Room Temperature,Dry Place,6,98,17,63,4.5
+Tylenol 328mg Strip of 10,MED0037,Paracetamol,328mg,Tablet,Analgesic/Antipyretic,Pfizer,2.62,2.36,506,151,1012,730,2028-03-12,1480,Global Pharma,5,BTH20260319203,-2 to 8°C,Dry Place,9,95,22,49,1.91
+Tylenol 15ml Strip of 15,MED0038,Paracetamol,15ml,Capsule,Analgesic/Antipyretic,Glaxo,2.67,2.28,318,95,636,730,2028-03-12,890,Local Distributor,5,BTH20260387014,Room Temperature,Away from Light,7,98,14,43,1.52
+Tylenol 840mg Strip of 15,MED0039,Paracetamol,5 units,Strip,Analgesic/Antipyretic,Merck,2.71,2.27,538,161,1076,730,2028-03-12,1233,Direct Supplier,5,BTH20260321707,Room Temperature,Dry Place,3,98,25,80,1.68
+Tylenol 5ml Bottle,MED0040,Paracetamol,5ml,Tablet,Analgesic/Antipyretic,GSK,2.56,2.71,819,245,1638,730,2028-03-12,1127,Local Distributor,5,BTH20260354333,Cool Place,Dry Place,3,90,11,40,2.65
+Tylenol 57mg Blister Pack,MED0041,Paracetamol,997mg,Capsule,Analgesic/Antipyretic,Cipla,3.17,2.05,360,108,720,730,2028-03-12,1890,Pharma Supplier A,5,BTH20260382779,Cool Place,Refrigerated,14,90,15,84,0.7
+Tylenol 382mg Bottle,MED0042,Paracetamol,5 units,Capsule,Analgesic/Antipyretic,Glaxo,2.82,2.59,359,107,718,730,2028-03-12,1233,Direct Supplier,5,BTH20260397890,Cool Place,Dry Place,9,95,11,35,0.7
+Paracip 480mg Strip of 15,MED0043,Paracetamol,480mg,Liquid,Analgesic/Antipyretic,Bayer,2.29,2.01,757,227,1514,730,2028-03-12,1230,Pharma Wholesale,5,BTH20260356188,Room Temperature,Refrigerated,5,98,17,54,3.22
+Paracip 568mg Blister Pack,MED0044,Paracetamol,189mg,Ointment,Analgesic/Antipyretic,Bayer,2.56,1.95,618,185,1236,730,2028-03-12,1333,Local Distributor,5,BTH20260317802,Room Temperature,Dry Place,4,98,22,78,1.61
+Paracip 5ml Strip of 10,MED0045,Paracetamol,5ml,Ointment,Analgesic/Antipyretic,Astra,2.29,1.84,909,272,1818,730,2028-03-12,1772,Medical Supplies Inc,5,BTH20260317488,Cool Place,Away from Light,5,98,19,66,1.13
+Paracip 20ml Strip of 10,MED0046,Paracetamol,53mg,Capsule,Analgesic/Antipyretic,GSK,2.24,1.95,933,279,1866,730,2028-03-12,1636,Pharma Wholesale,5,BTH20260320951,-2 to 8°C,Refrigerated,12,90,11,71,1.14
+Paracip 63mg Strip of 15,MED0047,Paracetamol,63mg,Liquid,Analgesic/Antipyretic,Merck,2.0,1.84,970,291,1940,730,2028-03-12,2160,Premium Pharma,5,BTH20260359124,-2 to 8°C,Away from Light,4,95,20,100,4.03
+Paracip 5ml Strip of 10,MED0048,Paracetamol,442mg,Capsule,Analgesic/Antipyretic,Glaxo,2.35,1.88,1030,309,2060,730,2028-03-12,1710,Premium Pharma,5,BTH20260340776,-2 to 8°C,Dry Place,10,90,23,58,0.57
+Paracip 881mg Pack of 20,MED0049,Paracetamol,881mg,Liquid,Analgesic/Antipyretic,Sun Pharma,2.64,1.74,836,250,1672,730,2028-03-12,1648,Medical Supplies Inc,5,BTH20260321727,Cool Place,Away from Light,3,90,13,69,3.9
+Paracip 311mg Strip of 10,MED0050,Paracetamol,2 units,Tablet,Analgesic/Antipyretic,Lupin,1.99,2.04,432,129,864,730,2028-03-12,1536,Direct Supplier,5,BTH20260378185,-2 to 8°C,Dry Place,7,95,18,58,2.38
+Paracip 112mg Strip of 10,MED0051,Paracetamol,10ml,Strip,Analgesic/Antipyretic,Ranbaxy,2.02,1.82,516,154,1032,730,2028-03-12,2349,Global Pharma,5,BTH20260381450,Room Temperature,Refrigerated,4,90,25,68,1.17
+Paracip 542mg Pack of 20,MED0052,Paracetamol,542mg,Strip,Analgesic/Antipyretic,Akorn,2.54,1.77,466,139,932,730,2028-03-12,1262,Premium Pharma,5,BTH20260310646,Cool Place,Dry Place,13,98,10,36,3.06
+Paracetamol 5ml Blister Pack,MED0053,Paracetamol,2 units,Liquid,Analgesic/Antipyretic,Glaxo,1.32,1.22,602,180,1204,365,2027-03-13,1340,Global Pharma,5,BTH20260344138,Room Temperature,Refrigerated,14,90,18,80,3.53
+Paracetamol 86mg Strip of 10,MED0054,Paracetamol,10 units,Strip,Analgesic/Antipyretic,Abbott,1.42,1.31,592,177,1184,365,2027-03-13,2450,Medical Supplies Inc,5,BTH20260342062,Cool Place,Refrigerated,3,98,15,35,1.34
+Paracetamol 5 units Blister Pack,MED0055,Paracetamol,966mg,Strip,Analgesic/Antipyretic,Merck,1.41,1.06,791,237,1582,365,2027-03-13,1344,Medical Supplies Inc,5,BTH20260394834,-2 to 8°C,Refrigerated,4,98,24,95,1.11
+Paracetamol 999mg Bottle,MED0056,Paracetamol,458mg,Ointment,Analgesic/Antipyretic,Akorn,1.29,1.05,543,162,1086,365,2027-03-13,2079,Medical Supplies Inc,5,BTH20260376365,-2 to 8°C,Away from Light,5,98,13,39,3.9
+Paracetamol 20ml Pack of 20,MED0057,Paracetamol,474mg,Strip,Analgesic/Antipyretic,Merck,1.3,1.27,422,126,844,365,2027-03-13,2166,Local Distributor,5,BTH20260368110,-2 to 8°C,Refrigerated,6,95,13,92,2.03
+Paracetamol 333mg Pack of 20,MED0058,Paracetamol,884mg,Ointment,Analgesic/Antipyretic,Akorn,1.51,1.09,554,166,1108,365,2027-03-13,1669,Pharma Supplier A,5,BTH20260366609,Room Temperature,Refrigerated,7,90,15,35,2.67
+Paracetamol 5ml Strip of 10,MED0059,Paracetamol,1 units,Strip,Analgesic/Antipyretic,Ranbaxy,1.37,1.23,980,294,1960,365,2027-03-13,1994,Direct Supplier,5,BTH20260341664,Cool Place,Away from Light,8,90,13,90,2.4
+Paracetamol 188mg Pack of 20,MED0060,Paracetamol,188mg,Capsule,Analgesic/Antipyretic,Akorn,1.61,1.13,1161,348,2322,365,2027-03-13,1330,Global Pharma,5,BTH20260359850,-2 to 8°C,Away from Light,11,98,11,54,0.85
+Paracetamol 562mg Strip of 10,MED0061,Paracetamol,562mg,Strip,Analgesic/Antipyretic,Akorn,1.6,1.06,961,288,1922,365,2027-03-13,2714,Medical Supplies Inc,5,BTH20260335615,Cool Place,Away from Light,4,95,17,54,3.3
+Paracetamol 5 units Strip of 10,MED0062,Paracetamol,5 units,Capsule,Analgesic/Antipyretic,Akorn,1.63,1.03,1162,348,2324,365,2027-03-13,2280,Pharma Supplier A,5,BTH20260338393,Room Temperature,Refrigerated,3,95,13,42,2.62
+Paracetamol 683mg Strip of 15,MED0063,Paracetamol,683mg,Tablet,Analgesic/Antipyretic,Glaxo,1.6,1.19,940,282,1880,365,2027-03-13,1773,Premium Pharma,5,BTH20260396837,Room Temperature,Away from Light,9,95,13,93,1.6
+Paracetamol 5 units Strip of 10,MED0064,Paracetamol,368mg,Injection,Analgesic/Antipyretic,Akorn,1.55,1.37,894,268,1788,365,2027-03-13,1795,Medical Supplies Inc,5,BTH20260363963,Room Temperature,Refrigerated,9,98,10,87,4.92
+Paracetamol 698mg Strip of 15,MED0065,Paracetamol,20ml,Tablet,Analgesic/Antipyretic,Abbott,1.72,1.17,1047,314,2094,365,2027-03-13,2307,Medical Supplies Inc,5,BTH20260361072,Room Temperature,Dry Place,4,90,15,59,3.96
+Paracetamol 10ml Bottle,MED0066,Paracetamol,367mg,Injection,Analgesic/Antipyretic,Cipla,1.49,1.13,1199,359,2398,365,2027-03-13,2258,Local Distributor,5,BTH20260390860,-2 to 8°C,Refrigerated,11,98,20,96,4.99
+Augmentin 390mg Blister Pack,MED0067,Amoxicillin,390mg,Strip,Antibiotic,Novartis,5.46,4.55,536,160,1072,545,2027-09-09,965,Global Pharma,5,BTH20260354498,Cool Place,Refrigerated,6,95,10,83,1.7
+Augmentin 5ml Strip of 15,MED0068,Amoxicillin,53mg,Capsule,Antibiotic,Lupin,6.11,4.08,584,175,1168,545,2027-09-09,1202,Medical Supplies Inc,5,BTH20260399819,-2 to 8°C,Refrigerated,13,98,14,77,3.04
+Augmentin 2 units Strip of 15,MED0069,Amoxicillin,930mg,Liquid,Antibiotic,GSK,5.67,4.63,364,109,728,545,2027-09-09,885,Pharma Supplier A,5,BTH20260352117,-2 to 8°C,Refrigerated,5,98,12,49,4.59
+Augmentin 10 units Strip of 10,MED0070,Amoxicillin,126mg,Injection,Antibiotic,Glaxo,6.12,4.7,259,77,518,545,2027-09-09,1071,Pharma Wholesale,5,BTH20260341770,-2 to 8°C,Refrigerated,9,95,16,93,2.64
+Augmentin 196mg Bottle,MED0071,Amoxicillin,10 units,Tablet,Antibiotic,Novartis,6.02,5.12,351,105,702,545,2027-09-09,1054,Direct Supplier,5,BTH20260329755,Cool Place,Away from Light,3,95,23,40,2.99
+Augmentin 92mg Blister Pack,MED0072,Amoxicillin,92mg,Capsule,Antibiotic,Cipla,4.99,3.88,559,167,1118,545,2027-09-09,1465,Global Pharma,5,BTH20260329771,Room Temperature,Away from Light,8,90,22,62,1.52
+Augmentin 349mg Strip of 15,MED0073,Amoxicillin,15ml,Ointment,Antibiotic,Pfizer,5.41,4.05,567,170,1134,545,2027-09-09,1542,Global Pharma,5,BTH20260336338,-2 to 8°C,Dry Place,9,90,19,33,2.22
+Augmentin 496mg Strip of 15,MED0074,Amoxicillin,496mg,Liquid,Antibiotic,Astra,6.45,4.01,576,172,1152,545,2027-09-09,1662,Medical Supplies Inc,5,BTH20260357031,Room Temperature,Refrigerated,13,98,22,40,2.41
+Augmentin 15ml Strip of 15,MED0075,Amoxicillin,5 units,Injection,Antibiotic,Cipla,5.05,4.02,550,165,1100,545,2027-09-09,1037,Direct Supplier,5,BTH20260380130,Room Temperature,Away from Light,3,90,12,62,3.76
+Augmentin 154mg Bottle,MED0076,Amoxicillin,154mg,Tablet,Antibiotic,Pfizer,5.09,4.77,513,153,1026,545,2027-09-09,909,Local Distributor,5,BTH20260312448,-2 to 8°C,Away from Light,9,90,13,70,1.94
+Augmentin 10ml Strip of 10,MED0077,Amoxicillin,10ml,Ointment,Antibiotic,Cipla,5.52,4.4,599,179,1198,545,2027-09-09,730,Premium Pharma,5,BTH20260332636,-2 to 8°C,Away from Light,11,95,13,73,0.65
+Amoxicillin 296mg Blister Pack,MED0078,Amoxicillin,513mg,Tablet,Antibiotic,Astra,4.42,3.62,519,155,1038,545,2027-09-09,1299,Global Pharma,5,BTH20260323842,Room Temperature,Refrigerated,8,98,14,69,0.84
+Amoxicillin 515mg Pack of 20,MED0079,Amoxicillin,1 units,Capsule,Antibiotic,Merck,4.7,3.69,614,184,1228,545,2027-09-09,1577,Medical Supplies Inc,5,BTH20260337634,Cool Place,Away from Light,6,90,12,74,1.03
+Amoxicillin 5 units Strip of 15,MED0080,Amoxicillin,498mg,Injection,Antibiotic,Sun Pharma,4.36,3.65,722,216,1444,545,2027-09-09,1076,Global Pharma,5,BTH20260328663,-2 to 8°C,Away from Light,4,90,14,69,3.16
+Amoxicillin 423mg Strip of 15,MED0081,Amoxicillin,5 units,Tablet,Antibiotic,Merck,5.1,3.48,686,205,1372,545,2027-09-09,1577,Pharma Wholesale,5,BTH20260397121,Room Temperature,Refrigerated,10,90,21,58,4.1
+Amoxicillin 195mg Strip of 10,MED0082,Amoxicillin,867mg,Liquid,Antibiotic,Ranbaxy,4.96,3.24,380,114,760,545,2027-09-09,1557,Global Pharma,5,BTH20260365881,Cool Place,Away from Light,8,90,17,91,2.81
+Amoxicillin 334mg Pack of 20,MED0083,Amoxicillin,443mg,Liquid,Antibiotic,Merck,4.43,3.38,296,88,592,545,2027-09-09,1479,Global Pharma,5,BTH20260323553,Room Temperature,Dry Place,13,98,18,72,3.97
+Amoxicillin 1 units Strip of 15,MED0084,Amoxicillin,968mg,Injection,Antibiotic,Cipla,4.02,3.84,605,181,1210,545,2027-09-09,1597,Premium Pharma,5,BTH20260361056,Room Temperature,Away from Light,8,90,17,34,1.12
+Amoxicillin 15ml Blister Pack,MED0085,Amoxicillin,10 units,Tablet,Antibiotic,Cipla,4.83,3.95,524,157,1048,545,2027-09-09,1402,Pharma Wholesale,5,BTH20260317589,-2 to 8°C,Away from Light,9,95,19,33,3.6
+Amoxicillin 2 units Strip of 15,MED0086,Amoxicillin,155mg,Capsule,Antibiotic,Glaxo,5.02,3.38,581,174,1162,545,2027-09-09,995,Premium Pharma,5,BTH20260316497,Room Temperature,Dry Place,10,90,12,30,2.91
+Amoxicillin 20ml Strip of 10,MED0087,Amoxicillin,20ml,Capsule,Antibiotic,Ranbaxy,4.2,3.36,678,203,1356,545,2027-09-09,1807,Medical Supplies Inc,5,BTH20260391038,Room Temperature,Away from Light,12,95,12,94,2.83
+Amoxicillin 5 units Bottle,MED0088,Amoxicillin,5ml,Capsule,Antibiotic,Novartis,4.62,4.12,761,228,1522,545,2027-09-09,1684,Medical Supplies Inc,5,BTH20260366734,Room Temperature,Dry Place,10,98,17,48,1.99
+Amoxicillin 15ml Pack of 20,MED0089,Amoxicillin,375mg,Strip,Antibiotic,Cipla,4.24,3.36,776,232,1552,545,2027-09-09,1260,Global Pharma,5,BTH20260392740,Cool Place,Dry Place,3,98,19,80,1.57
+Moxclav 86mg Strip of 15,MED0090,Amoxicillin,86mg,Ointment,Antibiotic,Abbott,6.32,4.88,597,179,1194,545,2027-09-09,1522,Pharma Supplier A,5,BTH20260336071,Room Temperature,Refrigerated,11,95,18,89,2.33
+Moxclav 512mg Blister Pack,MED0091,Amoxicillin,2 units,Liquid,Antibiotic,Lupin,6.87,4.88,408,122,816,545,2027-09-09,704,Premium Pharma,5,BTH20260323923,Room Temperature,Away from Light,12,98,15,92,2.32
+Moxclav 2 units Blister Pack,MED0092,Amoxicillin,2 units,Injection,Antibiotic,Ranbaxy,6.82,4.67,518,155,1036,545,2027-09-09,1272,Local Distributor,5,BTH20260339258,Cool Place,Refrigerated,11,90,11,100,0.82
+Moxclav 5ml Strip of 10,MED0093,Amoxicillin,313mg,Injection,Antibiotic,Sun Pharma,6.17,4.63,302,90,604,545,2027-09-09,1213,Direct Supplier,5,BTH20260339229,-2 to 8°C,Refrigerated,7,95,16,35,1.72
+Moxclav 1 units Blister Pack,MED0094,Amoxicillin,10ml,Injection,Antibiotic,Cipla,6.69,4.66,508,152,1016,545,2027-09-09,1252,Pharma Supplier A,5,BTH20260383160,-2 to 8°C,Dry Place,12,90,11,77,3.35
+Moxclav 5ml Bottle,MED0095,Amoxicillin,5ml,Ointment,Antibiotic,Pfizer,5.45,4.71,466,139,932,545,2027-09-09,792,Local Distributor,5,BTH20260373166,Cool Place,Dry Place,14,90,16,86,4.98
+Moxclav 524mg Blister Pack,MED0096,Amoxicillin,524mg,Ointment,Antibiotic,Bayer,5.41,5.43,464,139,928,545,2027-09-09,1471,Direct Supplier,5,BTH20260369417,-2 to 8°C,Away from Light,9,90,18,100,3.08
+Moxclav 152mg Strip of 15,MED0097,Amoxicillin,5ml,Tablet,Antibiotic,Abbott,6.75,4.91,351,105,702,545,2027-09-09,975,Global Pharma,5,BTH20260325161,Room Temperature,Dry Place,9,90,15,77,4.2
+Moxclav 478mg Pack of 20,MED0098,Amoxicillin,5ml,Strip,Antibiotic,GSK,5.37,5.46,309,92,618,545,2027-09-09,1336,Pharma Wholesale,5,BTH20260333902,-2 to 8°C,Refrigerated,6,90,12,59,2.47
+Moxclav 737mg Strip of 10,MED0099,Amoxicillin,737mg,Strip,Antibiotic,Cipla,5.41,5.36,423,126,846,545,2027-09-09,1363,Pharma Supplier A,5,BTH20260334981,Cool Place,Dry Place,3,95,23,47,1.41
+Moxclav 771mg Strip of 10,MED0100,Amoxicillin,277mg,Ointment,Antibiotic,Novartis,6.52,4.55,491,147,982,545,2027-09-09,979,Global Pharma,5,BTH20260351514,-2 to 8°C,Away from Light,11,98,10,51,3.77
+Moxclav 759mg Strip of 15,MED0101,Amoxicillin,151mg,Ointment,Antibiotic,Lupin,6.6,5.38,402,120,804,545,2027-09-09,939,Premium Pharma,5,BTH20260393233,-2 to 8°C,Dry Place,9,95,15,68,3.34
+Moxclav 819mg Pack of 20,MED0102,Amoxicillin,819mg,Strip,Antibiotic,Novartis,5.14,5.0,386,115,772,545,2027-09-09,1513,Medical Supplies Inc,5,BTH20260344075,Cool Place,Dry Place,12,98,17,96,3.0
+Moxclav 2 units Bottle,MED0103,Amoxicillin,2 units,Tablet,Antibiotic,Lupin,5.37,5.36,337,101,674,545,2027-09-09,1057,Global Pharma,5,BTH20260390649,-2 to 8°C,Refrigerated,12,90,24,66,3.26
+Moxclav 336mg Strip of 15,MED0104,Amoxicillin,858mg,Tablet,Antibiotic,Abbott,6.03,5.38,673,201,1346,545,2027-09-09,1313,Local Distributor,5,BTH20260317180,Cool Place,Refrigerated,10,98,25,82,0.93
+Amoxicillin 15ml Bottle,MED0105,Amoxicillin,556mg,Injection,Antibiotic,Glaxo,2.31,1.99,301,90,602,365,2027-03-13,1581,Medical Supplies Inc,5,BTH20260317090,Room Temperature,Away from Light,8,98,23,69,1.59
+Amoxicillin 442mg Strip of 10,MED0106,Amoxicillin,5ml,Strip,Antibiotic,Ranbaxy,2.15,1.75,439,131,878,365,2027-03-13,1998,Premium Pharma,5,BTH20260356000,Room Temperature,Refrigerated,3,98,25,51,1.29
+Amoxicillin 20ml Bottle,MED0107,Amoxicillin,455mg,Capsule,Antibiotic,Ranbaxy,2.39,2.17,463,138,926,365,2027-03-13,1106,Premium Pharma,5,BTH20260316161,Room Temperature,Refrigerated,4,90,24,47,1.47
+Amoxicillin 265mg Strip of 15,MED0108,Amoxicillin,322mg,Liquid,Antibiotic,Novartis,2.67,2.03,529,158,1058,365,2027-03-13,1929,Direct Supplier,5,BTH20260341246,-2 to 8°C,Refrigerated,8,95,23,84,4.2
+Amoxicillin 750mg Strip of 10,MED0109,Amoxicillin,750mg,Ointment,Antibiotic,Cipla,2.7,1.9,622,186,1244,365,2027-03-13,977,Medical Supplies Inc,5,BTH20260392050,Room Temperature,Refrigerated,3,90,19,87,4.56
+Amoxicillin 10ml Pack of 20,MED0110,Amoxicillin,215mg,Strip,Antibiotic,Pfizer,2.32,2.15,514,154,1028,365,2027-03-13,1699,Medical Supplies Inc,5,BTH20260350988,Cool Place,Refrigerated,8,98,17,73,2.79
+Amoxicillin 10 units Strip of 15,MED0111,Amoxicillin,544mg,Liquid,Antibiotic,Sun Pharma,2.52,1.77,434,130,868,365,2027-03-13,1595,Medical Supplies Inc,5,BTH20260322716,Cool Place,Dry Place,13,98,18,89,3.26
+Amoxicillin 2 units Strip of 10,MED0112,Amoxicillin,121mg,Injection,Antibiotic,Akorn,2.21,1.74,630,189,1260,365,2027-03-13,1615,Pharma Supplier A,5,BTH20260342819,Room Temperature,Away from Light,4,90,18,65,2.97
+Amoxicillin 922mg Pack of 20,MED0113,Amoxicillin,922mg,Strip,Antibiotic,Sun Pharma,2.47,2.02,870,261,1740,365,2027-03-13,1183,Local Distributor,5,BTH20260354538,Cool Place,Dry Place,9,95,14,81,3.53
+Amoxicillin 989mg Strip of 15,MED0114,Amoxicillin,180mg,Tablet,Antibiotic,Astra,2.73,2.0,338,101,676,365,2027-03-13,1183,Pharma Supplier A,5,BTH20260321145,Room Temperature,Away from Light,11,95,15,74,3.46
+Amoxicillin 5ml Blister Pack,MED0115,Amoxicillin,2 units,Injection,Antibiotic,Astra,2.48,2.22,337,101,674,365,2027-03-13,1960,Pharma Supplier A,5,BTH20260332329,-2 to 8°C,Away from Light,13,90,14,32,4.46
+Amoxicillin 5ml Blister Pack,MED0116,Amoxicillin,233mg,Capsule,Antibiotic,Akorn,2.18,1.88,321,96,642,365,2027-03-13,1281,Medical Supplies Inc,5,BTH20260355916,Room Temperature,Away from Light,8,95,19,79,3.01
+Amoxicillin 531mg Blister Pack,MED0117,Amoxicillin,531mg,Capsule,Antibiotic,GSK,2.74,2.04,725,217,1450,365,2027-03-13,1134,Local Distributor,5,BTH20260398408,Cool Place,Away from Light,9,95,25,40,4.24
+Amoxicillin 470mg Strip of 10,MED0118,Amoxicillin,5 units,Tablet,Antibiotic,GSK,2.57,2.05,578,173,1156,365,2027-03-13,1092,Global Pharma,5,BTH20260384881,-2 to 8°C,Dry Place,3,95,22,96,2.38
+Brufen 5ml Bottle,MED0119,Ibuprofen,315mg,Injection,Analgesic,Merck,4.39,2.87,319,95,638,730,2028-03-12,1275,Premium Pharma,5,BTH20260347119,-2 to 8°C,Refrigerated,4,98,13,38,4.58
+Brufen 10 units Blister Pack,MED0120,Ibuprofen,10ml,Capsule,Analgesic,Astra,4.58,3.19,441,132,882,730,2028-03-12,1252,Pharma Wholesale,5,BTH20260369274,Room Temperature,Refrigerated,5,90,12,98,1.75
+Brufen 2 units Blister Pack,MED0121,Ibuprofen,2 units,Liquid,Analgesic,Akorn,4.25,3.67,491,147,982,730,2028-03-12,1404,Local Distributor,5,BTH20260351644,-2 to 8°C,Refrigerated,5,95,17,65,1.61
+Brufen 454mg Pack of 20,MED0122,Ibuprofen,20ml,Liquid,Analgesic,Akorn,4.61,3.46,254,76,508,730,2028-03-12,1278,Pharma Wholesale,5,BTH20260357069,-2 to 8°C,Dry Place,3,95,17,85,2.61
+Brufen 1 units Blister Pack,MED0123,Ibuprofen,686mg,Ointment,Analgesic,Cipla,4.61,3.62,550,165,1100,730,2028-03-12,1389,Premium Pharma,5,BTH20260356942,Room Temperature,Dry Place,11,90,20,91,3.59
+Brufen 378mg Blister Pack,MED0124,Ibuprofen,496mg,Ointment,Analgesic,Sun Pharma,3.62,3.71,335,100,670,730,2028-03-12,662,Local Distributor,5,BTH20260399706,Room Temperature,Dry Place,5,90,12,78,0.97
+Brufen 711mg Strip of 15,MED0125,Ibuprofen,711mg,Ointment,Analgesic,Novartis,4.16,3.59,259,77,518,730,2028-03-12,1086,Medical Supplies Inc,5,BTH20260372171,Room Temperature,Away from Light,11,90,24,87,2.02
+Brufen 379mg Pack of 20,MED0126,Ibuprofen,414mg,Injection,Analgesic,Pfizer,4.21,2.96,371,111,742,730,2028-03-12,1351,Pharma Wholesale,5,BTH20260380564,Cool Place,Away from Light,8,90,13,65,3.78
+Brufen 2 units Bottle,MED0127,Ibuprofen,919mg,Capsule,Analgesic,Glaxo,4.47,3.55,626,187,1252,730,2028-03-12,1079,Global Pharma,5,BTH20260339487,-2 to 8°C,Dry Place,10,98,25,83,3.85
+Brufen 20ml Bottle,MED0128,Ibuprofen,438mg,Strip,Analgesic,Akorn,4.82,3.07,437,131,874,730,2028-03-12,1397,Pharma Wholesale,5,BTH20260329871,-2 to 8°C,Refrigerated,9,95,21,76,2.17
+Brufen 5ml Blister Pack,MED0129,Ibuprofen,5ml,Liquid,Analgesic,Glaxo,3.77,3.05,321,96,642,730,2028-03-12,917,Global Pharma,5,BTH20260376599,Cool Place,Refrigerated,11,95,21,46,4.39
+Brufen 10ml Strip of 15,MED0130,Ibuprofen,10 units,Capsule,Analgesic,Pfizer,4.55,3.27,465,139,930,730,2028-03-12,1361,Pharma Supplier A,5,BTH20260310688,-2 to 8°C,Dry Place,6,98,13,36,3.34
+Brufen 823mg Pack of 20,MED0131,Ibuprofen,94mg,Ointment,Analgesic,Cipla,3.8,3.22,616,184,1232,730,2028-03-12,647,Pharma Supplier A,5,BTH20260334207,Room Temperature,Dry Place,14,98,18,49,3.5
+Brufen 667mg Strip of 10,MED0132,Ibuprofen,1 units,Capsule,Analgesic,Astra,4.4,3.72,537,161,1074,730,2028-03-12,1059,Pharma Supplier A,5,BTH20260389687,Cool Place,Away from Light,7,98,22,35,3.53
+Combiflam 448mg Strip of 10,MED0133,Ibuprofen,10 units,Tablet,Analgesic,Sun Pharma,6.13,4.35,233,69,466,730,2028-03-12,1116,Premium Pharma,5,BTH20260349930,Cool Place,Refrigerated,4,98,18,59,0.83
+Combiflam 221mg Strip of 15,MED0134,Ibuprofen,5ml,Ointment,Analgesic,Akorn,4.93,4.17,517,155,1034,730,2028-03-12,1215,Premium Pharma,5,BTH20260342812,-2 to 8°C,Refrigerated,6,98,17,85,3.41
+Combiflam 404mg Strip of 10,MED0135,Ibuprofen,10ml,Tablet,Analgesic,Mylan,5.45,4.0,236,70,472,730,2028-03-12,1289,Global Pharma,5,BTH20260338142,Cool Place,Dry Place,8,90,24,43,3.94
+Combiflam 423mg Blister Pack,MED0136,Ibuprofen,15ml,Liquid,Analgesic,Mylan,4.93,4.44,456,136,912,730,2028-03-12,962,Pharma Supplier A,5,BTH20260365247,-2 to 8°C,Refrigerated,10,95,16,51,4.74
+Combiflam 340mg Strip of 15,MED0137,Ibuprofen,340mg,Strip,Analgesic,Bayer,4.7,4.35,528,158,1056,730,2028-03-12,1193,Pharma Wholesale,5,BTH20260388224,Room Temperature,Dry Place,13,98,22,84,1.37
+Combiflam 5 units Strip of 10,MED0138,Ibuprofen,556mg,Ointment,Analgesic,Cipla,5.05,4.64,239,71,478,730,2028-03-12,816,Local Distributor,5,BTH20260366062,Room Temperature,Refrigerated,11,95,10,69,2.54
+Combiflam 5ml Blister Pack,MED0139,Ibuprofen,5ml,Ointment,Analgesic,Akorn,5.56,4.22,250,75,500,730,2028-03-12,1212,Pharma Wholesale,5,BTH20260357019,Cool Place,Refrigerated,4,98,24,62,4.43
+Combiflam 20ml Strip of 10,MED0140,Ibuprofen,770mg,Ointment,Analgesic,Lupin,4.72,4.24,215,64,430,730,2028-03-12,575,Global Pharma,5,BTH20260388029,-2 to 8°C,Dry Place,10,95,21,52,1.36
+Combiflam 10 units Strip of 15,MED0141,Ibuprofen,10 units,Strip,Analgesic,Lupin,5.2,5.05,394,118,788,730,2028-03-12,885,Direct Supplier,5,BTH20260378688,-2 to 8°C,Away from Light,10,90,12,90,1.47
+Combiflam 749mg Strip of 15,MED0142,Ibuprofen,749mg,Injection,Analgesic,Novartis,5.96,4.61,501,150,1002,730,2028-03-12,960,Local Distributor,5,BTH20260338746,Cool Place,Dry Place,7,90,18,88,3.65
+Combiflam 10ml Blister Pack,MED0143,Ibuprofen,94mg,Capsule,Analgesic,Sun Pharma,6.06,3.88,545,163,1090,730,2028-03-12,702,Pharma Supplier A,5,BTH20260389436,-2 to 8°C,Refrigerated,5,90,12,56,1.43
+Combiflam 15ml Bottle,MED0144,Ibuprofen,947mg,Strip,Analgesic,Ranbaxy,4.74,5.01,430,129,860,730,2028-03-12,601,Pharma Supplier A,5,BTH20260311982,Room Temperature,Refrigerated,6,90,20,68,3.17
+Combiflam 433mg Strip of 10,MED0145,Ibuprofen,493mg,Capsule,Analgesic,Akorn,6.16,4.94,191,57,382,730,2028-03-12,1147,Pharma Supplier A,5,BTH20260390490,-2 to 8°C,Dry Place,12,98,10,44,1.88
+Combiflam 10ml Strip of 10,MED0146,Ibuprofen,409mg,Strip,Analgesic,Merck,5.15,4.57,199,59,398,730,2028-03-12,1280,Global Pharma,5,BTH20260325890,Cool Place,Dry Place,6,90,11,58,3.21
+Combiflam 5ml Pack of 20,MED0147,Ibuprofen,5ml,Ointment,Analgesic,Mylan,5.89,3.88,207,62,414,730,2028-03-12,1074,Direct Supplier,5,BTH20260396826,-2 to 8°C,Away from Light,13,98,15,92,3.04
+Ibugesic 20ml Blister Pack,MED0148,Ibuprofen,841mg,Ointment,Analgesic,Novartis,4.03,3.26,531,159,1062,730,2028-03-12,1065,Local Distributor,5,BTH20260331818,Room Temperature,Away from Light,12,95,18,41,0.53
+Ibugesic 2 units Strip of 10,MED0149,Ibuprofen,5ml,Strip,Analgesic,Akorn,3.55,3.29,235,70,470,730,2028-03-12,692,Pharma Wholesale,5,BTH20260368787,-2 to 8°C,Refrigerated,4,98,22,61,1.44
+Ibugesic 5ml Pack of 20,MED0150,Ibuprofen,321mg,Injection,Analgesic,Bayer,4.49,3.18,412,123,824,730,2028-03-12,1261,Pharma Wholesale,5,BTH20260354681,Room Temperature,Away from Light,3,98,25,72,3.81
+Ibugesic 1 units Strip of 10,MED0151,Ibuprofen,228mg,Tablet,Analgesic,GSK,3.47,2.86,245,73,490,730,2028-03-12,936,Premium Pharma,5,BTH20260311491,-2 to 8°C,Refrigerated,12,98,20,85,3.52
+Ibugesic 15ml Pack of 20,MED0152,Ibuprofen,196mg,Injection,Analgesic,Novartis,3.61,3.52,228,68,456,730,2028-03-12,707,Medical Supplies Inc,5,BTH20260318687,Room Temperature,Refrigerated,11,98,17,38,3.76
+Ibugesic 715mg Blister Pack,MED0153,Ibuprofen,715mg,Injection,Analgesic,Bayer,3.41,3.6,335,100,670,730,2028-03-12,1331,Pharma Wholesale,5,BTH20260369337,Cool Place,Refrigerated,11,90,16,44,2.55
+Ibugesic 366mg Bottle,MED0154,Ibuprofen,366mg,Injection,Analgesic,Pfizer,3.82,3.53,460,138,920,730,2028-03-12,773,Pharma Supplier A,5,BTH20260323901,Room Temperature,Away from Light,9,98,10,35,2.05
+Ibugesic 719mg Strip of 10,MED0155,Ibuprofen,5 units,Ointment,Analgesic,Glaxo,3.42,2.97,410,123,820,730,2028-03-12,696,Medical Supplies Inc,5,BTH20260320530,Room Temperature,Away from Light,8,98,13,50,1.28
+Ibugesic 433mg Strip of 15,MED0156,Ibuprofen,408mg,Liquid,Analgesic,Glaxo,4.38,3.47,492,147,984,730,2028-03-12,1368,Local Distributor,5,BTH20260350272,-2 to 8°C,Refrigerated,13,95,17,97,1.15
+Ibugesic 258mg Strip of 15,MED0157,Ibuprofen,258mg,Capsule,Analgesic,Sun Pharma,4.15,3.33,377,113,754,730,2028-03-12,1378,Local Distributor,5,BTH20260388038,Cool Place,Dry Place,8,98,15,44,1.83
+Ibugesic 156mg Strip of 15,MED0158,Ibuprofen,10ml,Injection,Analgesic,Ranbaxy,3.71,3.23,343,102,686,730,2028-03-12,844,Global Pharma,5,BTH20260324869,-2 to 8°C,Dry Place,9,95,21,55,4.9
+Ibugesic 510mg Pack of 20,MED0159,Ibuprofen,510mg,Liquid,Analgesic,Akorn,4.21,2.78,497,149,994,730,2028-03-12,847,Direct Supplier,5,BTH20260330483,-2 to 8°C,Dry Place,13,90,14,94,3.84
+Ibugesic 1 units Bottle,MED0160,Ibuprofen,474mg,Liquid,Analgesic,Abbott,3.51,3.52,390,117,780,730,2028-03-12,1449,Global Pharma,5,BTH20260343121,Room Temperature,Dry Place,3,90,24,37,3.45
+Ibugesic 10ml Blister Pack,MED0161,Ibuprofen,353mg,Liquid,Analgesic,Merck,4.11,3.57,439,131,878,730,2028-03-12,686,Pharma Supplier A,5,BTH20260338770,-2 to 8°C,Away from Light,13,95,21,48,3.04
+Ibugesic 816mg Strip of 10,MED0162,Ibuprofen,1 units,Injection,Analgesic,Cipla,3.59,2.93,318,95,636,730,2028-03-12,1377,Premium Pharma,5,BTH20260396397,-2 to 8°C,Dry Place,6,90,24,77,1.35
+Ibugesic Plus 565mg Strip of 10,MED0163,Ibuprofen,565mg,Tablet,Analgesic,Novartis,5.35,4.3,251,75,502,730,2028-03-12,1090,Direct Supplier,5,BTH20260332397,-2 to 8°C,Dry Place,6,90,18,100,4.59
+Ibugesic Plus 1 units Blister Pack,MED0164,Ibuprofen,1 units,Capsule,Analgesic,Abbott,4.53,3.96,558,167,1116,730,2028-03-12,1050,Pharma Supplier A,5,BTH20260393478,Cool Place,Refrigerated,8,98,17,71,4.75
+Ibugesic Plus 693mg Strip of 15,MED0165,Ibuprofen,291mg,Liquid,Analgesic,GSK,5.58,4.83,568,170,1136,730,2028-03-12,952,Pharma Supplier A,5,BTH20260399988,-2 to 8°C,Away from Light,6,95,18,37,3.53
+Ibugesic Plus 468mg Strip of 15,MED0166,Ibuprofen,5ml,Capsule,Analgesic,Cipla,5.3,3.78,322,96,644,730,2028-03-12,779,Global Pharma,5,BTH20260375033,Cool Place,Away from Light,8,98,11,77,2.84
+Ibugesic Plus 10ml Pack of 20,MED0167,Ibuprofen,10ml,Ointment,Analgesic,Sun Pharma,5.9,3.65,353,105,706,730,2028-03-12,897,Local Distributor,5,BTH20260398292,Room Temperature,Away from Light,9,90,10,97,3.37
+Ibugesic Plus 318mg Blister Pack,MED0168,Ibuprofen,10 units,Strip,Analgesic,Mylan,5.46,4.62,450,135,900,730,2028-03-12,1057,Pharma Supplier A,5,BTH20260378413,-2 to 8°C,Dry Place,7,95,20,66,3.61
+Ibugesic Plus 2 units Strip of 10,MED0169,Ibuprofen,2 units,Injection,Analgesic,Merck,4.66,4.21,221,66,442,730,2028-03-12,1312,Medical Supplies Inc,5,BTH20260396832,Room Temperature,Dry Place,10,95,10,67,1.44
+Ibugesic Plus 1 units Blister Pack,MED0170,Ibuprofen,365mg,Injection,Analgesic,Sun Pharma,5.58,3.71,267,80,534,730,2028-03-12,1236,Direct Supplier,5,BTH20260398306,Cool Place,Dry Place,6,90,12,81,1.11
+Ibugesic Plus 558mg Strip of 15,MED0171,Ibuprofen,88mg,Ointment,Analgesic,Astra,5.78,4.24,223,66,446,730,2028-03-12,1284,Premium Pharma,5,BTH20260392188,-2 to 8°C,Dry Place,8,90,17,49,4.72
+Ibugesic Plus 2 units Pack of 20,MED0172,Ibuprofen,15ml,Capsule,Analgesic,Bayer,4.53,4.56,422,126,844,730,2028-03-12,1081,Local Distributor,5,BTH20260323931,-2 to 8°C,Refrigerated,10,98,23,75,2.69
+Ibugesic Plus 674mg Blister Pack,MED0173,Ibuprofen,15ml,Ointment,Analgesic,Akorn,5.89,3.99,546,163,1092,730,2028-03-12,945,Global Pharma,5,BTH20260310746,-2 to 8°C,Dry Place,10,90,17,62,4.77
+Ibugesic Plus 15ml Strip of 10,MED0174,Ibuprofen,319mg,Injection,Analgesic,Pfizer,5.52,3.96,563,168,1126,730,2028-03-12,635,Pharma Supplier A,5,BTH20260390587,Cool Place,Away from Light,5,90,12,39,1.49
+Ibugesic Plus 10 units Strip of 15,MED0175,Ibuprofen,437mg,Ointment,Analgesic,Bayer,5.21,3.59,210,63,420,730,2028-03-12,1264,Medical Supplies Inc,5,BTH20260383228,-2 to 8°C,Away from Light,3,95,16,62,3.58
+Ibugesic Plus 302mg Bottle,MED0176,Ibuprofen,427mg,Capsule,Analgesic,Astra,5.44,4.39,459,137,918,730,2028-03-12,953,Pharma Supplier A,5,BTH20260321510,Room Temperature,Refrigerated,13,98,11,80,3.39
+Glycomet 2 units Strip of 10,MED0177,Metformin,2 units,Capsule,Antidiabetic,Pfizer,1.84,1.33,1418,425,2836,730,2028-03-12,2350,Global Pharma,5,BTH20260326977,Cool Place,Refrigerated,10,95,12,46,1.44
+Glycomet 456mg Blister Pack,MED0178,Metformin,5 units,Injection,Antidiabetic,Pfizer,1.69,1.35,1328,398,2656,730,2028-03-12,3646,Premium Pharma,5,BTH20260328362,Room Temperature,Dry Place,10,98,21,62,0.83
+Glycomet 882mg Blister Pack,MED0179,Metformin,882mg,Liquid,Antidiabetic,Astra,1.7,1.52,844,253,1688,730,2028-03-12,2997,Local Distributor,5,BTH20260382573,Cool Place,Refrigerated,7,90,19,94,2.0
+Glycomet 20ml Strip of 10,MED0180,Metformin,393mg,Tablet,Antidiabetic,Astra,1.87,1.46,1783,534,3566,730,2028-03-12,3807,Global Pharma,5,BTH20260381909,Room Temperature,Away from Light,7,90,21,33,2.02
+Glycomet 448mg Bottle,MED0181,Metformin,448mg,Injection,Antidiabetic,Astra,1.87,1.43,1706,511,3412,730,2028-03-12,2597,Local Distributor,5,BTH20260384809,Cool Place,Refrigerated,10,95,11,48,3.47
+Glycomet 15ml Blister Pack,MED0182,Metformin,1 units,Tablet,Antidiabetic,Akorn,1.84,1.42,1453,435,2906,730,2028-03-12,3219,Direct Supplier,5,BTH20260312564,Room Temperature,Away from Light,9,90,17,93,4.6
+Glycomet 569mg Blister Pack,MED0183,Metformin,569mg,Capsule,Antidiabetic,Bayer,2.02,1.33,958,287,1916,730,2028-03-12,3094,Pharma Wholesale,5,BTH20260392835,Cool Place,Away from Light,6,98,17,68,1.83
+Glycomet 1 units Bottle,MED0184,Metformin,1 units,Injection,Antidiabetic,Ranbaxy,1.87,1.31,1619,485,3238,730,2028-03-12,3897,Medical Supplies Inc,5,BTH20260354478,Cool Place,Dry Place,5,98,12,96,2.7
+Glycomet 2 units Bottle,MED0185,Metformin,15ml,Tablet,Antidiabetic,Abbott,1.73,1.28,1481,444,2962,730,2028-03-12,1919,Medical Supplies Inc,5,BTH20260327103,Cool Place,Dry Place,12,98,12,62,1.74
+Glycomet 414mg Pack of 20,MED0186,Metformin,414mg,Ointment,Antidiabetic,Astra,2.04,1.25,1286,385,2572,730,2028-03-12,3331,Pharma Wholesale,5,BTH20260351189,-2 to 8°C,Dry Place,5,90,16,45,5.0
+Glycomet 122mg Pack of 20,MED0187,Metformin,122mg,Ointment,Antidiabetic,GSK,1.97,1.2,656,196,1312,730,2028-03-12,2987,Medical Supplies Inc,5,BTH20260383849,-2 to 8°C,Dry Place,14,90,13,93,1.88
+Glycomet 15ml Pack of 20,MED0188,Metformin,302mg,Injection,Antidiabetic,Mylan,1.98,1.21,1092,327,2184,730,2028-03-12,3123,Local Distributor,5,BTH20260373338,Room Temperature,Dry Place,3,95,10,33,1.78
+Glycomet 725mg Strip of 15,MED0189,Metformin,2 units,Tablet,Antidiabetic,Merck,1.6,1.25,1093,327,2186,730,2028-03-12,3025,Pharma Supplier A,5,BTH20260335455,Cool Place,Away from Light,3,95,25,88,1.31
+Glycomet 1 units Blister Pack,MED0190,Metformin,855mg,Strip,Antidiabetic,Astra,1.73,1.6,1793,537,3586,730,2028-03-12,2498,Pharma Wholesale,5,BTH20260341239,Room Temperature,Dry Place,14,95,22,80,1.48
+Glycomet 489mg Bottle,MED0191,Metformin,10ml,Injection,Antidiabetic,Akorn,1.63,1.26,1023,306,2046,730,2028-03-12,3964,Premium Pharma,5,BTH20260316442,Cool Place,Refrigerated,5,90,22,89,4.81
+Metformin 752mg Strip of 15,MED0192,Metformin,1 units,Injection,Antidiabetic,Bayer,2.06,1.43,1644,493,3288,730,2028-03-12,3225,Medical Supplies Inc,5,BTH20260371070,Room Temperature,Away from Light,10,95,23,100,0.5
+Metformin 165mg Bottle,MED0193,Metformin,5 units,Ointment,Antidiabetic,Merck,1.99,1.57,1571,471,3142,730,2028-03-12,3423,Global Pharma,5,BTH20260384139,Room Temperature,Away from Light,13,98,23,98,2.45
+Metformin 5ml Bottle,MED0194,Metformin,911mg,Injection,Antidiabetic,Mylan,2.13,1.51,670,201,1340,730,2028-03-12,1684,Pharma Wholesale,5,BTH20260313537,-2 to 8°C,Away from Light,13,95,21,56,2.23
+Metformin 767mg Strip of 10,MED0195,Metformin,2 units,Injection,Antidiabetic,Astra,1.91,1.81,1552,465,3104,730,2028-03-12,3634,Medical Supplies Inc,5,BTH20260370598,Room Temperature,Refrigerated,10,90,23,48,0.56
+Metformin 449mg Pack of 20,MED0196,Metformin,777mg,Strip,Antidiabetic,Novartis,1.72,1.76,649,194,1298,730,2028-03-12,1962,Pharma Wholesale,5,BTH20260356025,Room Temperature,Dry Place,6,90,25,76,2.58
+Metformin 177mg Strip of 10,MED0197,Metformin,15ml,Tablet,Antidiabetic,Lupin,1.95,1.46,734,220,1468,730,2028-03-12,1922,Premium Pharma,5,BTH20260395689,Room Temperature,Away from Light,7,90,23,87,3.77
+Metformin 841mg Bottle,MED0198,Metformin,15ml,Strip,Antidiabetic,Astra,2.26,1.79,771,231,1542,730,2028-03-12,3194,Direct Supplier,5,BTH20260310321,-2 to 8°C,Refrigerated,14,98,25,62,2.81
+Metformin 950mg Blister Pack,MED0199,Metformin,950mg,Tablet,Antidiabetic,Abbott,1.71,1.8,1212,363,2424,730,2028-03-12,2547,Pharma Supplier A,5,BTH20260364133,Room Temperature,Dry Place,13,95,17,67,0.72
+Metformin 883mg Pack of 20,MED0200,Metformin,2 units,Capsule,Antidiabetic,Ranbaxy,2.23,1.38,1098,329,2196,730,2028-03-12,3529,Direct Supplier,5,BTH20260394568,-2 to 8°C,Refrigerated,4,90,20,54,3.15
+Metformin 169mg Bottle,MED0201,Metformin,10ml,Liquid,Antidiabetic,Ranbaxy,2.23,1.41,882,264,1764,730,2028-03-12,2121,Medical Supplies Inc,5,BTH20260364375,Cool Place,Dry Place,14,90,24,60,1.99
+Metformin 287mg Blister Pack,MED0202,Metformin,540mg,Strip,Antidiabetic,Bayer,1.9,1.6,679,203,1358,730,2028-03-12,3775,Global Pharma,5,BTH20260311002,-2 to 8°C,Away from Light,11,98,11,41,1.85
+Glucophage 366mg Blister Pack,MED0203,Metformin,366mg,Tablet,Antidiabetic,Merck,2.57,2.03,1334,400,2668,730,2028-03-12,2523,Medical Supplies Inc,5,BTH20260372465,Cool Place,Away from Light,13,90,11,61,3.65
+Glucophage 1 units Pack of 20,MED0204,Metformin,1 units,Tablet,Antidiabetic,Abbott,2.75,1.9,548,164,1096,730,2028-03-12,1581,Pharma Wholesale,5,BTH20260317740,-2 to 8°C,Dry Place,14,95,12,51,2.62
+Glucophage 256mg Bottle,MED0205,Metformin,2 units,Tablet,Antidiabetic,Sun Pharma,2.58,2.28,1057,317,2114,730,2028-03-12,1472,Direct Supplier,5,BTH20260399781,Room Temperature,Refrigerated,5,90,15,70,0.59
+Glucophage 5ml Bottle,MED0206,Metformin,882mg,Capsule,Antidiabetic,Lupin,2.56,1.97,738,221,1476,730,2028-03-12,2452,Pharma Supplier A,5,BTH20260337000,Cool Place,Refrigerated,8,95,14,51,3.56
+Glucophage 309mg Strip of 15,MED0207,Metformin,309mg,Strip,Antidiabetic,GSK,2.15,1.71,975,292,1950,730,2028-03-12,1779,Premium Pharma,5,BTH20260360816,Room Temperature,Refrigerated,10,98,25,53,4.99
+Glucophage 10 units Pack of 20,MED0208,Metformin,10 units,Injection,Antidiabetic,Mylan,2.59,2.18,1010,303,2020,730,2028-03-12,3030,Direct Supplier,5,BTH20260367065,-2 to 8°C,Dry Place,8,98,16,60,3.72
+Glucophage 1 units Strip of 15,MED0209,Metformin,303mg,Capsule,Antidiabetic,Lupin,2.4,2.05,528,158,1056,730,2028-03-12,2928,Medical Supplies Inc,5,BTH20260332876,-2 to 8°C,Dry Place,4,98,10,60,1.23
+Glucophage 5 units Bottle,MED0210,Metformin,317mg,Strip,Antidiabetic,Glaxo,2.82,2.22,491,147,982,730,2028-03-12,2953,Direct Supplier,5,BTH20260371144,Room Temperature,Away from Light,11,98,18,71,0.91
+Glucophage 50mg Pack of 20,MED0211,Metformin,20ml,Capsule,Antidiabetic,Pfizer,2.28,1.83,1105,331,2210,730,2028-03-12,1524,Local Distributor,5,BTH20260383911,Room Temperature,Refrigerated,10,98,13,38,0.92
+Glucophage 83mg Pack of 20,MED0212,Metformin,5 units,Strip,Antidiabetic,Novartis,2.49,2.21,1137,341,2274,730,2028-03-12,2987,Medical Supplies Inc,5,BTH20260393643,-2 to 8°C,Refrigerated,8,90,10,69,0.97
+Glucophage 65mg Strip of 15,MED0213,Metformin,1 units,Ointment,Antidiabetic,Akorn,2.15,1.95,626,187,1252,730,2028-03-12,1981,Direct Supplier,5,BTH20260333616,-2 to 8°C,Refrigerated,8,98,23,72,1.45
+Glucophage 133mg Blister Pack,MED0214,Metformin,1 units,Strip,Antidiabetic,Akorn,2.59,1.99,631,189,1262,730,2028-03-12,2460,Global Pharma,5,BTH20260350695,Room Temperature,Away from Light,9,98,12,64,4.81
+Metformin 15ml Strip of 10,MED0215,Metformin,5 units,Injection,Antidiabetic,Bayer,2.12,1.71,1490,447,2980,730,2028-03-12,2254,Local Distributor,5,BTH20260355384,Cool Place,Dry Place,9,90,10,96,3.86
+Metformin 186mg Blister Pack,MED0216,Metformin,186mg,Tablet,Antidiabetic,Ranbaxy,2.28,1.66,888,266,1776,730,2028-03-12,1583,Premium Pharma,5,BTH20260388644,-2 to 8°C,Dry Place,8,98,24,69,2.54
+Metformin 5ml Strip of 15,MED0217,Metformin,5ml,Ointment,Antidiabetic,Bayer,2.42,2.11,1298,389,2596,730,2028-03-12,2455,Medical Supplies Inc,5,BTH20260335242,Room Temperature,Away from Light,9,95,21,65,2.3
+Metformin 386mg Bottle,MED0218,Metformin,746mg,Liquid,Antidiabetic,Abbott,2.5,1.75,901,270,1802,730,2028-03-12,3186,Medical Supplies Inc,5,BTH20260346190,Room Temperature,Dry Place,3,98,13,38,2.95
+Metformin 5ml Pack of 20,MED0219,Metformin,5 units,Liquid,Antidiabetic,Sun Pharma,1.97,1.64,1375,412,2750,730,2028-03-12,3034,Pharma Wholesale,5,BTH20260317545,Room Temperature,Away from Light,11,90,18,58,1.72
+Metformin 2 units Strip of 15,MED0220,Metformin,359mg,Capsule,Antidiabetic,Sun Pharma,2.3,1.68,856,256,1712,730,2028-03-12,2778,Pharma Supplier A,5,BTH20260334351,Cool Place,Dry Place,6,90,17,50,1.04
+Metformin 993mg Bottle,MED0221,Metformin,398mg,Injection,Antidiabetic,Bayer,1.98,2.08,1249,374,2498,730,2028-03-12,2559,Local Distributor,5,BTH20260373060,Cool Place,Dry Place,14,95,25,99,1.85
+Metformin 293mg Strip of 10,MED0222,Metformin,293mg,Injection,Antidiabetic,Akorn,2.19,1.58,519,155,1038,730,2028-03-12,3201,Pharma Supplier A,5,BTH20260322801,Cool Place,Dry Place,7,98,12,81,3.32
+Metformin 20ml Blister Pack,MED0223,Metformin,20ml,Capsule,Antidiabetic,GSK,2.38,1.78,1453,435,2906,730,2028-03-12,3217,Pharma Wholesale,5,BTH20260374138,Room Temperature,Refrigerated,4,95,11,76,2.3
+Metformin 2 units Strip of 10,MED0224,Metformin,2 units,Liquid,Antidiabetic,Akorn,2.26,2.09,1057,317,2114,730,2028-03-12,1653,Pharma Supplier A,5,BTH20260391970,Room Temperature,Dry Place,11,95,16,78,4.12
+Metformin 10ml Bottle,MED0225,Metformin,1 units,Tablet,Antidiabetic,Akorn,2.45,1.91,728,218,1456,730,2028-03-12,1867,Global Pharma,5,BTH20260333503,Cool Place,Dry Place,3,90,13,57,2.73
+Metformin 715mg Strip of 15,MED0226,Metformin,213mg,Liquid,Antidiabetic,Merck,2.53,2.0,1150,345,2300,730,2028-03-12,2181,Direct Supplier,5,BTH20260335095,Room Temperature,Dry Place,11,95,22,50,2.94
+Metformin 20ml Bottle,MED0227,Metformin,316mg,Strip,Antidiabetic,Abbott,2.43,2.07,510,153,1020,730,2028-03-12,3171,Local Distributor,5,BTH20260316605,Cool Place,Away from Light,9,98,19,40,1.88
+Metformin 453mg Strip of 15,MED0228,Metformin,453mg,Capsule,Antidiabetic,Bayer,2.43,1.96,505,151,1010,730,2028-03-12,2872,Local Distributor,5,BTH20260397312,Room Temperature,Dry Place,10,98,14,99,2.85
+Omez 767mg Strip of 10,MED0229,Omeprazole,767mg,Capsule,Gastric Protection,Glaxo,3.04,3.1,726,217,1452,730,2028-03-12,1350,Global Pharma,5,BTH20260352162,Room Temperature,Away from Light,9,98,22,38,3.55
+Omez 746mg Pack of 20,MED0230,Omeprazole,746mg,Ointment,Gastric Protection,GSK,3.68,2.55,398,119,796,730,2028-03-12,1597,Medical Supplies Inc,5,BTH20260323751,-2 to 8°C,Refrigerated,7,95,11,59,2.99
+Omez 491mg Strip of 15,MED0231,Omeprazole,902mg,Injection,Gastric Protection,Sun Pharma,3.41,2.85,341,102,682,730,2028-03-12,2215,Pharma Wholesale,5,BTH20260392793,Room Temperature,Refrigerated,3,90,14,75,1.65
+Omez 408mg Blister Pack,MED0232,Omeprazole,5 units,Liquid,Gastric Protection,Glaxo,3.36,2.91,543,162,1086,730,2028-03-12,1824,Direct Supplier,5,BTH20260354286,Room Temperature,Away from Light,10,98,19,38,4.97
+Omez 563mg Strip of 10,MED0233,Omeprazole,2 units,Liquid,Gastric Protection,Astra,3.0,2.95,674,202,1348,730,2028-03-12,1692,Local Distributor,5,BTH20260378571,Cool Place,Dry Place,9,95,14,55,1.87
+Omez 5ml Bottle,MED0234,Omeprazole,5 units,Strip,Gastric Protection,GSK,3.94,2.86,737,221,1474,730,2028-03-12,1715,Premium Pharma,5,BTH20260392991,Cool Place,Dry Place,8,98,23,79,1.12
+Omez 54mg Strip of 15,MED0235,Omeprazole,5ml,Strip,Gastric Protection,Abbott,3.68,3.03,668,200,1336,730,2028-03-12,1215,Medical Supplies Inc,5,BTH20260338211,Cool Place,Away from Light,14,95,17,52,3.77
+Omez 20ml Pack of 20,MED0236,Omeprazole,892mg,Liquid,Gastric Protection,Novartis,3.1,2.49,606,181,1212,730,2028-03-12,1328,Local Distributor,5,BTH20260326754,Cool Place,Away from Light,7,98,18,84,3.66
+Omez 1 units Strip of 15,MED0237,Omeprazole,1 units,Injection,Gastric Protection,Abbott,4.02,2.58,995,298,1990,730,2028-03-12,2311,Pharma Wholesale,5,BTH20260352426,-2 to 8°C,Refrigerated,10,95,17,61,3.18
+Omez 10ml Strip of 15,MED0238,Omeprazole,10ml,Injection,Gastric Protection,Akorn,3.84,3.19,975,292,1950,730,2028-03-12,1729,Pharma Wholesale,5,BTH20260364249,Room Temperature,Refrigerated,13,95,22,96,4.09
+Omez 353mg Strip of 10,MED0239,Omeprazole,144mg,Tablet,Gastric Protection,Sun Pharma,3.86,2.61,775,232,1550,730,2028-03-12,2300,Direct Supplier,5,BTH20260359843,-2 to 8°C,Dry Place,7,95,12,50,0.5
+Omez 467mg Blister Pack,MED0240,Omeprazole,5ml,Tablet,Gastric Protection,Glaxo,3.22,2.71,848,254,1696,730,2028-03-12,1468,Direct Supplier,5,BTH20260316688,Cool Place,Away from Light,13,95,25,32,1.63
+Prilosec 405mg Blister Pack,MED0241,Omeprazole,5ml,Injection,Gastric Protection,Abbott,3.79,3.37,649,194,1298,730,2028-03-12,2007,Global Pharma,5,BTH20260313756,Cool Place,Away from Light,10,90,21,71,3.3
+Prilosec 234mg Pack of 20,MED0242,Omeprazole,234mg,Liquid,Gastric Protection,Sun Pharma,3.84,2.74,325,97,650,730,2028-03-12,2020,Medical Supplies Inc,5,BTH20260375707,Cool Place,Dry Place,3,90,18,87,3.39
+Prilosec 340mg Blister Pack,MED0243,Omeprazole,10ml,Injection,Gastric Protection,GSK,4.01,2.87,851,255,1702,730,2028-03-12,2022,Premium Pharma,5,BTH20260346059,-2 to 8°C,Away from Light,7,90,20,77,4.22
+Prilosec 456mg Pack of 20,MED0244,Omeprazole,2 units,Capsule,Gastric Protection,Cipla,3.46,2.82,548,164,1096,730,2028-03-12,1510,Medical Supplies Inc,5,BTH20260395005,Cool Place,Dry Place,10,90,11,30,1.39
+Prilosec 10 units Strip of 10,MED0245,Omeprazole,10 units,Liquid,Gastric Protection,Akorn,3.88,3.62,893,267,1786,730,2028-03-12,1994,Pharma Supplier A,5,BTH20260385114,Cool Place,Refrigerated,4,90,18,54,2.95
+Prilosec 304mg Bottle,MED0246,Omeprazole,553mg,Ointment,Gastric Protection,Astra,3.71,3.26,386,115,772,730,2028-03-12,1421,Global Pharma,5,BTH20260361359,-2 to 8°C,Away from Light,6,95,13,63,2.69
+Prilosec 306mg Strip of 15,MED0247,Omeprazole,885mg,Strip,Gastric Protection,Sun Pharma,3.57,3.21,529,158,1058,730,2028-03-12,1873,Pharma Supplier A,5,BTH20260384881,-2 to 8°C,Refrigerated,10,90,11,35,3.09
+Prilosec 15ml Blister Pack,MED0248,Omeprazole,15ml,Liquid,Gastric Protection,Pfizer,4.29,3.19,524,157,1048,730,2028-03-12,1181,Pharma Wholesale,5,BTH20260334998,-2 to 8°C,Dry Place,13,90,21,93,4.61
+Prilosec 446mg Strip of 10,MED0249,Omeprazole,446mg,Capsule,Gastric Protection,Novartis,4.51,3.06,351,105,702,730,2028-03-12,1398,Direct Supplier,5,BTH20260338153,-2 to 8°C,Refrigerated,13,98,25,66,1.56
+Prilosec 80mg Strip of 15,MED0250,Omeprazole,873mg,Tablet,Gastric Protection,Astra,3.51,2.86,702,210,1404,730,2028-03-12,1828,Pharma Wholesale,5,BTH20260390288,Room Temperature,Refrigerated,12,90,16,44,1.87
+Prilosec 467mg Pack of 20,MED0251,Omeprazole,303mg,Injection,Gastric Protection,Novartis,3.97,3.0,753,225,1506,730,2028-03-12,1019,Global Pharma,5,BTH20260338140,-2 to 8°C,Dry Place,7,90,15,94,3.05
+Omeprazole 10 units Bottle,MED0252,Omeprazole,10 units,Liquid,Gastric Protection,Ranbaxy,3.16,2.67,888,266,1776,730,2028-03-12,2368,Local Distributor,5,BTH20260382315,-2 to 8°C,Dry Place,8,98,22,39,1.6
+Omeprazole 444mg Strip of 15,MED0253,Omeprazole,828mg,Injection,Gastric Protection,Cipla,3.35,2.58,500,150,1000,730,2028-03-12,1112,Global Pharma,5,BTH20260347741,Cool Place,Refrigerated,7,90,12,30,0.63
+Omeprazole 20ml Bottle,MED0254,Omeprazole,2 units,Ointment,Gastric Protection,Ranbaxy,3.54,2.88,659,197,1318,730,2028-03-12,2230,Pharma Wholesale,5,BTH20260365050,Cool Place,Away from Light,13,98,11,66,4.99
+Omeprazole 1 units Strip of 10,MED0255,Omeprazole,5ml,Tablet,Gastric Protection,Mylan,2.77,2.52,913,273,1826,730,2028-03-12,1785,Direct Supplier,5,BTH20260360463,Room Temperature,Dry Place,9,98,23,46,1.47
+Omeprazole 552mg Pack of 20,MED0256,Omeprazole,552mg,Injection,Gastric Protection,Bayer,2.94,2.55,535,160,1070,730,2028-03-12,1465,Medical Supplies Inc,5,BTH20260360792,Cool Place,Dry Place,6,98,10,78,2.66
+Omeprazole 597mg Bottle,MED0257,Omeprazole,597mg,Ointment,Gastric Protection,Sun Pharma,3.53,2.67,739,221,1478,730,2028-03-12,1461,Local Distributor,5,BTH20260350142,Room Temperature,Away from Light,13,95,11,87,0.97
+Omeprazole 10 units Strip of 10,MED0258,Omeprazole,10 units,Liquid,Gastric Protection,GSK,3.01,2.81,776,232,1552,730,2028-03-12,2148,Direct Supplier,5,BTH20260393711,Cool Place,Dry Place,14,98,12,85,3.4
+Omeprazole 731mg Strip of 15,MED0259,Omeprazole,15ml,Capsule,Gastric Protection,Cipla,3.06,2.94,558,167,1116,730,2028-03-12,1252,Medical Supplies Inc,5,BTH20260347018,Cool Place,Dry Place,3,90,17,54,0.62
+Omeprazole 20ml Bottle,MED0260,Omeprazole,20ml,Capsule,Gastric Protection,GSK,3.3,2.6,1041,312,2082,730,2028-03-12,1295,Medical Supplies Inc,5,BTH20260314734,Cool Place,Away from Light,11,95,23,63,3.32
+Omeprazole 5 units Bottle,MED0261,Omeprazole,288mg,Capsule,Gastric Protection,Astra,3.42,2.81,505,151,1010,730,2028-03-12,1240,Premium Pharma,5,BTH20260340056,-2 to 8°C,Dry Place,7,98,15,81,3.35
+Omeprazole 5 units Pack of 20,MED0262,Omeprazole,10ml,Strip,Gastric Protection,Abbott,3.38,2.62,507,152,1014,730,2028-03-12,1150,Global Pharma,5,BTH20260335387,-2 to 8°C,Away from Light,14,90,22,56,1.8
+Pan 10ml Pack of 20,MED0263,Omeprazole,443mg,Capsule,Gastric Protection,Merck,2.75,2.73,620,186,1240,730,2028-03-12,1604,Premium Pharma,5,BTH20260348443,-2 to 8°C,Refrigerated,13,95,10,62,1.61
+Pan 450mg Bottle,MED0264,Omeprazole,611mg,Strip,Gastric Protection,Glaxo,3.02,2.46,468,140,936,730,2028-03-12,2118,Global Pharma,5,BTH20260359107,Room Temperature,Away from Light,4,95,22,66,2.39
+Pan 20ml Bottle,MED0265,Omeprazole,359mg,Liquid,Gastric Protection,Bayer,2.79,2.11,629,188,1258,730,2028-03-12,1490,Medical Supplies Inc,5,BTH20260371592,Cool Place,Away from Light,13,90,13,100,3.96
+Pan 5ml Strip of 10,MED0266,Omeprazole,364mg,Ointment,Gastric Protection,Sun Pharma,2.84,2.08,982,294,1964,730,2028-03-12,2168,Pharma Wholesale,5,BTH20260363119,-2 to 8°C,Refrigerated,14,95,24,41,2.44
+Pan 477mg Strip of 15,MED0267,Omeprazole,681mg,Capsule,Gastric Protection,Glaxo,3.26,2.46,561,168,1122,730,2028-03-12,1157,Direct Supplier,5,BTH20260391509,Cool Place,Refrigerated,4,98,11,66,2.7
+Pan 806mg Bottle,MED0268,Omeprazole,261mg,Strip,Gastric Protection,Astra,3.45,2.2,988,296,1976,730,2028-03-12,1918,Direct Supplier,5,BTH20260328466,Room Temperature,Dry Place,4,90,12,35,4.83
+Pan 491mg Blister Pack,MED0269,Omeprazole,491mg,Tablet,Gastric Protection,Merck,2.83,2.4,961,288,1922,730,2028-03-12,2555,Medical Supplies Inc,5,BTH20260339835,Cool Place,Refrigerated,9,90,18,72,2.7
+Pan 783mg Bottle,MED0270,Omeprazole,177mg,Strip,Gastric Protection,GSK,2.84,2.55,967,290,1934,730,2028-03-12,1563,Pharma Supplier A,5,BTH20260333459,Cool Place,Refrigerated,8,90,21,61,1.32
+Pan 913mg Blister Pack,MED0271,Omeprazole,913mg,Capsule,Gastric Protection,Mylan,3.41,2.34,447,134,894,730,2028-03-12,1274,Premium Pharma,5,BTH20260397280,-2 to 8°C,Away from Light,9,98,20,36,3.36
+Pan 915mg Pack of 20,MED0272,Omeprazole,10 units,Liquid,Gastric Protection,Akorn,2.91,2.17,726,217,1452,730,2028-03-12,1633,Pharma Supplier A,5,BTH20260360332,-2 to 8°C,Away from Light,11,90,12,49,4.64
+Pan 239mg Strip of 10,MED0273,Omeprazole,5ml,Injection,Gastric Protection,Abbott,2.69,2.26,928,278,1856,730,2028-03-12,2470,Pharma Supplier A,5,BTH20260319653,Room Temperature,Refrigerated,14,95,21,95,1.11
+Pan 10 units Strip of 15,MED0274,Omeprazole,10ml,Ointment,Gastric Protection,Glaxo,3.44,2.28,806,241,1612,730,2028-03-12,1340,Local Distributor,5,BTH20260324881,Cool Place,Refrigerated,13,98,14,69,2.21
+Pan 2 units Blister Pack,MED0275,Omeprazole,760mg,Strip,Gastric Protection,Akorn,3.38,2.56,595,178,1190,730,2028-03-12,1196,Premium Pharma,5,BTH20260361765,Cool Place,Refrigerated,4,95,12,87,4.42
+Becosules 5ml Bottle,MED0276,Vitamin B Complex,5ml,Ointment,Vitamin Supplement,Pfizer,5.0,4.04,570,171,1140,365,2027-03-13,866,Pharma Wholesale,5,BTH20260393622,-2 to 8°C,Away from Light,8,98,15,34,4.58
+Becosules 563mg Pack of 20,MED0277,Vitamin B Complex,563mg,Liquid,Vitamin Supplement,Glaxo,4.95,4.82,238,71,476,365,2027-03-13,918,Premium Pharma,5,BTH20260345862,Room Temperature,Refrigerated,9,90,19,69,1.81
+Becosules 10 units Pack of 20,MED0278,Vitamin B Complex,339mg,Ointment,Vitamin Supplement,GSK,4.82,4.99,295,88,590,365,2027-03-13,649,Pharma Wholesale,5,BTH20260378578,Room Temperature,Dry Place,11,98,13,31,4.35
+Becosules 392mg Strip of 15,MED0279,Vitamin B Complex,20ml,Liquid,Vitamin Supplement,Sun Pharma,5.25,3.94,441,132,882,365,2027-03-13,1117,Pharma Supplier A,5,BTH20260335261,Cool Place,Refrigerated,8,95,21,86,4.45
+Becosules 1 units Strip of 15,MED0280,Vitamin B Complex,781mg,Injection,Vitamin Supplement,Bayer,6.13,4.66,349,104,698,365,2027-03-13,1244,Local Distributor,5,BTH20260353170,Cool Place,Refrigerated,14,98,12,100,2.22
+Becosules 508mg Pack of 20,MED0281,Vitamin B Complex,478mg,Strip,Vitamin Supplement,Mylan,4.8,3.8,519,155,1038,365,2027-03-13,1349,Global Pharma,5,BTH20260344818,Room Temperature,Refrigerated,12,98,12,56,1.58
+Becosules 10ml Blister Pack,MED0282,Vitamin B Complex,10ml,Injection,Vitamin Supplement,Akorn,5.17,4.21,367,110,734,365,2027-03-13,770,Direct Supplier,5,BTH20260380362,Room Temperature,Refrigerated,9,95,17,69,2.34
+Becosules 902mg Strip of 15,MED0283,Vitamin B Complex,5ml,Liquid,Vitamin Supplement,Novartis,5.77,4.56,379,113,758,365,2027-03-13,712,Local Distributor,5,BTH20260318441,-2 to 8°C,Refrigerated,11,98,25,91,3.63
+Becosules 5ml Bottle,MED0284,Vitamin B Complex,10 units,Ointment,Vitamin Supplement,Abbott,4.88,4.79,418,125,836,365,2027-03-13,1336,Premium Pharma,5,BTH20260392411,Cool Place,Refrigerated,13,98,14,79,4.68
+Becosules 15ml Strip of 15,MED0285,Vitamin B Complex,410mg,Ointment,Vitamin Supplement,Mylan,5.41,4.17,466,139,932,365,2027-03-13,1185,Pharma Supplier A,5,BTH20260345096,Cool Place,Dry Place,11,90,15,42,1.39
+Becosules 857mg Blister Pack,MED0286,Vitamin B Complex,857mg,Strip,Vitamin Supplement,Abbott,5.83,3.8,267,80,534,365,2027-03-13,844,Premium Pharma,5,BTH20260311027,-2 to 8°C,Away from Light,14,90,21,40,1.38
+Becosules 10 units Strip of 15,MED0287,Vitamin B Complex,415mg,Capsule,Vitamin Supplement,Lupin,5.46,4.73,387,116,774,365,2027-03-13,1364,Pharma Wholesale,5,BTH20260370339,Cool Place,Away from Light,10,95,22,66,4.07
+Neurobion 20ml Pack of 20,MED0288,Vitamin B Complex,20ml,Tablet,Vitamin Supplement,Ranbaxy,6.58,5.35,500,150,1000,365,2027-03-13,597,Premium Pharma,5,BTH20260319912,Room Temperature,Refrigerated,4,90,12,83,1.19
+Neurobion 10ml Strip of 10,MED0289,Vitamin B Complex,10ml,Tablet,Vitamin Supplement,Astra,6.75,4.23,323,96,646,365,2027-03-13,697,Pharma Wholesale,5,BTH20260339328,Cool Place,Refrigerated,14,95,15,85,0.77
+Neurobion 2 units Strip of 15,MED0290,Vitamin B Complex,438mg,Liquid,Vitamin Supplement,Mylan,5.42,4.27,342,102,684,365,2027-03-13,744,Direct Supplier,5,BTH20260371211,Room Temperature,Away from Light,11,98,23,95,4.58
+Neurobion 10 units Bottle,MED0291,Vitamin B Complex,498mg,Liquid,Vitamin Supplement,Abbott,6.22,4.73,364,109,728,365,2027-03-13,1100,Local Distributor,5,BTH20260350313,Room Temperature,Refrigerated,3,98,19,50,2.51
+Neurobion 1 units Pack of 20,MED0292,Vitamin B Complex,228mg,Tablet,Vitamin Supplement,Merck,6.06,4.38,420,126,840,365,2027-03-13,1060,Global Pharma,5,BTH20260376291,Cool Place,Dry Place,4,95,13,48,3.65
+Neurobion 451mg Bottle,MED0293,Vitamin B Complex,728mg,Injection,Vitamin Supplement,Astra,6.64,4.72,344,103,688,365,2027-03-13,1159,Premium Pharma,5,BTH20260345032,Cool Place,Away from Light,3,95,14,58,2.33
+Neurobion 810mg Pack of 20,MED0294,Vitamin B Complex,20ml,Liquid,Vitamin Supplement,Bayer,5.34,4.66,418,125,836,365,2027-03-13,841,Pharma Supplier A,5,BTH20260362655,Cool Place,Refrigerated,3,95,21,41,4.95
+Neurobion 20ml Strip of 10,MED0295,Vitamin B Complex,20ml,Strip,Vitamin Supplement,GSK,6.8,5.18,315,94,630,365,2027-03-13,757,Direct Supplier,5,BTH20260354747,Room Temperature,Dry Place,8,98,25,67,4.9
+Neurobion 925mg Pack of 20,MED0296,Vitamin B Complex,2 units,Tablet,Vitamin Supplement,Merck,5.48,5.24,240,72,480,365,2027-03-13,975,Pharma Supplier A,5,BTH20260326347,Room Temperature,Away from Light,14,98,22,48,2.84
+Neurobion 695mg Bottle,MED0297,Vitamin B Complex,695mg,Liquid,Vitamin Supplement,Mylan,5.68,4.46,420,126,840,365,2027-03-13,1218,Medical Supplies Inc,5,BTH20260373143,Cool Place,Refrigerated,9,90,13,52,2.09
+Neurobion 134mg Strip of 10,MED0298,Vitamin B Complex,10 units,Strip,Vitamin Supplement,Abbott,6.17,5.33,292,87,584,365,2027-03-13,1015,Medical Supplies Inc,5,BTH20260336694,Cool Place,Dry Place,9,98,22,65,4.7
+Neurobion 1 units Strip of 15,MED0299,Vitamin B Complex,615mg,Strip,Vitamin Supplement,Ranbaxy,5.27,4.96,339,101,678,365,2027-03-13,869,Pharma Wholesale,5,BTH20260377731,Room Temperature,Away from Light,7,98,11,70,2.95
+Neurobion 381mg Pack of 20,MED0300,Vitamin B Complex,381mg,Capsule,Vitamin Supplement,Abbott,5.2,5.4,310,93,620,365,2027-03-13,1060,Pharma Supplier A,5,BTH20260324859,-2 to 8°C,Away from Light,11,95,18,56,1.9
+Neurobion 803mg Bottle,MED0301,Vitamin B Complex,5 units,Ointment,Vitamin Supplement,Ranbaxy,6.84,5.25,475,142,950,365,2027-03-13,552,Pharma Wholesale,5,BTH20260393419,Cool Place,Away from Light,5,90,21,65,3.55
+Neurobion 422mg Strip of 10,MED0302,Vitamin B Complex,15ml,Ointment,Vitamin Supplement,Astra,5.71,4.11,441,132,882,365,2027-03-13,1047,Local Distributor,5,BTH20260357907,Cool Place,Away from Light,6,90,17,82,4.53
+Revital 10 units Strip of 10,MED0303,Vitamin B Complex,15ml,Strip,Vitamin Supplement,Astra,4.87,3.71,250,75,500,365,2027-03-13,1095,Direct Supplier,5,BTH20260399319,-2 to 8°C,Refrigerated,12,95,13,75,1.0
+Revital 15ml Strip of 10,MED0304,Vitamin B Complex,2 units,Tablet,Vitamin Supplement,Pfizer,5.26,4.14,313,93,626,365,2027-03-13,1404,Pharma Wholesale,5,BTH20260377832,-2 to 8°C,Away from Light,12,90,25,88,1.02
+Revital 10ml Blister Pack,MED0305,Vitamin B Complex,255mg,Capsule,Vitamin Supplement,Akorn,4.87,4.52,618,185,1236,365,2027-03-13,1549,Global Pharma,5,BTH20260325051,Room Temperature,Dry Place,13,95,11,61,0.86
+Revital 157mg Strip of 10,MED0306,Vitamin B Complex,15ml,Injection,Vitamin Supplement,Sun Pharma,4.81,3.91,598,179,1196,365,2027-03-13,1551,Local Distributor,5,BTH20260372092,Room Temperature,Dry Place,4,95,21,89,3.76
+Revital 345mg Strip of 10,MED0307,Vitamin B Complex,5ml,Ointment,Vitamin Supplement,Sun Pharma,5.62,4.06,307,92,614,365,2027-03-13,741,Direct Supplier,5,BTH20260331203,Cool Place,Refrigerated,9,95,19,87,4.6
+Revital 500mg Pack of 20,MED0308,Vitamin B Complex,15ml,Ointment,Vitamin Supplement,Pfizer,4.95,4.08,367,110,734,365,2027-03-13,1231,Pharma Wholesale,5,BTH20260332033,Room Temperature,Dry Place,5,95,16,30,1.76
+Revital 10ml Strip of 10,MED0309,Vitamin B Complex,5 units,Tablet,Vitamin Supplement,Astra,4.33,4.48,394,118,788,365,2027-03-13,1246,Premium Pharma,5,BTH20260327808,Room Temperature,Away from Light,13,90,13,67,4.3
+Revital 20ml Strip of 10,MED0310,Vitamin B Complex,190mg,Capsule,Vitamin Supplement,Sun Pharma,4.72,4.18,546,163,1092,365,2027-03-13,1019,Global Pharma,5,BTH20260345707,Room Temperature,Away from Light,13,90,21,59,4.79
+Revital 627mg Strip of 10,MED0311,Vitamin B Complex,2 units,Tablet,Vitamin Supplement,Merck,5.02,4.0,605,181,1210,365,2027-03-13,1136,Pharma Wholesale,5,BTH20260326033,Cool Place,Refrigerated,4,90,16,73,1.78
+Revital 5ml Pack of 20,MED0312,Vitamin B Complex,333mg,Injection,Vitamin Supplement,Bayer,5.31,4.49,352,105,704,365,2027-03-13,1057,Premium Pharma,5,BTH20260325795,Room Temperature,Dry Place,3,98,23,72,3.18
+Revital 436mg Blister Pack,MED0313,Vitamin B Complex,951mg,Strip,Vitamin Supplement,GSK,5.01,3.88,341,102,682,365,2027-03-13,717,Direct Supplier,5,BTH20260379771,Room Temperature,Refrigerated,7,90,21,62,1.06
+Revital 5ml Strip of 15,MED0314,Vitamin B Complex,876mg,Tablet,Vitamin Supplement,Novartis,5.49,4.51,637,191,1274,365,2027-03-13,904,Local Distributor,5,BTH20260369196,Cool Place,Away from Light,7,90,25,74,3.11
+Revital 358mg Strip of 10,MED0315,Vitamin B Complex,358mg,Injection,Vitamin Supplement,Bayer,4.62,3.64,355,106,710,365,2027-03-13,1269,Pharma Supplier A,5,BTH20260316773,-2 to 8°C,Refrigerated,8,90,17,93,3.17
+Revital 151mg Pack of 20,MED0316,Vitamin B Complex,812mg,Tablet,Vitamin Supplement,Abbott,5.45,3.68,572,171,1144,365,2027-03-13,1491,Premium Pharma,5,BTH20260362435,Room Temperature,Refrigerated,8,95,14,82,2.5
+Revital 1 units Pack of 20,MED0317,Vitamin B Complex,10ml,Strip,Vitamin Supplement,Merck,5.58,4.17,278,83,556,365,2027-03-13,1267,Local Distributor,5,BTH20260333275,Room Temperature,Away from Light,13,90,17,76,1.45
+Benadryl DM 160mg Strip of 15,MED0318,Cough Suppressant,20ml,Tablet,Cough Medicine,Ranbaxy,8.38,5.84,119,35,238,180,2026-09-09,378,Direct Supplier,5,BTH20260399081,-2 to 8°C,Refrigerated,5,95,19,55,2.67
+Benadryl DM 346mg Pack of 20,MED0319,Cough Suppressant,2 units,Injection,Cough Medicine,Cipla,8.01,7.5,237,71,474,180,2026-09-09,581,Pharma Supplier A,5,BTH20260396134,-2 to 8°C,Dry Place,5,95,14,44,1.76
+Benadryl DM 2 units Bottle,MED0320,Cough Suppressant,5ml,Injection,Cough Medicine,Akorn,9.0,6.82,212,63,424,180,2026-09-09,388,Medical Supplies Inc,5,BTH20260362957,Room Temperature,Refrigerated,14,90,11,65,1.27
+Benadryl DM 222mg Bottle,MED0321,Cough Suppressant,222mg,Ointment,Cough Medicine,Bayer,9.2,5.96,325,97,650,180,2026-09-09,716,Local Distributor,5,BTH20260368583,-2 to 8°C,Dry Place,14,90,24,49,4.12
+Benadryl DM 333mg Strip of 10,MED0322,Cough Suppressant,2 units,Injection,Cough Medicine,GSK,7.25,6.01,152,45,304,180,2026-09-09,596,Local Distributor,5,BTH20260347406,Room Temperature,Away from Light,14,98,24,45,1.15
+Benadryl DM 498mg Pack of 20,MED0323,Cough Suppressant,403mg,Ointment,Cough Medicine,Astra,9.64,6.23,261,78,522,180,2026-09-09,675,Medical Supplies Inc,5,BTH20260311162,Cool Place,Dry Place,9,90,15,55,0.83
+Benadryl DM 270mg Strip of 15,MED0324,Cough Suppressant,270mg,Injection,Cough Medicine,Akorn,9.68,7.42,298,89,596,180,2026-09-09,536,Pharma Supplier A,5,BTH20260369212,Room Temperature,Dry Place,7,90,19,56,1.4
+Benadryl DM 1 units Strip of 10,MED0325,Cough Suppressant,20ml,Strip,Cough Medicine,Pfizer,9.71,7.32,226,67,452,180,2026-09-09,609,Global Pharma,5,BTH20260362229,Room Temperature,Refrigerated,5,98,14,67,1.5
+Benadryl DM 231mg Strip of 15,MED0326,Cough Suppressant,5ml,Tablet,Cough Medicine,Merck,9.71,7.75,110,33,220,180,2026-09-09,407,Direct Supplier,5,BTH20260354369,Room Temperature,Dry Place,10,98,11,42,1.26
+Benadryl DM 284mg Blister Pack,MED0327,Cough Suppressant,284mg,Ointment,Cough Medicine,Sun Pharma,7.76,7.57,329,98,658,180,2026-09-09,434,Global Pharma,5,BTH20260353071,Room Temperature,Dry Place,8,95,15,43,3.73
+Benadryl DM 10ml Strip of 10,MED0328,Cough Suppressant,10ml,Ointment,Cough Medicine,Akorn,7.42,6.55,291,87,582,180,2026-09-09,446,Global Pharma,5,BTH20260391871,-2 to 8°C,Refrigerated,7,90,25,80,4.26
+Corex DX 829mg Bottle,MED0329,Cough Suppressant,829mg,Capsule,Cough Medicine,Akorn,7.58,5.4,228,68,456,180,2026-09-09,627,Pharma Wholesale,5,BTH20260361001,Cool Place,Refrigerated,9,90,14,31,1.56
+Corex DX 10ml Blister Pack,MED0330,Cough Suppressant,362mg,Tablet,Cough Medicine,Glaxo,8.57,5.24,155,46,310,180,2026-09-09,873,Premium Pharma,5,BTH20260367767,-2 to 8°C,Away from Light,10,98,10,30,3.18
+Corex DX 20ml Blister Pack,MED0331,Cough Suppressant,800mg,Ointment,Cough Medicine,Abbott,7.77,5.69,428,128,856,180,2026-09-09,499,Pharma Supplier A,5,BTH20260317831,Cool Place,Refrigerated,12,98,25,41,2.17
+Corex DX 154mg Strip of 15,MED0332,Cough Suppressant,467mg,Injection,Cough Medicine,Sun Pharma,7.12,6.0,354,106,708,180,2026-09-09,702,Pharma Wholesale,5,BTH20260342431,-2 to 8°C,Away from Light,13,90,15,61,1.74
+Corex DX 619mg Pack of 20,MED0333,Cough Suppressant,5 units,Liquid,Cough Medicine,GSK,6.42,6.13,188,56,376,180,2026-09-09,591,Local Distributor,5,BTH20260362935,Room Temperature,Dry Place,7,98,11,67,4.99
+Corex DX 15ml Strip of 10,MED0334,Cough Suppressant,66mg,Tablet,Cough Medicine,Abbott,6.91,5.32,163,48,326,180,2026-09-09,1011,Pharma Supplier A,5,BTH20260328513,-2 to 8°C,Away from Light,11,98,13,73,2.18
+Corex DX 921mg Strip of 15,MED0335,Cough Suppressant,1 units,Injection,Cough Medicine,Abbott,8.55,6.72,428,128,856,180,2026-09-09,645,Local Distributor,5,BTH20260381750,Cool Place,Refrigerated,6,98,11,68,0.54
+Corex DX 399mg Blister Pack,MED0336,Cough Suppressant,2 units,Capsule,Cough Medicine,Novartis,7.73,6.52,440,132,880,180,2026-09-09,721,Premium Pharma,5,BTH20260353659,-2 to 8°C,Away from Light,8,90,22,61,4.66
+Corex DX 2 units Bottle,MED0337,Cough Suppressant,255mg,Capsule,Cough Medicine,Cipla,7.25,6.83,224,67,448,180,2026-09-09,792,Pharma Supplier A,5,BTH20260324543,-2 to 8°C,Away from Light,11,95,23,50,3.11
+Corex DX 10ml Bottle,MED0338,Cough Suppressant,348mg,Tablet,Cough Medicine,Ranbaxy,8.51,5.78,238,71,476,180,2026-09-09,680,Medical Supplies Inc,5,BTH20260383679,Cool Place,Dry Place,5,98,19,74,4.83
+Corex DX 496mg Strip of 10,MED0339,Cough Suppressant,956mg,Tablet,Cough Medicine,Bayer,8.3,6.13,317,95,634,180,2026-09-09,697,Medical Supplies Inc,5,BTH20260378523,Room Temperature,Refrigerated,9,90,22,45,3.52
+Corex DX 5ml Strip of 15,MED0340,Cough Suppressant,171mg,Strip,Cough Medicine,Cipla,6.83,6.66,228,68,456,180,2026-09-09,813,Direct Supplier,5,BTH20260338866,Cool Place,Dry Place,11,98,17,94,3.41
+Corex DX 2 units Blister Pack,MED0341,Cough Suppressant,491mg,Injection,Cough Medicine,Pfizer,8.13,6.79,296,88,592,180,2026-09-09,642,Direct Supplier,5,BTH20260311734,Cool Place,Refrigerated,6,90,25,38,3.43
+Corex DX 424mg Blister Pack,MED0342,Cough Suppressant,15ml,Ointment,Cough Medicine,GSK,7.83,5.17,293,87,586,180,2026-09-09,786,Pharma Wholesale,5,BTH20260340073,Room Temperature,Dry Place,6,95,21,91,2.2
+Ascoril 20ml Strip of 15,MED0343,Cough Suppressant,20ml,Injection,Cough Medicine,Pfizer,9.09,8.08,237,71,474,180,2026-09-09,691,Pharma Supplier A,5,BTH20260390866,Room Temperature,Refrigerated,9,90,20,39,4.89
+Ascoril 1 units Bottle,MED0344,Cough Suppressant,5ml,Strip,Cough Medicine,Lupin,9.65,7.78,132,39,264,180,2026-09-09,462,Global Pharma,5,BTH20260355280,Room Temperature,Dry Place,4,95,21,45,4.24
+Ascoril 347mg Pack of 20,MED0345,Cough Suppressant,10 units,Capsule,Cough Medicine,Cipla,10.26,6.75,241,72,482,180,2026-09-09,386,Global Pharma,5,BTH20260375324,-2 to 8°C,Dry Place,6,95,16,58,2.67
+Ascoril 833mg Blister Pack,MED0346,Cough Suppressant,833mg,Liquid,Cough Medicine,Bayer,10.14,6.3,265,79,530,180,2026-09-09,524,Medical Supplies Inc,5,BTH20260389636,Room Temperature,Away from Light,13,90,18,56,3.07
+Ascoril 626mg Bottle,MED0347,Cough Suppressant,2 units,Injection,Cough Medicine,Pfizer,8.32,6.43,116,34,232,180,2026-09-09,597,Pharma Wholesale,5,BTH20260389907,Cool Place,Refrigerated,10,90,17,35,1.61
+Ascoril 10 units Pack of 20,MED0348,Cough Suppressant,5ml,Ointment,Cough Medicine,Glaxo,8.66,7.96,157,47,314,180,2026-09-09,487,Premium Pharma,5,BTH20260381506,-2 to 8°C,Refrigerated,14,90,22,82,3.02
+Ascoril 493mg Pack of 20,MED0349,Cough Suppressant,918mg,Tablet,Cough Medicine,Novartis,8.71,6.66,165,49,330,180,2026-09-09,535,Global Pharma,5,BTH20260397481,Cool Place,Away from Light,8,95,22,35,1.4
+Ascoril 2 units Pack of 20,MED0350,Cough Suppressant,5ml,Tablet,Cough Medicine,Glaxo,8.39,6.56,170,51,340,180,2026-09-09,401,Direct Supplier,5,BTH20260314823,Room Temperature,Refrigerated,8,95,10,46,1.23
+Ascoril 5 units Strip of 15,MED0351,Cough Suppressant,15ml,Liquid,Cough Medicine,Cipla,9.49,7.56,156,46,312,180,2026-09-09,470,Direct Supplier,5,BTH20260340104,Room Temperature,Dry Place,11,98,19,63,1.77
+Ascoril 96mg Strip of 15,MED0352,Cough Suppressant,96mg,Liquid,Cough Medicine,Glaxo,7.77,7.4,198,59,396,180,2026-09-09,658,Medical Supplies Inc,5,BTH20260379403,Room Temperature,Dry Place,5,90,24,44,2.1
+Ascoril 15ml Strip of 10,MED0353,Cough Suppressant,15ml,Capsule,Cough Medicine,Ranbaxy,8.23,7.07,104,31,208,180,2026-09-09,487,Direct Supplier,5,BTH20260335330,-2 to 8°C,Away from Light,13,90,12,63,4.75
+Ascoril 55mg Bottle,MED0354,Cough Suppressant,55mg,Injection,Cough Medicine,Abbott,8.53,6.18,286,85,572,180,2026-09-09,695,Pharma Supplier A,5,BTH20260396339,Cool Place,Refrigerated,11,90,20,98,4.59
+Ascoril 10ml Pack of 20,MED0355,Cough Suppressant,427mg,Tablet,Cough Medicine,Astra,8.01,7.13,114,34,228,180,2026-09-09,690,Global Pharma,5,BTH20260393229,Room Temperature,Refrigerated,5,95,21,59,4.2
+Ascoril 20ml Pack of 20,MED0356,Cough Suppressant,20ml,Tablet,Cough Medicine,Cipla,9.66,8.28,241,72,482,180,2026-09-09,346,Premium Pharma,5,BTH20260377985,Cool Place,Away from Light,12,90,23,45,3.66
+Tusq 20ml Pack of 20,MED0357,Cough Suppressant,20ml,Tablet,Cough Medicine,GSK,6.87,5.91,305,91,610,180,2026-09-09,674,Local Distributor,5,BTH20260397794,Room Temperature,Refrigerated,14,90,12,73,3.07
+Tusq 176mg Bottle,MED0358,Cough Suppressant,10ml,Ointment,Cough Medicine,Abbott,8.75,6.77,288,86,576,180,2026-09-09,712,Global Pharma,5,BTH20260327217,Room Temperature,Away from Light,14,95,13,60,3.93
+Tusq 442mg Bottle,MED0359,Cough Suppressant,442mg,Capsule,Cough Medicine,Bayer,6.98,5.9,200,60,400,180,2026-09-09,395,Pharma Supplier A,5,BTH20260333443,Room Temperature,Refrigerated,14,95,10,40,4.95
+Tusq 10ml Pack of 20,MED0360,Cough Suppressant,501mg,Tablet,Cough Medicine,Akorn,6.82,5.6,222,66,444,180,2026-09-09,664,Pharma Supplier A,5,BTH20260399836,-2 to 8°C,Dry Place,10,90,12,36,3.76
+Tusq 864mg Strip of 10,MED0361,Cough Suppressant,5ml,Liquid,Cough Medicine,Ranbaxy,7.0,6.72,144,43,288,180,2026-09-09,629,Direct Supplier,5,BTH20260354263,Cool Place,Refrigerated,12,98,15,37,3.51
+Tusq 184mg Blister Pack,MED0362,Cough Suppressant,294mg,Ointment,Cough Medicine,Lupin,7.96,5.6,291,87,582,180,2026-09-09,596,Local Distributor,5,BTH20260381084,-2 to 8°C,Refrigerated,11,95,17,31,3.04
+Tusq 377mg Strip of 15,MED0363,Cough Suppressant,361mg,Injection,Cough Medicine,Merck,8.04,7.12,141,42,282,180,2026-09-09,433,Direct Supplier,5,BTH20260365901,Cool Place,Refrigerated,13,98,22,58,0.91
+Tusq 10ml Bottle,MED0364,Cough Suppressant,10ml,Tablet,Cough Medicine,Astra,8.77,7.01,296,88,592,180,2026-09-09,771,Global Pharma,5,BTH20260330416,Room Temperature,Dry Place,4,95,22,88,2.8
+Tusq 1 units Blister Pack,MED0365,Cough Suppressant,1 units,Ointment,Cough Medicine,Akorn,8.9,7.09,130,39,260,180,2026-09-09,695,Pharma Supplier A,5,BTH20260351127,Cool Place,Dry Place,13,90,10,48,2.3
+Tusq 20ml Strip of 15,MED0366,Cough Suppressant,20ml,Capsule,Cough Medicine,Ranbaxy,7.25,7.22,331,99,662,180,2026-09-09,510,Medical Supplies Inc,5,BTH20260321591,Room Temperature,Refrigerated,5,90,21,92,1.29
+Tusq 20ml Strip of 15,MED0367,Cough Suppressant,5 units,Capsule,Cough Medicine,Cipla,8.26,6.3,230,69,460,180,2026-09-09,704,Pharma Wholesale,5,BTH20260360163,Cool Place,Dry Place,3,95,14,30,1.36
+Tusq 912mg Pack of 20,MED0368,Cough Suppressant,2 units,Strip,Cough Medicine,GSK,7.58,5.68,258,77,516,180,2026-09-09,541,Pharma Supplier A,5,BTH20260357516,Cool Place,Away from Light,8,90,25,82,2.89
+Tusq 204mg Pack of 20,MED0369,Cough Suppressant,204mg,Tablet,Cough Medicine,Cipla,8.69,6.82,247,74,494,180,2026-09-09,377,Medical Supplies Inc,5,BTH20260366587,Cool Place,Refrigerated,4,98,12,58,1.73
+Tusq 10 units Blister Pack,MED0370,Cough Suppressant,20ml,Liquid,Cough Medicine,Akorn,6.87,5.74,162,48,324,180,2026-09-09,734,Pharma Wholesale,5,BTH20260375307,Cool Place,Away from Light,11,95,12,32,4.68
+Tusq 520mg Strip of 10,MED0371,Cough Suppressant,1 units,Strip,Cough Medicine,Merck,8.18,5.94,289,86,578,180,2026-09-09,444,Global Pharma,5,BTH20260378811,Room Temperature,Away from Light,12,90,19,89,3.54
+Neosporin 471mg Pack of 20,MED0372,Topical Antibiotic,10ml,Tablet,Topical,Abbott,5.19,4.82,76,22,152,730,2028-03-12,266,Direct Supplier,5,BTH20260363922,Cool Place,Away from Light,3,95,14,91,1.53
+Neosporin 221mg Bottle,MED0373,Topical Antibiotic,5ml,Capsule,Topical,Glaxo,4.96,4.49,127,38,254,730,2028-03-12,216,Direct Supplier,5,BTH20260311194,Room Temperature,Refrigerated,11,95,21,39,3.61
+Neosporin 10 units Bottle,MED0374,Topical Antibiotic,349mg,Strip,Topical,Novartis,5.72,3.66,158,47,316,730,2028-03-12,307,Medical Supplies Inc,5,BTH20260356596,Room Temperature,Dry Place,13,90,19,47,4.2
+Neosporin 5ml Pack of 20,MED0375,Topical Antibiotic,372mg,Tablet,Topical,Glaxo,4.73,4.05,147,44,294,730,2028-03-12,204,Local Distributor,5,BTH20260335868,-2 to 8°C,Refrigerated,3,98,18,62,1.33
+Neosporin 20ml Pack of 20,MED0376,Topical Antibiotic,2 units,Tablet,Topical,Pfizer,5.33,4.24,104,31,208,730,2028-03-12,373,Local Distributor,5,BTH20260380096,-2 to 8°C,Refrigerated,12,95,25,31,3.28
+Neosporin 381mg Strip of 10,MED0377,Topical Antibiotic,5 units,Ointment,Topical,Glaxo,4.87,4.58,70,21,140,730,2028-03-12,284,Premium Pharma,5,BTH20260339509,-2 to 8°C,Away from Light,11,90,24,95,3.14
+Neosporin 277mg Blister Pack,MED0378,Topical Antibiotic,5 units,Ointment,Topical,Abbott,4.91,3.69,78,23,156,730,2028-03-12,291,Direct Supplier,5,BTH20260332312,Room Temperature,Dry Place,11,95,25,42,1.98
+Neosporin 10ml Strip of 15,MED0379,Topical Antibiotic,10ml,Strip,Topical,Glaxo,5.1,3.8,110,33,220,730,2028-03-12,277,Pharma Wholesale,5,BTH20260368338,Cool Place,Dry Place,14,98,21,85,4.52
+Neosporin 698mg Blister Pack,MED0380,Topical Antibiotic,10ml,Injection,Topical,Abbott,4.87,4.78,155,46,310,730,2028-03-12,179,Medical Supplies Inc,5,BTH20260359778,Cool Place,Dry Place,4,95,15,63,0.54
+Neosporin 5ml Strip of 10,MED0381,Topical Antibiotic,5ml,Strip,Topical,Glaxo,6.27,4.09,134,40,268,730,2028-03-12,210,Local Distributor,5,BTH20260369443,Room Temperature,Refrigerated,9,95,13,49,3.87
+Neosporin 971mg Bottle,MED0382,Topical Antibiotic,971mg,Tablet,Topical,Merck,5.05,3.67,124,37,248,730,2028-03-12,399,Global Pharma,5,BTH20260380387,-2 to 8°C,Refrigerated,4,95,25,64,0.74
+Neosporin 10 units Strip of 10,MED0383,Topical Antibiotic,95mg,Ointment,Topical,GSK,5.41,4.7,80,24,160,730,2028-03-12,384,Medical Supplies Inc,5,BTH20260393469,Cool Place,Dry Place,4,90,15,74,4.13
+Neosporin 313mg Strip of 15,MED0384,Topical Antibiotic,10ml,Strip,Topical,Astra,5.49,4.85,124,37,248,730,2028-03-12,391,Pharma Supplier A,5,BTH20260390315,-2 to 8°C,Away from Light,7,90,25,94,3.63
+Soframycin 10 units Strip of 10,MED0385,Topical Antibiotic,20ml,Capsule,Topical,Glaxo,6.83,5.47,131,39,262,730,2028-03-12,254,Local Distributor,5,BTH20260358646,-2 to 8°C,Dry Place,6,95,10,59,3.53
+Soframycin 15ml Pack of 20,MED0386,Topical Antibiotic,1 units,Injection,Topical,Astra,5.55,4.27,108,32,216,730,2028-03-12,155,Medical Supplies Inc,5,BTH20260369282,-2 to 8°C,Away from Light,13,90,23,74,1.14
+Soframycin 5 units Pack of 20,MED0387,Topical Antibiotic,5ml,Capsule,Topical,Merck,6.04,4.5,106,31,212,730,2028-03-12,278,Pharma Supplier A,5,BTH20260329889,-2 to 8°C,Away from Light,10,95,16,100,4.41
+Soframycin 413mg Bottle,MED0388,Topical Antibiotic,10ml,Strip,Topical,Merck,6.34,5.28,62,18,124,730,2028-03-12,275,Premium Pharma,5,BTH20260373019,Cool Place,Dry Place,6,98,11,34,4.5
+Soframycin 10 units Blister Pack,MED0389,Topical Antibiotic,10 units,Injection,Topical,Ranbaxy,5.25,4.7,132,39,264,730,2028-03-12,161,Premium Pharma,5,BTH20260398612,-2 to 8°C,Away from Light,11,95,17,96,1.65
+Soframycin 2 units Bottle,MED0390,Topical Antibiotic,2 units,Capsule,Topical,Novartis,5.73,4.93,65,19,130,730,2028-03-12,262,Pharma Supplier A,5,BTH20260375060,Room Temperature,Away from Light,13,98,25,65,3.72
+Soframycin 274mg Blister Pack,MED0391,Topical Antibiotic,817mg,Tablet,Topical,Merck,5.55,5.44,56,16,112,730,2028-03-12,163,Premium Pharma,5,BTH20260352259,-2 to 8°C,Refrigerated,8,90,13,32,0.54
+Soframycin 399mg Blister Pack,MED0392,Topical Antibiotic,794mg,Capsule,Topical,Ranbaxy,5.77,4.35,53,15,106,730,2028-03-12,175,Pharma Wholesale,5,BTH20260314318,Cool Place,Away from Light,8,90,19,77,2.98
+Soframycin 380mg Bottle,MED0393,Topical Antibiotic,10 units,Liquid,Topical,Astra,5.93,5.05,71,21,142,730,2028-03-12,197,Local Distributor,5,BTH20260318972,-2 to 8°C,Dry Place,11,95,16,50,2.39
+Soframycin 706mg Blister Pack,MED0394,Topical Antibiotic,70mg,Injection,Topical,Novartis,6.86,4.86,61,18,122,730,2028-03-12,237,Premium Pharma,5,BTH20260363642,-2 to 8°C,Refrigerated,14,95,12,80,0.61
+Soframycin 5 units Blister Pack,MED0395,Topical Antibiotic,836mg,Injection,Topical,Bayer,5.17,4.56,130,39,260,730,2028-03-12,154,Premium Pharma,5,BTH20260340042,Room Temperature,Refrigerated,12,90,18,37,3.53
+Soframycin 20ml Pack of 20,MED0396,Topical Antibiotic,356mg,Injection,Topical,Abbott,5.11,4.78,58,17,116,730,2028-03-12,266,Premium Pharma,5,BTH20260394880,Cool Place,Dry Place,8,98,20,36,3.05
+Soframycin 5ml Strip of 15,MED0397,Topical Antibiotic,10 units,Capsule,Topical,Merck,5.37,4.7,98,29,196,730,2028-03-12,158,Global Pharma,5,BTH20260390230,-2 to 8°C,Dry Place,8,95,16,92,4.39
+Polymyxin 1 units Strip of 10,MED0398,Topical Antibiotic,15ml,Injection,Topical,Novartis,5.67,4.56,99,29,198,730,2028-03-12,376,Premium Pharma,5,BTH20260397905,Cool Place,Away from Light,8,90,16,52,4.1
+Polymyxin 640mg Blister Pack,MED0399,Topical Antibiotic,173mg,Strip,Topical,Merck,4.69,4.18,177,53,354,730,2028-03-12,367,Pharma Wholesale,5,BTH20260374472,-2 to 8°C,Dry Place,13,98,11,87,4.26
+Polymyxin 10ml Strip of 15,MED0400,Topical Antibiotic,10 units,Injection,Topical,Lupin,5.14,3.79,187,56,374,730,2028-03-12,381,Pharma Wholesale,5,BTH20260351147,Cool Place,Refrigerated,10,95,21,31,3.03
+Polymyxin 1 units Blister Pack,MED0401,Topical Antibiotic,380mg,Liquid,Topical,Glaxo,4.92,4.05,91,27,182,730,2028-03-12,399,Global Pharma,5,BTH20260393446,Cool Place,Dry Place,8,98,10,60,4.39
+Polymyxin 5ml Strip of 15,MED0402,Topical Antibiotic,318mg,Tablet,Topical,Akorn,4.65,4.33,186,55,372,730,2028-03-12,292,Premium Pharma,5,BTH20260386572,Cool Place,Away from Light,10,90,24,72,1.37
+Polymyxin 20ml Blister Pack,MED0403,Topical Antibiotic,341mg,Tablet,Topical,Astra,4.75,3.57,109,32,218,730,2028-03-12,431,Pharma Supplier A,5,BTH20260391550,Room Temperature,Away from Light,11,95,19,99,0.87
+Polymyxin 176mg Pack of 20,MED0404,Topical Antibiotic,176mg,Ointment,Topical,GSK,5.64,3.98,75,22,150,730,2028-03-12,269,Pharma Wholesale,5,BTH20260364800,Room Temperature,Refrigerated,10,98,23,36,4.62
+Polymyxin 10 units Pack of 20,MED0405,Topical Antibiotic,10 units,Liquid,Topical,Pfizer,4.83,3.97,173,51,346,730,2028-03-12,339,Medical Supplies Inc,5,BTH20260322609,Cool Place,Dry Place,3,98,16,64,4.78
+Polymyxin 668mg Blister Pack,MED0406,Topical Antibiotic,162mg,Injection,Topical,GSK,5.38,3.65,107,32,214,730,2028-03-12,393,Direct Supplier,5,BTH20260330479,-2 to 8°C,Away from Light,12,95,16,41,3.57
+Polymyxin 857mg Strip of 10,MED0407,Topical Antibiotic,20ml,Capsule,Topical,Ranbaxy,4.46,4.15,70,21,140,730,2028-03-12,224,Premium Pharma,5,BTH20260382118,Room Temperature,Refrigerated,7,95,12,69,0.85
+Polymyxin 20ml Strip of 15,MED0408,Topical Antibiotic,791mg,Ointment,Topical,Bayer,5.06,4.31,67,20,134,730,2028-03-12,210,Local Distributor,5,BTH20260354616,Room Temperature,Away from Light,4,95,21,78,1.27
+Polymyxin 15ml Bottle,MED0409,Topical Antibiotic,5 units,Injection,Topical,Mylan,5.75,4.41,172,51,344,730,2028-03-12,422,Pharma Wholesale,5,BTH20260321793,Room Temperature,Away from Light,12,90,13,41,3.22
+Polymyxin 601mg Pack of 20,MED0410,Topical Antibiotic,15ml,Liquid,Topical,Lupin,4.46,3.65,82,24,164,730,2028-03-12,260,Pharma Wholesale,5,BTH20260359876,Cool Place,Away from Light,8,90,18,93,1.95
+Volini 1 units Bottle,MED0411,Pain Relief,484mg,Capsule,Topical Analgesic,Astra,10.36,7.43,100,30,200,730,2028-03-12,619,Pharma Wholesale,5,BTH20260350963,-2 to 8°C,Dry Place,13,95,25,43,4.98
+Volini 476mg Pack of 20,MED0412,Pain Relief,15ml,Capsule,Topical Analgesic,Bayer,9.74,8.44,162,48,324,730,2028-03-12,442,Pharma Wholesale,5,BTH20260383583,-2 to 8°C,Away from Light,14,98,17,32,2.87
+Volini 295mg Pack of 20,MED0413,Pain Relief,295mg,Tablet,Topical Analgesic,Sun Pharma,10.36,6.5,228,68,456,730,2028-03-12,396,Premium Pharma,5,BTH20260342965,Room Temperature,Refrigerated,4,95,25,74,3.27
+Volini 295mg Bottle,MED0414,Pain Relief,1 units,Liquid,Topical Analgesic,Merck,9.56,8.48,98,29,196,730,2028-03-12,447,Pharma Wholesale,5,BTH20260336594,-2 to 8°C,Dry Place,13,98,18,38,2.53
+Volini 613mg Bottle,MED0415,Pain Relief,613mg,Injection,Topical Analgesic,Ranbaxy,8.4,8.33,148,44,296,730,2028-03-12,471,Premium Pharma,5,BTH20260368449,Cool Place,Refrigerated,12,95,16,34,3.14
+Volini 10 units Bottle,MED0416,Pain Relief,805mg,Tablet,Topical Analgesic,Ranbaxy,8.93,6.93,97,29,194,730,2028-03-12,555,Direct Supplier,5,BTH20260389780,Room Temperature,Dry Place,3,90,13,50,3.29
+Volini 2 units Blister Pack,MED0417,Pain Relief,199mg,Capsule,Topical Analgesic,Sun Pharma,9.67,8.52,90,27,180,730,2028-03-12,434,Local Distributor,5,BTH20260379986,Room Temperature,Refrigerated,7,98,25,54,0.71
+Volini 574mg Pack of 20,MED0418,Pain Relief,5ml,Strip,Topical Analgesic,Glaxo,10.65,7.89,139,41,278,730,2028-03-12,334,Pharma Wholesale,5,BTH20260332535,Cool Place,Away from Light,5,95,15,81,1.32
+Volini 408mg Bottle,MED0419,Pain Relief,503mg,Liquid,Topical Analgesic,Mylan,8.19,7.75,188,56,376,730,2028-03-12,613,Premium Pharma,5,BTH20260363236,Cool Place,Dry Place,6,98,14,87,3.81
+Volini 320mg Blister Pack,MED0420,Pain Relief,10ml,Strip,Topical Analgesic,Ranbaxy,9.36,7.09,259,77,518,730,2028-03-12,331,Global Pharma,5,BTH20260372110,Room Temperature,Dry Place,12,95,23,83,2.41
+Volini 61mg Blister Pack,MED0421,Pain Relief,15ml,Liquid,Topical Analgesic,Abbott,9.84,6.75,175,52,350,730,2028-03-12,301,Global Pharma,5,BTH20260376128,Cool Place,Dry Place,10,95,19,47,4.67
+Volini 94mg Strip of 10,MED0422,Pain Relief,94mg,Tablet,Topical Analgesic,Glaxo,9.77,6.63,223,66,446,730,2028-03-12,530,Pharma Supplier A,5,BTH20260353302,-2 to 8°C,Refrigerated,5,98,12,87,2.13
+Volini 185mg Blister Pack,MED0423,Pain Relief,10ml,Capsule,Topical Analgesic,Sun Pharma,10.04,6.55,102,30,204,730,2028-03-12,381,Pharma Wholesale,5,BTH20260378677,Room Temperature,Away from Light,10,90,16,95,2.86
+Moov 10ml Blister Pack,MED0424,Pain Relief,265mg,Strip,Topical Analgesic,Abbott,8.36,6.1,105,31,210,730,2028-03-12,650,Pharma Wholesale,5,BTH20260310590,Cool Place,Refrigerated,4,98,24,100,1.54
+Moov 5ml Strip of 15,MED0425,Pain Relief,899mg,Strip,Topical Analgesic,Glaxo,7.39,5.82,102,30,204,730,2028-03-12,448,Medical Supplies Inc,5,BTH20260342685,Room Temperature,Away from Light,4,95,23,46,4.62
+Moov 10 units Pack of 20,MED0426,Pain Relief,590mg,Strip,Topical Analgesic,Pfizer,8.83,7.17,194,58,388,730,2028-03-12,681,Medical Supplies Inc,5,BTH20260363061,Room Temperature,Away from Light,12,98,25,82,0.7
+Moov 487mg Bottle,MED0427,Pain Relief,487mg,Strip,Topical Analgesic,GSK,9.71,7.75,197,59,394,730,2028-03-12,485,Medical Supplies Inc,5,BTH20260329749,Cool Place,Dry Place,6,90,11,83,4.15
+Moov 273mg Strip of 15,MED0428,Pain Relief,1 units,Injection,Topical Analgesic,Sun Pharma,8.87,7.7,210,63,420,730,2028-03-12,422,Pharma Supplier A,5,BTH20260349670,Cool Place,Refrigerated,14,90,25,78,4.44
+Moov 344mg Blister Pack,MED0429,Pain Relief,344mg,Tablet,Topical Analgesic,Abbott,8.14,6.09,148,44,296,730,2028-03-12,687,Premium Pharma,5,BTH20260323055,Cool Place,Away from Light,9,90,23,42,4.36
+Moov 895mg Strip of 15,MED0430,Pain Relief,10ml,Ointment,Topical Analgesic,Ranbaxy,8.57,7.54,131,39,262,730,2028-03-12,623,Medical Supplies Inc,5,BTH20260351559,-2 to 8°C,Away from Light,9,90,20,77,4.73
+Moov 5 units Pack of 20,MED0431,Pain Relief,319mg,Capsule,Topical Analgesic,Mylan,9.25,5.91,124,37,248,730,2028-03-12,461,Direct Supplier,5,BTH20260350906,Room Temperature,Dry Place,14,98,18,33,0.77
+Moov 354mg Pack of 20,MED0432,Pain Relief,354mg,Liquid,Topical Analgesic,Novartis,7.59,5.9,115,34,230,730,2028-03-12,389,Global Pharma,5,BTH20260361685,Cool Place,Refrigerated,4,90,11,60,1.87
+Moov 5 units Pack of 20,MED0433,Pain Relief,15ml,Ointment,Topical Analgesic,Akorn,9.46,7.68,208,62,416,730,2028-03-12,578,Pharma Wholesale,5,BTH20260334416,-2 to 8°C,Refrigerated,4,98,17,42,4.13
+Moov 5 units Strip of 10,MED0434,Pain Relief,5 units,Ointment,Topical Analgesic,Bayer,9.16,6.41,150,45,300,730,2028-03-12,392,Direct Supplier,5,BTH20260389454,-2 to 8°C,Refrigerated,5,95,18,96,1.39
+Moov 20ml Blister Pack,MED0435,Pain Relief,349mg,Ointment,Topical Analgesic,Merck,9.43,6.47,152,45,304,730,2028-03-12,645,Medical Supplies Inc,5,BTH20260353524,-2 to 8°C,Dry Place,11,90,24,96,1.42
+Moov 1 units Pack of 20,MED0436,Pain Relief,15ml,Injection,Topical Analgesic,Abbott,8.94,6.89,135,40,270,730,2028-03-12,447,Premium Pharma,5,BTH20260323706,-2 to 8°C,Dry Place,5,90,14,77,1.84
+Iodex 422mg Strip of 15,MED0437,Pain Relief,10ml,Strip,Topical Analgesic,Akorn,7.66,5.76,122,36,244,730,2028-03-12,723,Global Pharma,5,BTH20260334504,-2 to 8°C,Refrigerated,12,90,25,73,4.98
+Iodex 2 units Strip of 15,MED0438,Pain Relief,112mg,Injection,Topical Analgesic,Pfizer,7.67,6.75,268,80,536,730,2028-03-12,564,Local Distributor,5,BTH20260340297,-2 to 8°C,Refrigerated,13,98,16,58,4.99
+Iodex 484mg Blister Pack,MED0439,Pain Relief,87mg,Tablet,Topical Analgesic,Lupin,8.06,5.92,203,60,406,730,2028-03-12,549,Direct Supplier,5,BTH20260358648,Room Temperature,Dry Place,7,98,10,72,3.5
+Iodex 451mg Strip of 10,MED0440,Pain Relief,5ml,Strip,Topical Analgesic,Astra,8.36,6.61,213,63,426,730,2028-03-12,722,Global Pharma,5,BTH20260337349,Cool Place,Away from Light,4,95,14,74,3.52
+Iodex 15ml Bottle,MED0441,Pain Relief,5 units,Liquid,Topical Analgesic,Bayer,8.24,5.37,173,51,346,730,2028-03-12,606,Premium Pharma,5,BTH20260392244,Room Temperature,Away from Light,7,90,20,41,4.4
+Iodex 1 units Pack of 20,MED0442,Pain Relief,1 units,Capsule,Topical Analgesic,Akorn,6.79,5.14,242,72,484,730,2028-03-12,338,Pharma Wholesale,5,BTH20260366240,-2 to 8°C,Away from Light,8,98,11,56,3.45
+Iodex 10ml Blister Pack,MED0443,Pain Relief,5 units,Tablet,Topical Analgesic,GSK,7.59,5.66,322,96,644,730,2028-03-12,410,Pharma Supplier A,5,BTH20260325269,Cool Place,Refrigerated,4,90,19,35,2.48
+Iodex 1 units Blister Pack,MED0444,Pain Relief,1 units,Capsule,Topical Analgesic,Akorn,6.85,5.79,222,66,444,730,2028-03-12,400,Medical Supplies Inc,5,BTH20260310526,Cool Place,Refrigerated,8,98,18,63,0.9
+Iodex 5 units Strip of 10,MED0445,Pain Relief,20ml,Injection,Topical Analgesic,Akorn,6.39,5.3,183,54,366,730,2028-03-12,697,Medical Supplies Inc,5,BTH20260336606,-2 to 8°C,Dry Place,8,98,11,43,1.15
+Iodex 479mg Strip of 15,MED0446,Pain Relief,2 units,Strip,Topical Analgesic,Bayer,7.32,5.97,141,42,282,730,2028-03-12,614,Local Distributor,5,BTH20260394760,Cool Place,Dry Place,14,98,24,95,2.1
+Iodex 639mg Blister Pack,MED0447,Pain Relief,388mg,Ointment,Topical Analgesic,GSK,7.97,5.98,183,54,366,730,2028-03-12,667,Medical Supplies Inc,5,BTH20260383718,Room Temperature,Away from Light,8,90,10,78,4.31
+Iodex 1 units Bottle,MED0448,Pain Relief,1 units,Tablet,Topical Analgesic,Ranbaxy,6.6,5.88,265,79,530,730,2028-03-12,470,Pharma Supplier A,5,BTH20260310075,Room Temperature,Away from Light,7,95,17,93,3.55
+Iodex 274mg Blister Pack,MED0449,Pain Relief,274mg,Strip,Topical Analgesic,Lupin,8.52,6.07,250,75,500,730,2028-03-12,389,Pharma Supplier A,5,BTH20260315364,Room Temperature,Dry Place,5,90,22,64,3.94
+Iodex 10ml Strip of 10,MED0450,Pain Relief,132mg,Tablet,Topical Analgesic,Mylan,8.41,6.24,197,59,394,730,2028-03-12,664,Direct Supplier,5,BTH20260333923,Cool Place,Dry Place,8,98,15,39,4.74
+Iodex 283mg Bottle,MED0451,Pain Relief,10ml,Injection,Topical Analgesic,Ranbaxy,8.2,6.33,228,68,456,730,2028-03-12,376,Global Pharma,5,BTH20260358168,Room Temperature,Refrigerated,6,98,12,74,1.36
+Gelusil 128mg Pack of 20,MED0452,Antacid,720mg,Capsule,Digestive,Cipla,3.7,2.69,449,134,898,545,2027-09-09,929,Local Distributor,5,BTH20260336703,-2 to 8°C,Refrigerated,9,95,20,42,3.55
+Gelusil 654mg Pack of 20,MED0453,Antacid,50mg,Injection,Digestive,Merck,3.77,2.78,432,129,864,545,2027-09-09,1050,Direct Supplier,5,BTH20260370615,Room Temperature,Away from Light,10,95,14,60,3.0
+Gelusil 92mg Pack of 20,MED0454,Antacid,10ml,Ointment,Digestive,Abbott,4.32,2.96,452,135,904,545,2027-09-09,1212,Premium Pharma,5,BTH20260312816,Room Temperature,Away from Light,12,90,14,97,3.39
+Gelusil 278mg Strip of 10,MED0455,Antacid,278mg,Tablet,Digestive,Akorn,4.27,3.14,373,111,746,545,2027-09-09,532,Pharma Supplier A,5,BTH20260396239,Cool Place,Away from Light,11,90,14,47,2.82
+Gelusil 502mg Blister Pack,MED0456,Antacid,383mg,Injection,Digestive,Glaxo,4.18,3.14,422,126,844,545,2027-09-09,1157,Medical Supplies Inc,5,BTH20260324370,-2 to 8°C,Refrigerated,3,95,23,38,2.79
+Gelusil 5ml Bottle,MED0457,Antacid,258mg,Liquid,Digestive,Abbott,3.31,3.21,183,54,366,545,2027-09-09,1089,Premium Pharma,5,BTH20260316926,-2 to 8°C,Refrigerated,13,90,25,49,4.67
+Gelusil 10 units Blister Pack,MED0458,Antacid,10 units,Tablet,Digestive,Abbott,3.46,2.94,322,96,644,545,2027-09-09,850,Pharma Supplier A,5,BTH20260383595,Cool Place,Away from Light,6,98,13,41,3.95
+Gelusil 5ml Blister Pack,MED0459,Antacid,119mg,Injection,Digestive,GSK,4.23,2.92,348,104,696,545,2027-09-09,625,Pharma Supplier A,5,BTH20260314385,Cool Place,Refrigerated,12,95,24,76,3.12
+Gelusil 905mg Strip of 10,MED0460,Antacid,5 units,Strip,Digestive,Astra,4.03,2.9,400,120,800,545,2027-09-09,556,Direct Supplier,5,BTH20260376827,-2 to 8°C,Dry Place,4,95,17,32,3.58
+Gelusil 1 units Blister Pack,MED0461,Antacid,1 units,Injection,Digestive,Glaxo,4.01,2.6,245,73,490,545,2027-09-09,840,Pharma Wholesale,5,BTH20260397586,Room Temperature,Dry Place,4,95,22,64,2.69
+Gelusil 2 units Pack of 20,MED0462,Antacid,264mg,Ointment,Digestive,Merck,3.33,3.1,319,95,638,545,2027-09-09,1096,Pharma Supplier A,5,BTH20260323902,Room Temperature,Refrigerated,7,95,14,54,1.26
+Digene 10ml Blister Pack,MED0463,Antacid,66mg,Capsule,Digestive,Akorn,3.64,2.79,425,127,850,545,2027-09-09,1252,Medical Supplies Inc,5,BTH20260334685,-2 to 8°C,Away from Light,5,98,20,82,0.71
+Digene 435mg Strip of 10,MED0464,Antacid,883mg,Liquid,Digestive,Cipla,3.33,2.76,491,147,982,545,2027-09-09,600,Pharma Wholesale,5,BTH20260319308,-2 to 8°C,Dry Place,8,90,17,84,0.57
+Digene 444mg Pack of 20,MED0465,Antacid,20ml,Capsule,Digestive,Astra,3.35,2.68,317,95,634,545,2027-09-09,905,Direct Supplier,5,BTH20260341275,-2 to 8°C,Dry Place,12,98,16,78,3.44
+Digene 20ml Strip of 10,MED0466,Antacid,404mg,Tablet,Digestive,Lupin,3.49,3.0,416,124,832,545,2027-09-09,968,Pharma Wholesale,5,BTH20260330734,Cool Place,Dry Place,4,98,11,97,3.47
+Digene 279mg Strip of 15,MED0467,Antacid,5ml,Capsule,Digestive,Mylan,3.87,2.71,499,149,998,545,2027-09-09,592,Pharma Supplier A,5,BTH20260337984,Cool Place,Dry Place,9,98,25,49,4.09
+Digene 15ml Strip of 15,MED0468,Antacid,15ml,Liquid,Digestive,Ranbaxy,3.92,2.99,466,139,932,545,2027-09-09,976,Pharma Supplier A,5,BTH20260361019,Cool Place,Dry Place,9,98,23,52,3.98
+Digene 5 units Blister Pack,MED0469,Antacid,5 units,Tablet,Digestive,Ranbaxy,3.51,2.69,426,127,852,545,2027-09-09,1083,Medical Supplies Inc,5,BTH20260371755,Cool Place,Refrigerated,5,95,16,37,4.45
+Digene 15ml Strip of 10,MED0470,Antacid,10 units,Liquid,Digestive,Cipla,3.77,2.63,354,106,708,545,2027-09-09,607,Direct Supplier,5,BTH20260316339,Cool Place,Dry Place,4,90,23,40,1.49
+Digene 454mg Strip of 15,MED0471,Antacid,454mg,Tablet,Digestive,Bayer,3.7,2.78,560,168,1120,545,2027-09-09,607,Pharma Wholesale,5,BTH20260370578,-2 to 8°C,Dry Place,8,90,24,80,4.61
+Digene 96mg Bottle,MED0472,Antacid,5ml,Ointment,Digestive,Merck,3.72,2.99,442,132,884,545,2027-09-09,662,Pharma Supplier A,5,BTH20260329052,Cool Place,Refrigerated,5,98,16,66,2.99
+Digene 432mg Blister Pack,MED0473,Antacid,210mg,Injection,Digestive,Merck,2.98,2.56,566,169,1132,545,2027-09-09,743,Local Distributor,5,BTH20260342438,-2 to 8°C,Dry Place,12,98,15,40,4.81
+Digene 10ml Bottle,MED0474,Antacid,2 units,Liquid,Digestive,Bayer,3.84,3.11,317,95,634,545,2027-09-09,1126,Pharma Supplier A,5,BTH20260344547,Room Temperature,Dry Place,12,98,11,82,2.78
+Eno 216mg Blister Pack,MED0475,Antacid,216mg,Strip,Digestive,Novartis,2.28,2.02,428,128,856,545,2027-09-09,1530,Medical Supplies Inc,5,BTH20260357533,Cool Place,Away from Light,14,98,23,43,2.45
+Eno 382mg Strip of 10,MED0476,Antacid,382mg,Ointment,Digestive,Mylan,2.87,2.15,274,82,548,545,2027-09-09,1685,Direct Supplier,5,BTH20260357820,Cool Place,Dry Place,7,95,15,48,3.9
+Eno 268mg Pack of 20,MED0477,Antacid,268mg,Injection,Digestive,GSK,2.67,2.2,520,156,1040,545,2027-09-09,1195,Premium Pharma,5,BTH20260331434,-2 to 8°C,Refrigerated,9,95,21,70,1.99
+Eno 2 units Strip of 15,MED0478,Antacid,15ml,Capsule,Digestive,Mylan,2.19,1.81,403,120,806,545,2027-09-09,963,Pharma Supplier A,5,BTH20260365279,Cool Place,Dry Place,7,95,18,80,4.91
+Eno 393mg Strip of 15,MED0479,Antacid,1 units,Liquid,Digestive,Lupin,2.76,1.76,550,165,1100,545,2027-09-09,1585,Direct Supplier,5,BTH20260365756,Cool Place,Refrigerated,5,98,21,84,3.68
+Eno 402mg Strip of 10,MED0480,Antacid,484mg,Capsule,Digestive,Akorn,2.66,2.19,592,177,1184,545,2027-09-09,1424,Pharma Supplier A,5,BTH20260382596,Room Temperature,Away from Light,14,98,22,67,2.55
+Eno 472mg Strip of 10,MED0481,Antacid,10ml,Capsule,Digestive,Ranbaxy,2.74,1.9,566,169,1132,545,2027-09-09,768,Pharma Supplier A,5,BTH20260366173,-2 to 8°C,Refrigerated,7,98,20,54,3.27
+Eno 1 units Blister Pack,MED0482,Antacid,15ml,Liquid,Digestive,Lupin,2.57,2.19,396,118,792,545,2027-09-09,945,Medical Supplies Inc,5,BTH20260385270,Room Temperature,Dry Place,13,90,10,89,2.59
+Eno 231mg Blister Pack,MED0483,Antacid,231mg,Capsule,Digestive,Glaxo,2.46,2.03,727,218,1454,545,2027-09-09,1035,Local Distributor,5,BTH20260313985,Room Temperature,Refrigerated,14,90,20,31,3.23
+Eno 2 units Strip of 15,MED0484,Antacid,15ml,Strip,Digestive,Glaxo,2.78,2.27,494,148,988,545,2027-09-09,1719,Pharma Supplier A,5,BTH20260322757,Cool Place,Dry Place,14,95,22,92,4.6
+Ranitac 5ml Strip of 10,MED0485,Antacid,5ml,Injection,Digestive,Cipla,3.73,3.41,187,56,374,545,2027-09-09,1044,Global Pharma,5,BTH20260354694,-2 to 8°C,Away from Light,9,98,18,78,2.79
+Ranitac 544mg Pack of 20,MED0486,Antacid,5 units,Strip,Digestive,Pfizer,4.33,3.33,375,112,750,545,2027-09-09,1111,Local Distributor,5,BTH20260385410,-2 to 8°C,Refrigerated,8,90,15,94,2.71
+Ranitac 10 units Strip of 15,MED0487,Antacid,837mg,Ointment,Digestive,Lupin,4.18,3.51,295,88,590,545,2027-09-09,705,Pharma Supplier A,5,BTH20260352129,Room Temperature,Away from Light,14,90,24,100,2.12
+Ranitac 292mg Bottle,MED0488,Antacid,10ml,Ointment,Digestive,Glaxo,3.48,3.36,277,83,554,545,2027-09-09,1092,Medical Supplies Inc,5,BTH20260362747,-2 to 8°C,Away from Light,5,98,15,61,2.28
+Ranitac 835mg Blister Pack,MED0489,Antacid,1 units,Ointment,Digestive,GSK,4.53,3.68,392,117,784,545,2027-09-09,737,Medical Supplies Inc,5,BTH20260354534,-2 to 8°C,Refrigerated,9,95,14,60,1.09
+Ranitac 409mg Strip of 15,MED0490,Antacid,1 units,Injection,Digestive,Cipla,4.14,2.96,354,106,708,545,2027-09-09,567,Pharma Supplier A,5,BTH20260336888,Room Temperature,Away from Light,8,95,22,71,1.73
+Ranitac 5 units Strip of 10,MED0491,Antacid,724mg,Ointment,Digestive,Sun Pharma,4.33,3.64,432,129,864,545,2027-09-09,892,Pharma Supplier A,5,BTH20260379551,Cool Place,Away from Light,14,90,17,66,0.56
+Ranitac 1 units Strip of 10,MED0492,Antacid,743mg,Liquid,Digestive,Sun Pharma,3.81,3.31,377,113,754,545,2027-09-09,860,Medical Supplies Inc,5,BTH20260359090,Room Temperature,Refrigerated,10,98,15,60,0.76
+Ranitac 5ml Pack of 20,MED0493,Antacid,1 units,Injection,Digestive,GSK,4.15,3.46,475,142,950,545,2027-09-09,976,Premium Pharma,5,BTH20260390909,Room Temperature,Away from Light,5,95,20,97,4.15
+Ranitac 148mg Bottle,MED0494,Antacid,5ml,Capsule,Digestive,Astra,4.31,3.5,204,61,408,545,2027-09-09,773,Local Distributor,5,BTH20260355185,Room Temperature,Refrigerated,4,90,21,75,4.19
+Ranitac 1 units Bottle,MED0495,Antacid,5ml,Ointment,Digestive,Bayer,4.23,3.51,176,52,352,545,2027-09-09,785,Pharma Wholesale,5,BTH20260317473,-2 to 8°C,Refrigerated,9,95,12,81,2.55
+Ranitac 5ml Strip of 15,MED0496,Antacid,316mg,Injection,Digestive,Astra,3.78,2.84,407,122,814,545,2027-09-09,498,Direct Supplier,5,BTH20260394392,-2 to 8°C,Dry Place,11,95,20,75,1.97
+Savlon 416mg Blister Pack,MED0497,Antiseptic,416mg,Liquid,Disinfectant,Ranbaxy,7.5,5.23,166,49,332,545,2027-09-09,293,Pharma Wholesale,5,BTH20260371702,-2 to 8°C,Dry Place,8,90,12,47,0.88
+Savlon 606mg Strip of 15,MED0498,Antiseptic,15ml,Strip,Disinfectant,Glaxo,6.02,6.15,141,42,282,545,2027-09-09,351,Global Pharma,5,BTH20260338118,-2 to 8°C,Dry Place,3,90,18,38,3.0
+Savlon 865mg Strip of 15,MED0499,Antiseptic,5 units,Ointment,Disinfectant,Cipla,7.71,5.58,181,54,362,545,2027-09-09,220,Pharma Supplier A,5,BTH20260372866,Room Temperature,Dry Place,10,95,22,33,1.97
+Savlon 344mg Bottle,MED0500,Antiseptic,150mg,Strip,Disinfectant,Mylan,6.66,5.58,140,42,280,545,2027-09-09,301,Medical Supplies Inc,5,BTH20260367608,-2 to 8°C,Dry Place,11,98,12,73,4.09
+Savlon 407mg Bottle,MED0501,Antiseptic,407mg,Liquid,Disinfectant,Astra,5.81,5.26,141,42,282,545,2027-09-09,202,Premium Pharma,5,BTH20260348459,Cool Place,Dry Place,5,98,20,60,4.76
+Savlon 388mg Strip of 15,MED0502,Antiseptic,5ml,Liquid,Disinfectant,Pfizer,6.09,6.16,151,45,302,545,2027-09-09,353,Premium Pharma,5,BTH20260321005,Room Temperature,Away from Light,4,95,24,80,2.58
+Savlon 69mg Pack of 20,MED0503,Antiseptic,5 units,Capsule,Disinfectant,Glaxo,7.8,4.87,169,50,338,545,2027-09-09,335,Pharma Wholesale,5,BTH20260376683,Room Temperature,Dry Place,10,90,16,35,3.31
+Savlon 20ml Pack of 20,MED0504,Antiseptic,2 units,Tablet,Disinfectant,Merck,7.5,4.81,103,30,206,545,2027-09-09,414,Pharma Wholesale,5,BTH20260398113,Cool Place,Dry Place,6,95,14,47,4.78
+Savlon 450mg Pack of 20,MED0505,Antiseptic,823mg,Liquid,Disinfectant,Lupin,5.91,6.13,62,18,124,545,2027-09-09,211,Pharma Supplier A,5,BTH20260319872,Cool Place,Dry Place,6,95,14,72,0.93
+Savlon 5ml Blister Pack,MED0506,Antiseptic,256mg,Strip,Disinfectant,Novartis,6.34,4.89,161,48,322,545,2027-09-09,401,Global Pharma,5,BTH20260390589,-2 to 8°C,Refrigerated,10,95,20,81,1.62
+Savlon 784mg Bottle,MED0507,Antiseptic,784mg,Injection,Disinfectant,Mylan,6.35,5.4,118,35,236,545,2027-09-09,219,Premium Pharma,5,BTH20260377882,-2 to 8°C,Refrigerated,9,90,21,50,2.31
+Dettol 253mg Pack of 20,MED0508,Antiseptic,2 units,Ointment,Disinfectant,Bayer,6.79,5.94,103,30,206,545,2027-09-09,369,Premium Pharma,5,BTH20260354313,Cool Place,Away from Light,10,98,19,50,0.71
+Dettol 253mg Blister Pack,MED0509,Antiseptic,2 units,Liquid,Disinfectant,Akorn,6.35,5.46,163,48,326,545,2027-09-09,224,Premium Pharma,5,BTH20260365603,Room Temperature,Dry Place,13,90,24,37,4.85
+Dettol 10 units Bottle,MED0510,Antiseptic,256mg,Injection,Disinfectant,Ranbaxy,6.42,5.71,130,39,260,545,2027-09-09,200,Medical Supplies Inc,5,BTH20260354672,Room Temperature,Dry Place,12,95,21,61,1.75
+Dettol 833mg Bottle,MED0511,Antiseptic,1 units,Injection,Disinfectant,Glaxo,7.78,6.39,146,43,292,545,2027-09-09,330,Pharma Supplier A,5,BTH20260361464,-2 to 8°C,Refrigerated,7,98,16,65,1.51
+Dettol 5 units Bottle,MED0512,Antiseptic,338mg,Liquid,Disinfectant,Merck,7.87,5.88,117,35,234,545,2027-09-09,327,Direct Supplier,5,BTH20260357439,-2 to 8°C,Dry Place,9,98,17,38,0.83
+Dettol 441mg Bottle,MED0513,Antiseptic,301mg,Liquid,Disinfectant,Akorn,7.24,5.33,164,49,328,545,2027-09-09,347,Medical Supplies Inc,5,BTH20260328531,Room Temperature,Refrigerated,11,90,23,30,0.55
+Dettol 334mg Strip of 10,MED0514,Antiseptic,860mg,Injection,Disinfectant,Sun Pharma,6.0,5.49,144,43,288,545,2027-09-09,208,Premium Pharma,5,BTH20260328552,Cool Place,Dry Place,8,90,11,69,2.14
+Dettol 135mg Blister Pack,MED0515,Antiseptic,5ml,Injection,Disinfectant,Ranbaxy,7.32,6.36,81,24,162,545,2027-09-09,370,Pharma Supplier A,5,BTH20260329933,Cool Place,Dry Place,5,90,18,73,4.01
+Dettol 1 units Pack of 20,MED0516,Antiseptic,465mg,Capsule,Disinfectant,Lupin,6.28,5.76,129,38,258,545,2027-09-09,368,Pharma Supplier A,5,BTH20260349961,-2 to 8°C,Refrigerated,4,95,20,66,0.79
+Dettol 318mg Blister Pack,MED0517,Antiseptic,10ml,Tablet,Disinfectant,Abbott,6.77,4.77,127,38,254,545,2027-09-09,264,Pharma Wholesale,5,BTH20260388424,Cool Place,Away from Light,9,90,14,36,1.78
+Dettol 521mg Strip of 15,MED0518,Antiseptic,10ml,Liquid,Disinfectant,GSK,6.49,6.19,154,46,308,545,2027-09-09,250,Medical Supplies Inc,5,BTH20260389145,Cool Place,Dry Place,3,90,21,33,4.18
+Dettol 20ml Blister Pack,MED0519,Antiseptic,491mg,Strip,Disinfectant,Akorn,7.01,6.33,108,32,216,545,2027-09-09,362,Pharma Supplier A,5,BTH20260374555,Cool Place,Away from Light,10,95,22,41,4.97
+Dettol 825mg Bottle,MED0520,Antiseptic,20ml,Tablet,Disinfectant,Abbott,7.02,5.08,113,33,226,545,2027-09-09,348,Direct Supplier,5,BTH20260341857,Room Temperature,Away from Light,4,95,13,31,3.53
+Dettol 454mg Pack of 20,MED0521,Antiseptic,10ml,Capsule,Disinfectant,Sun Pharma,6.27,5.86,129,38,258,545,2027-09-09,379,Medical Supplies Inc,5,BTH20260335324,-2 to 8°C,Dry Place,4,95,17,76,3.34
+Hexisol 5 units Bottle,MED0522,Antiseptic,261mg,Ointment,Disinfectant,Glaxo,7.17,5.44,138,41,276,545,2027-09-09,417,Local Distributor,5,BTH20260336763,Room Temperature,Dry Place,4,98,22,96,3.64
+Hexisol 184mg Blister Pack,MED0523,Antiseptic,1 units,Liquid,Disinfectant,Akorn,5.84,5.17,134,40,268,545,2027-09-09,396,Global Pharma,5,BTH20260394026,Room Temperature,Dry Place,3,90,18,85,0.62
+Hexisol 482mg Bottle,MED0524,Antiseptic,2 units,Injection,Disinfectant,GSK,6.51,5.44,126,37,252,545,2027-09-09,334,Premium Pharma,5,BTH20260315997,Cool Place,Dry Place,13,98,21,83,4.21
+Hexisol 467mg Bottle,MED0525,Antiseptic,467mg,Strip,Disinfectant,Lupin,7.47,5.54,148,44,296,545,2027-09-09,252,Direct Supplier,5,BTH20260397378,Room Temperature,Refrigerated,8,98,18,35,3.38
+Hexisol 658mg Blister Pack,MED0526,Antiseptic,5 units,Ointment,Disinfectant,GSK,5.78,5.12,99,29,198,545,2027-09-09,301,Pharma Wholesale,5,BTH20260338829,-2 to 8°C,Away from Light,14,95,11,61,1.66
+Hexisol 20ml Strip of 15,MED0527,Antiseptic,1000mg,Liquid,Disinfectant,GSK,6.66,5.45,117,35,234,545,2027-09-09,325,Pharma Supplier A,5,BTH20260347138,Room Temperature,Dry Place,9,90,13,35,2.94
+Hexisol 437mg Bottle,MED0528,Antiseptic,5ml,Ointment,Disinfectant,Mylan,7.32,5.71,136,40,272,545,2027-09-09,404,Pharma Wholesale,5,BTH20260398750,Room Temperature,Away from Light,11,98,19,48,4.94
+Hexisol 10 units Strip of 10,MED0529,Antiseptic,10 units,Strip,Disinfectant,Abbott,7.03,5.12,174,52,348,545,2027-09-09,295,Premium Pharma,5,BTH20260311626,-2 to 8°C,Dry Place,13,95,11,59,3.1
+Hexisol 256mg Blister Pack,MED0530,Antiseptic,256mg,Liquid,Disinfectant,Merck,6.39,5.31,97,29,194,545,2027-09-09,489,Premium Pharma,5,BTH20260344047,Cool Place,Dry Place,12,95,18,91,1.4
+Hexisol 795mg Strip of 15,MED0531,Antiseptic,20ml,Tablet,Disinfectant,Pfizer,5.69,5.66,104,31,208,545,2027-09-09,220,Medical Supplies Inc,5,BTH20260359863,Cool Place,Dry Place,6,95,20,38,4.85
+AccuChek 853mg Blister Pack,MED0532,Diabetes Care,853mg,Liquid,Diagnostic,Lupin,29.96,22.88,106,31,212,365,2027-03-13,209,Local Distributor,5,BTH20260382469,-2 to 8°C,Away from Light,10,90,13,42,4.82
+AccuChek 20ml Pack of 20,MED0533,Diabetes Care,465mg,Ointment,Diagnostic,Abbott,30.33,24.79,55,16,110,365,2027-03-13,162,Direct Supplier,5,BTH20260360697,Cool Place,Dry Place,7,90,22,92,4.54
+AccuChek 10ml Strip of 10,MED0534,Diabetes Care,10ml,Tablet,Diagnostic,Sun Pharma,30.64,24.02,103,30,206,365,2027-03-13,145,Pharma Supplier A,5,BTH20260344898,Room Temperature,Refrigerated,11,90,17,65,4.88
+AccuChek 5 units Bottle,MED0535,Diabetes Care,5 units,Tablet,Diagnostic,Cipla,31.29,23.17,62,18,124,365,2027-03-13,193,Premium Pharma,5,BTH20260359598,Room Temperature,Dry Place,14,90,11,86,2.9
+AccuChek 72mg Pack of 20,MED0536,Diabetes Care,5ml,Tablet,Diagnostic,Akorn,24.79,19.84,84,25,168,365,2027-03-13,186,Direct Supplier,5,BTH20260359872,-2 to 8°C,Dry Place,11,95,10,54,1.44
+AccuChek 966mg Bottle,MED0537,Diabetes Care,10ml,Capsule,Diagnostic,Abbott,32.16,20.63,69,20,138,365,2027-03-13,214,Direct Supplier,5,BTH20260377163,Cool Place,Refrigerated,7,98,14,46,4.95
+AccuChek 167mg Strip of 15,MED0538,Diabetes Care,167mg,Capsule,Diagnostic,Abbott,25.31,23.82,72,21,144,365,2027-03-13,163,Premium Pharma,5,BTH20260334279,Room Temperature,Dry Place,5,90,12,83,5.0
+AccuChek 10 units Pack of 20,MED0539,Diabetes Care,382mg,Injection,Diagnostic,Abbott,24.88,25.56,84,25,168,365,2027-03-13,224,Local Distributor,5,BTH20260329378,-2 to 8°C,Dry Place,11,95,24,84,4.89
+AccuChek 314mg Blister Pack,MED0540,Diabetes Care,2 units,Liquid,Diagnostic,Abbott,26.66,22.12,102,30,204,365,2027-03-13,204,Global Pharma,5,BTH20260317164,-2 to 8°C,Away from Light,10,95,11,83,3.38
+AccuChek 20ml Blister Pack,MED0541,Diabetes Care,20ml,Strip,Diagnostic,Bayer,28.26,24.91,84,25,168,365,2027-03-13,204,Medical Supplies Inc,5,BTH20260395892,Room Temperature,Dry Place,9,95,17,46,4.17
+AccuChek 51mg Pack of 20,MED0542,Diabetes Care,5 units,Capsule,Diagnostic,Lupin,27.29,22.9,110,33,220,365,2027-03-13,133,Medical Supplies Inc,5,BTH20260361458,-2 to 8°C,Refrigerated,11,95,25,40,4.28
+AccuChek 20ml Bottle,MED0543,Diabetes Care,1 units,Strip,Diagnostic,Ranbaxy,29.6,25.12,113,33,226,365,2027-03-13,271,Medical Supplies Inc,5,BTH20260390157,Cool Place,Refrigerated,3,98,11,59,2.57
+OneTouch 1 units Pack of 20,MED0544,Diabetes Care,1 units,Injection,Diagnostic,Pfizer,28.04,26.29,78,23,156,365,2027-03-13,222,Pharma Supplier A,5,BTH20260369228,Cool Place,Refrigerated,5,90,18,100,3.53
+OneTouch 15ml Strip of 10,MED0545,Diabetes Care,718mg,Capsule,Diagnostic,GSK,31.2,24.78,85,25,170,365,2027-03-13,228,Medical Supplies Inc,5,BTH20260353048,-2 to 8°C,Dry Place,14,90,21,84,3.47
+OneTouch 10ml Bottle,MED0546,Diabetes Care,850mg,Liquid,Diagnostic,Merck,30.08,23.26,107,32,214,365,2027-03-13,222,Pharma Supplier A,5,BTH20260398770,Room Temperature,Dry Place,13,95,11,41,1.99
+OneTouch 345mg Strip of 15,MED0547,Diabetes Care,5ml,Strip,Diagnostic,GSK,30.53,22.38,112,33,224,365,2027-03-13,139,Direct Supplier,5,BTH20260391888,Room Temperature,Away from Light,7,98,14,63,4.82
+OneTouch 5 units Blister Pack,MED0548,Diabetes Care,271mg,Tablet,Diagnostic,GSK,31.29,27.2,97,29,194,365,2027-03-13,226,Direct Supplier,5,BTH20260350627,Room Temperature,Away from Light,10,98,15,96,1.33
+OneTouch 185mg Strip of 15,MED0549,Diabetes Care,185mg,Liquid,Diagnostic,Novartis,31.98,24.87,86,25,172,365,2027-03-13,199,Global Pharma,5,BTH20260325459,Room Temperature,Dry Place,7,95,19,95,4.82
+OneTouch 310mg Pack of 20,MED0550,Diabetes Care,10 units,Injection,Diagnostic,GSK,26.1,23.18,63,18,126,365,2027-03-13,257,Medical Supplies Inc,5,BTH20260335830,-2 to 8°C,Refrigerated,6,98,20,92,4.86
+OneTouch 450mg Bottle,MED0551,Diabetes Care,933mg,Injection,Diagnostic,Ranbaxy,32.04,22.76,80,24,160,365,2027-03-13,201,Local Distributor,5,BTH20260325862,Cool Place,Away from Light,14,90,13,86,5.0
+OneTouch 5ml Blister Pack,MED0552,Diabetes Care,252mg,Liquid,Diagnostic,Mylan,34.5,25.54,57,17,114,365,2027-03-13,167,Local Distributor,5,BTH20260359988,-2 to 8°C,Refrigerated,12,90,18,31,1.55
+OneTouch 307mg Pack of 20,MED0553,Diabetes Care,709mg,Strip,Diagnostic,Merck,27.89,25.47,46,13,92,365,2027-03-13,169,Medical Supplies Inc,5,BTH20260335653,Cool Place,Refrigerated,9,90,25,73,1.82
+OneTouch 906mg Strip of 10,MED0554,Diabetes Care,906mg,Ointment,Diagnostic,Novartis,29.37,24.89,83,24,166,365,2027-03-13,165,Local Distributor,5,BTH20260331418,Room Temperature,Away from Light,8,95,25,63,2.44
+OneTouch 5ml Pack of 20,MED0555,Diabetes Care,173mg,Liquid,Diagnostic,GSK,32.58,20.71,107,32,214,365,2027-03-13,137,Global Pharma,5,BTH20260356655,-2 to 8°C,Dry Place,10,95,15,30,2.01
+Contour 398mg Strip of 15,MED0556,Diabetes Care,858mg,Liquid,Diagnostic,Akorn,27.73,18.4,101,30,202,365,2027-03-13,170,Premium Pharma,5,BTH20260310333,Cool Place,Dry Place,14,98,13,50,4.78
+Contour 260mg Strip of 10,MED0557,Diabetes Care,1 units,Liquid,Diagnostic,Ranbaxy,23.89,18.58,120,36,240,365,2027-03-13,180,Local Distributor,5,BTH20260368630,Cool Place,Refrigerated,10,95,11,36,3.77
+Contour 359mg Pack of 20,MED0558,Diabetes Care,592mg,Injection,Diagnostic,Mylan,22.73,17.12,54,16,108,365,2027-03-13,308,Global Pharma,5,BTH20260323335,Room Temperature,Dry Place,11,95,13,32,2.41
+Contour 10ml Blister Pack,MED0559,Diabetes Care,5 units,Injection,Diagnostic,Mylan,23.36,17.19,60,18,120,365,2027-03-13,274,Premium Pharma,5,BTH20260321168,Cool Place,Away from Light,3,98,25,75,4.8
+Contour 20ml Strip of 15,MED0560,Diabetes Care,443mg,Liquid,Diagnostic,Cipla,27.58,22.74,107,32,214,365,2027-03-13,317,Premium Pharma,5,BTH20260341723,-2 to 8°C,Refrigerated,5,90,19,49,3.18
+Contour 817mg Pack of 20,MED0561,Diabetes Care,20ml,Tablet,Diagnostic,Pfizer,23.84,19.68,111,33,222,365,2027-03-13,290,Pharma Wholesale,5,BTH20260321155,Room Temperature,Dry Place,13,98,18,72,3.96
+Contour 462mg Blister Pack,MED0562,Diabetes Care,184mg,Injection,Diagnostic,Lupin,23.49,20.66,105,31,210,365,2027-03-13,228,Global Pharma,5,BTH20260353478,-2 to 8°C,Dry Place,5,98,16,72,4.29
+Contour 2 units Blister Pack,MED0563,Diabetes Care,5ml,Injection,Diagnostic,Bayer,23.31,19.68,114,34,228,365,2027-03-13,276,Pharma Wholesale,5,BTH20260362399,Cool Place,Away from Light,13,95,10,78,3.54
+Contour 1 units Strip of 15,MED0564,Diabetes Care,130mg,Liquid,Diagnostic,Mylan,25.16,21.02,53,15,106,365,2027-03-13,242,Direct Supplier,5,BTH20260348378,Room Temperature,Dry Place,12,98,23,66,1.24
+Contour 1 units Pack of 20,MED0565,Diabetes Care,5ml,Tablet,Diagnostic,Cipla,21.27,19.88,117,35,234,365,2027-03-13,154,Direct Supplier,5,BTH20260366816,Room Temperature,Dry Place,7,90,12,85,3.34
+Contour 60mg Strip of 15,MED0566,Diabetes Care,10ml,Liquid,Diagnostic,Sun Pharma,24.49,18.39,80,24,160,365,2027-03-13,193,Pharma Wholesale,5,BTH20260343835,-2 to 8°C,Refrigerated,7,98,12,84,3.35
+Contour 2 units Bottle,MED0567,Diabetes Care,20ml,Ointment,Diagnostic,Novartis,22.75,21.34,52,15,104,365,2027-03-13,218,Premium Pharma,5,BTH20260375212,-2 to 8°C,Away from Light,13,98,16,67,3.62
+Contour 15ml Strip of 15,MED0568,Diabetes Care,15ml,Injection,Diagnostic,Astra,24.85,21.95,84,25,168,365,2027-03-13,170,Medical Supplies Inc,5,BTH20260328657,Cool Place,Dry Place,6,90,12,99,0.96
+Contour 656mg Bottle,MED0569,Diabetes Care,438mg,Liquid,Diagnostic,Sun Pharma,23.37,22.13,71,21,142,365,2027-03-13,143,Premium Pharma,5,BTH20260317351,Cool Place,Away from Light,7,98,23,53,3.43
+3M Sterile 15ml Strip of 15,MED0570,Bandage,788mg,Ointment,First Aid,Akorn,4.19,3.34,267,80,534,1095,2029-03-12,603,Pharma Wholesale,5,BTH20260324328,-2 to 8°C,Away from Light,12,95,25,32,3.39
+3M Sterile 10 units Strip of 10,MED0571,Bandage,156mg,Liquid,First Aid,Cipla,4.28,3.14,113,33,226,1095,2029-03-12,669,Pharma Wholesale,5,BTH20260346051,-2 to 8°C,Refrigerated,12,95,12,97,1.14
+3M Sterile 5 units Bottle,MED0572,Bandage,650mg,Strip,First Aid,Astra,4.68,3.04,295,88,590,1095,2029-03-12,547,Local Distributor,5,BTH20260387558,Room Temperature,Away from Light,3,90,22,99,4.63
+3M Sterile 67mg Bottle,MED0573,Bandage,67mg,Ointment,First Aid,Ranbaxy,4.04,2.89,165,49,330,1095,2029-03-12,585,Pharma Supplier A,5,BTH20260333663,-2 to 8°C,Dry Place,13,90,19,77,0.6
+3M Sterile 1 units Strip of 15,MED0574,Bandage,410mg,Liquid,First Aid,Merck,3.89,3.81,208,62,416,1095,2029-03-12,569,Premium Pharma,5,BTH20260382400,Cool Place,Dry Place,11,90,18,31,4.66
+3M Sterile 260mg Bottle,MED0575,Bandage,5 units,Strip,First Aid,Novartis,3.98,3.11,245,73,490,1095,2029-03-12,623,Global Pharma,5,BTH20260358945,Room Temperature,Away from Light,12,95,23,54,0.88
+3M Sterile 5 units Strip of 10,MED0576,Bandage,638mg,Liquid,First Aid,Novartis,3.95,3.17,107,32,214,1095,2029-03-12,665,Local Distributor,5,BTH20260325071,Room Temperature,Away from Light,13,98,19,53,0.75
+3M Sterile 15ml Pack of 20,MED0577,Bandage,699mg,Liquid,First Aid,Abbott,4.1,3.11,204,61,408,1095,2029-03-12,372,Local Distributor,5,BTH20260346090,Cool Place,Dry Place,3,95,12,92,4.13
+3M Sterile 20ml Strip of 15,MED0578,Bandage,20ml,Injection,First Aid,Bayer,4.0,3.4,107,32,214,1095,2029-03-12,500,Global Pharma,5,BTH20260316505,Room Temperature,Dry Place,5,98,15,72,3.63
+3M Sterile 2 units Pack of 20,MED0579,Bandage,2 units,Liquid,First Aid,Mylan,4.29,2.89,265,79,530,1095,2029-03-12,672,Global Pharma,5,BTH20260373555,Room Temperature,Dry Place,3,95,21,67,0.83
+3M Sterile 581mg Pack of 20,MED0580,Bandage,581mg,Tablet,First Aid,Glaxo,4.22,2.94,288,86,576,1095,2029-03-12,441,Premium Pharma,5,BTH20260363416,Room Temperature,Refrigerated,13,98,17,80,3.36
+3M Sterile 20ml Pack of 20,MED0581,Bandage,794mg,Ointment,First Aid,Astra,3.63,3.2,128,38,256,1095,2029-03-12,398,Local Distributor,5,BTH20260395094,-2 to 8°C,Dry Place,4,95,15,98,1.31
+3M Sterile 269mg Bottle,MED0582,Bandage,55mg,Injection,First Aid,Merck,4.84,3.46,163,48,326,1095,2029-03-12,376,Local Distributor,5,BTH20260331620,-2 to 8°C,Away from Light,8,90,20,35,3.15
+3M Sterile 2 units Strip of 10,MED0583,Bandage,5ml,Injection,First Aid,Mylan,4.37,3.38,209,62,418,1095,2029-03-12,316,Pharma Supplier A,5,BTH20260343413,-2 to 8°C,Away from Light,12,90,13,79,1.97
+3M Sterile 5 units Blister Pack,MED0584,Bandage,312mg,Ointment,First Aid,Abbott,4.07,3.03,295,88,590,1095,2029-03-12,682,Global Pharma,5,BTH20260312112,-2 to 8°C,Refrigerated,9,95,18,41,4.14
+Johnson 10ml Blister Pack,MED0585,Bandage,298mg,Injection,First Aid,Mylan,3.74,2.93,312,93,624,1095,2029-03-12,339,Pharma Supplier A,5,BTH20260389736,Cool Place,Away from Light,14,98,24,86,2.4
+Johnson 53mg Pack of 20,MED0586,Bandage,53mg,Capsule,First Aid,Astra,4.36,2.86,144,43,288,1095,2029-03-12,463,Pharma Wholesale,5,BTH20260342684,-2 to 8°C,Dry Place,7,90,16,82,2.53
+Johnson 20ml Pack of 20,MED0587,Bandage,1 units,Capsule,First Aid,Glaxo,3.84,3.33,237,71,474,1095,2029-03-12,590,Pharma Supplier A,5,BTH20260323131,Room Temperature,Refrigerated,5,98,23,60,1.39
+Johnson 1 units Blister Pack,MED0588,Bandage,20ml,Injection,First Aid,Akorn,3.89,2.92,279,83,558,1095,2029-03-12,402,Pharma Supplier A,5,BTH20260370985,Cool Place,Away from Light,11,90,25,61,4.07
+Johnson 453mg Blister Pack,MED0589,Bandage,529mg,Tablet,First Aid,Glaxo,4.59,3.65,205,61,410,1095,2029-03-12,331,Medical Supplies Inc,5,BTH20260325750,-2 to 8°C,Dry Place,13,90,21,39,0.51
+Johnson 20ml Strip of 10,MED0590,Bandage,20ml,Liquid,First Aid,Pfizer,3.43,3.09,177,53,354,1095,2029-03-12,630,Pharma Supplier A,5,BTH20260374447,Room Temperature,Dry Place,4,98,22,43,0.91
+Johnson 512mg Bottle,MED0591,Bandage,2 units,Injection,First Aid,Mylan,4.38,3.64,207,62,414,1095,2029-03-12,664,Premium Pharma,5,BTH20260355049,Cool Place,Away from Light,11,90,10,78,0.81
+Johnson 182mg Strip of 10,MED0592,Bandage,5ml,Tablet,First Aid,GSK,3.82,2.86,320,96,640,1095,2029-03-12,759,Medical Supplies Inc,5,BTH20260315798,-2 to 8°C,Away from Light,3,98,19,70,0.85
+Johnson 87mg Pack of 20,MED0593,Bandage,307mg,Strip,First Aid,Astra,4.08,3.29,284,85,568,1095,2029-03-12,563,Global Pharma,5,BTH20260354648,-2 to 8°C,Away from Light,5,90,17,38,1.14
+Johnson 2 units Strip of 10,MED0594,Bandage,261mg,Ointment,First Aid,Novartis,3.73,3.27,136,40,272,1095,2029-03-12,719,Medical Supplies Inc,5,BTH20260384149,-2 to 8°C,Refrigerated,10,90,14,47,3.33
+Johnson 1 units Pack of 20,MED0595,Bandage,271mg,Liquid,First Aid,Merck,4.46,3.35,205,61,410,1095,2029-03-12,560,Local Distributor,5,BTH20260372062,Room Temperature,Away from Light,7,95,13,83,4.32
+Johnson 100mg Bottle,MED0596,Bandage,10 units,Tablet,First Aid,Glaxo,3.83,3.07,290,87,580,1095,2029-03-12,732,Direct Supplier,5,BTH20260329677,Cool Place,Away from Light,11,98,16,51,2.42
+Johnson 997mg Strip of 15,MED0597,Bandage,10ml,Tablet,First Aid,Akorn,3.8,3.63,272,81,544,1095,2029-03-12,648,Premium Pharma,5,BTH20260354204,Room Temperature,Away from Light,13,95,23,80,4.28
+Elastoplast 2 units Pack of 20,MED0598,Bandage,15ml,Injection,First Aid,Sun Pharma,3.95,2.84,243,72,486,1095,2029-03-12,722,Local Distributor,5,BTH20260398723,-2 to 8°C,Dry Place,9,98,13,38,0.91
+Elastoplast 5ml Pack of 20,MED0599,Bandage,5ml,Strip,First Aid,Sun Pharma,3.52,2.7,345,103,690,1095,2029-03-12,445,Pharma Supplier A,5,BTH20260334677,Room Temperature,Dry Place,13,90,20,74,3.78
+Elastoplast 519mg Strip of 10,MED0600,Bandage,519mg,Strip,First Aid,Novartis,3.11,2.88,258,77,516,1095,2029-03-12,591,Medical Supplies Inc,5,BTH20260358218,Cool Place,Dry Place,8,90,17,78,3.97
+Elastoplast 5 units Strip of 10,MED0601,Bandage,871mg,Injection,First Aid,Mylan,3.2,2.44,173,51,346,1095,2029-03-12,589,Pharma Supplier A,5,BTH20260361852,Room Temperature,Dry Place,11,95,21,43,1.04
+Elastoplast 1 units Strip of 15,MED0602,Bandage,567mg,Capsule,First Aid,Astra,3.13,3.06,323,96,646,1095,2029-03-12,409,Global Pharma,5,BTH20260322660,Room Temperature,Refrigerated,3,90,17,41,4.22
+Elastoplast 5ml Strip of 10,MED0603,Bandage,496mg,Capsule,First Aid,Sun Pharma,3.72,2.74,328,98,656,1095,2029-03-12,643,Pharma Wholesale,5,BTH20260389883,Room Temperature,Refrigerated,13,90,18,34,3.06
+Elastoplast 15ml Bottle,MED0604,Bandage,382mg,Tablet,First Aid,Akorn,3.56,3.03,242,72,484,1095,2029-03-12,580,Premium Pharma,5,BTH20260319432,Room Temperature,Dry Place,5,98,25,47,4.47
+Elastoplast 2 units Strip of 15,MED0605,Bandage,955mg,Injection,First Aid,Akorn,3.63,2.94,180,54,360,1095,2029-03-12,468,Pharma Wholesale,5,BTH20260332048,Cool Place,Refrigerated,3,98,15,85,1.62
+Elastoplast 5 units Bottle,MED0606,Bandage,386mg,Capsule,First Aid,Novartis,3.99,3.17,235,70,470,1095,2029-03-12,541,Local Distributor,5,BTH20260310378,Cool Place,Dry Place,9,90,18,61,0.98
+Elastoplast 15ml Strip of 10,MED0607,Bandage,15ml,Injection,First Aid,Abbott,3.96,2.46,317,95,634,1095,2029-03-12,550,Medical Supplies Inc,5,BTH20260355200,-2 to 8°C,Dry Place,4,98,10,100,1.35
