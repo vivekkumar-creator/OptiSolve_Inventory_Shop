@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Title - OptiSolve</title>
+    
+    <!-- Design System CSS Files -->
+    <link rel="stylesheet" href="system-base.css">
+    <link rel="stylesheet" href="system-layout.css">
+    <link rel="stylesheet" href="system-medical.css">
+</head>
+<body>
+    <!-- Header Navigation Bar -->
+    <header class="app-header">
+        <div class="header-left">
+            <!-- Mobile Menu Toggle -->
+            <button class="header-burger" id="sidebarToggle" title="Toggle Menu">☰</button>
+            
+            <!-- Brand Logo -->
+            <a href="index.html" class="header-logo">OptiSolve</a>
+            
+            <!-- Shop Info -->
+            <div class="header-shop">
+                <p class="header-shop-name">Demo Medical Shop</p>
+                <p class="header-shop-type">Medical Inventory</p>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <!-- Search Bar -->
+            <div class="header-search" id="headerSearch">
+                <span style="color: #718096;">🔍</span>
+                <input type="text" placeholder="Search items, customers...">
+            </div>
+
+            <!-- Tools -->
+            <div class="header-tools">
+                <!-- Notifications -->
+                <div class="dropdown">
+                    <button class="header-tool-btn" id="notifToggle" title="Notifications">
+                        🔔
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="dropdown-menu" id="notifMenu">
+                        <div style="padding: 16px; font-size: 12px; color: #718096;">
+                            No new notifications
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Help -->
+                <button class="header-tool-btn" title="Help & Support">❓</button>
+            </div>
+
+            <!-- User Menu -->
+            <div class="user-menu">
+                <div class="user-avatar" title="John Doe">JD</div>
+                <div class="user-info">
+                    <p class="user-name">John Doe</p>
+                    <p class="user-role">Manager</p>
+                </div>
+                <div class="dropdown">
+                    <button class="user-menu-toggle" id="userToggle">▼</button>
+                    <div class="dropdown-menu" id="userMenu">
+                        <a href="#" class="dropdown-item">👤 Profile</a>
+                        <a href="#" class="dropdown-item">⚙️ Settings</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item danger">🚪 Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <h2>OptiSolve</h2>
+                <p class="brand-tagline">Medical Inventory</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <!-- Dashboard -->
+                <li class="menu-item active">
+                    <a href="#" class="menu-link">
+                        <span class="menu-icon">📊</span>
+                        <span class="menu-label">Dashboard</span>
+                    </a>
+                </li>
+
+                <!-- Sales section -->
+                <li class="menu-item">
+                    <a href="#" class="menu-link" onclick="toggleSubmenu(this)">
+                        <span class="menu-icon">💰</span>
+                        <span class="menu-label">Sales <span style="float: right;">▶</span></span>
+                    </a>
+                    <ul class="submenu">
+                        <li class="submenu-item">
+                            <a href="#" class="submenu-link">Billing</a>
+                        </li>
+                        <li class="submenu-item">
+                            <a href="#" class="submenu-link">Invoices</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Inventory -->
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <span class="menu-icon">📦</span>
+                        <span class="menu-label">Inventory</span>
+                    </a>
+                </li>
+
+                <!-- Purchase -->
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <span class="menu-icon">🛒</span>
+                        <span class="menu-label">Purchase</span>
+                    </a>
+                </li>
+
+                <!-- Reports -->
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <span class="menu-icon">📈</span>
+                        <span class="menu-label">Reports</span>
+                    </a>
+                </li>
+
+                <!-- Masters -->
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <span class="menu-icon">⚙️</span>
+                        <span class="menu-label">Masters</span>
+                    </a>
+                </li>
+
+                <!-- Accounts -->
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <span class="menu-icon">💼</span>
+                        <span class="menu-label">Accounts</span>
+                    </a>
+                </li>
+
+                <!-- Settings -->
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <span class="menu-icon">🔧</span>
+                        <span class="menu-label">Settings</span>
+                    </a>
+                </li>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="app-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Dashboard</h1>
+                    <p class="page-subtitle">Welcome back, John. Here's your inventory overview.</p>
+                </div>
+                <div class="page-header-actions">
+                    <div class="page-actions">
+                        <button class="btn btn-primary">
+                            <span>➕</span> New Sale
+                        </button>
+                        <button class="btn btn-secondary">
+                            <span>📊</span> Reports
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alert Toast (Example) -->
+            <div class="alert alert-success alert-toast" style="display: none;" id="successAlert">
+                <span class="alert-icon">✓</span>
+                <p class="alert-message">Operation completed successfully!</p>
+                <button class="alert-close" onclick="this.parentElement.style.display='none';">×</button>
+            </div>
+
+            <!-- Content Sections -->
+
+            <!-- Stat Cards -->
+            <div class="grid-4" style="margin-bottom: var(--spacing-2xl);">
+                <div class="card card-stat">
+                    <div class="stat-icon">💰</div>
+                    <h3 class="stat-label">Today's Sales</h3>
+                    <p class="stat-value">₹24,580</p>
+                    <p class="stat-change">↑ 8% vs yesterday</p>
+                </div>
+
+                <div class="card card-stat">
+                    <div class="stat-icon">📦</div>
+                    <h3 class="stat-label">In Stock</h3>
+                    <p class="stat-value">1,245</p>
+                    <p class="stat-change negative">↓ 5 items low</p>
+                </div>
+
+                <div class="card card-stat">
+                    <div class="stat-icon">⏰</div>
+                    <h3 class="stat-label">Expiring Soon</h3>
+                    <p class="stat-value">12</p>
+                    <p class="stat-change negative">⚠️ Review needed</p>
+                </div>
+
+                <div class="card card-stat">
+                    <div class="stat-icon">👥</div>
+                    <h3 class="stat-label">Pending Bills</h3>
+                    <p class="stat-value">8</p>
+                    <p class="stat-change">3 awaiting payment</p>
+                </div>
+            </div>
+
+            <!-- Alert Summary -->
+            <div class="alert-summary">
+                <div class="alert-card">
+                    <div class="alert-icon">⚠️</div>
+                    <div class="alert-content">
+                        <p class="alert-count">5</p>
+                        <p class="alert-title">Items Low in Stock</p>
+                    </div>
+                </div>
+
+                <div class="alert-card warning">
+                    <div class="alert-icon">⏰</div>
+                    <div class="alert-content">
+                        <p class="alert-count">12</p>
+                        <p class="alert-title">Expiring in 30 Days</p>
+                    </div>
+                </div>
+
+                <div class="alert-card danger">
+                    <div class="alert-icon">❌</div>
+                    <div class="alert-content">
+                        <p class="alert-count">2</p>
+                        <p class="alert-title">Already Expired</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sample Section Card -->
+            <div class="card" style="margin-top: var(--spacing-2xl);">
+                <h3 class="card-title">Recent Transactions</h3>
+                <div class="card-body">
+                    <table class="data-table">
+                        <thead>
+                            <tr class="table-header">
+                                <th>Item</th>
+                                <th>Qty</th>
+                                <th>Rate</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="table-row">
+                                <td>Paracetamol 500mg</td>
+                                <td>50</td>
+                                <td>₹8.50</td>
+                                <td>₹425</td>
+                                <td><span class="badge badge-success">Completed</span></td>
+                                <td>
+                                    <button class="action-btn">✎ Edit</button>
+                                    <button class="action-btn delete">🗑 Delete</button>
+                                </td>
+                            </tr>
+                            <tr class="table-row">
+                                <td>Amoxicillin 250mg</td>
+                                <td>30</td>
+                                <td>₹12.00</td>
+                                <td>₹360</td>
+                                <td><span class="badge badge-success">Completed</span></td>
+                                <td>
+                                    <button class="action-btn">✎ Edit</button>
+                                    <button class="action-btn delete">🗑 Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Sidebar Toggle
+        document.getElementById('sidebarToggle')?.addEventListener('click', () => {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('mobile-open');
+        });
+
+        // Dropdown Menus
+        document.getElementById('notifToggle')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.getElementById('notifMenu').classList.toggle('active');
+            document.getElementById('userMenu').classList.remove('active');
+        });
+
+        document.getElementById('userToggle')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.getElementById('userMenu').classList.toggle('active');
+            document.getElementById('notifMenu').classList.remove('active');
+        });
+
+        // Close dropdowns on click outside
+        document.addEventListener('click', () => {
+            document.getElementById('notifMenu')?.classList.remove('active');
+            document.getElementById('userMenu')?.classList.remove('active');
+        });
+
+        // Submenu Toggle
+        function toggleSubmenu(element) {
+            event.preventDefault();
+            element.parentElement.classList.toggle('expanded');
+        }
+    </script>
+</body>
+</html>

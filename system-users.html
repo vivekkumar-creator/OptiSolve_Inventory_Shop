@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - OptiSolve</title>
+    <link rel="stylesheet" href="system-base.css">
+    <link rel="stylesheet" href="system-layout.css">
+    <link rel="stylesheet" href="system-medical.css">
+    <style>
+        .role-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .role-admin { background: #FCE4E4; color: #B71C1C; }
+        .role-manager { background: #E3F2FD; color: #0D47A1; }
+        .role-pharmacist { background: #E8F5E9; color: #1B5E20; }
+        .role-cashier { background: #FFFBEA; color: #E65100; }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation Bar -->
+    <header class="app-header">
+        <div class="header-left">
+            <button class="header-burger" id="sidebarToggle" title="Toggle Menu">☰</button>
+            <a href="index.html" class="header-logo">OptiSolve</a>
+            <div class="header-shop">
+                <p class="header-shop-name">System Administration</p>
+                <p class="header-shop-type">Medical Inventory Management</p>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="header-tools">
+                <button class="header-tool-btn" title="Help & Support">❓</button>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar">AU</div>
+                <div class="user-info">
+                    <p class="user-name">Admin User</p>
+                    <p class="user-role">Super Admin</p>
+                </div>
+                <div class="dropdown">
+                    <button class="user-menu-toggle" id="userToggle">▼</button>
+                    <div class="dropdown-menu" id="userMenu">
+                        <a href="#" class="dropdown-item">👤 Profile</a>
+                        <a href="#" class="dropdown-item danger" id="logoutBtn" onclick="handleLogout(event)">🚪 Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <h2>OptiSolve</h2>
+                <p class="brand-tagline">System Admin</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="system-dashboard.html" class="menu-link">
+                        <span class="menu-icon">📊</span>
+                        <span class="menu-label">Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-company.html" class="menu-link">
+                        <span class="menu-icon">🏢</span>
+                        <span class="menu-label">Company</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-shops.html" class="menu-link">
+                        <span class="menu-icon">🏪</span>
+                        <span class="menu-label">Shops</span>
+                    </a>
+                </li>
+                <li class="menu-item active">
+                    <a href="system-users.html" class="menu-link">
+                        <span class="menu-icon">👥</span>
+                        <span class="menu-label">Users</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-roles.html" class="menu-link">
+                        <span class="menu-icon">🔐</span>
+                        <span class="menu-label">Roles & Permissions</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-config.html" class="menu-link">
+                        <span class="menu-icon">⚙️</span>
+                        <span class="menu-label">Configuration</span>
+                    </a>
+                </li>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="app-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">User Management</h1>
+                    <p class="page-subtitle">Manage staff accounts, roles, and permissions</p>
+                </div>
+                <div class="page-header-actions">
+                    <button class="btn btn-primary" onclick="openAddUserModal()">
+                        <span>➕</span> Add New User
+                    </button>
+                </div>
+            </div>
+
+            <!-- Users Table Card -->
+            <div class="card">
+                <h3 class="card-title">Active Users</h3>
+                <div class="card-body">
+                    <table class="data-table">
+                        <thead>
+                            <tr class="table-header">
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Shop</th>
+                                <th>Last Login</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="table-row">
+                                <td><strong>John Doe</strong></td>
+                                <td>john@pharmacy.com</td>
+                                <td><span class="role-badge role-manager">Manager</span></td>
+                                <td>Demo Medical Shop</td>
+                                <td>Today 10:30 AM</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>
+                                    <button class="action-btn" onclick="editUser(1)">✎</button>
+                                    <button class="action-btn" onclick="resetPassword(1)">🔐</button>
+                                    <button class="action-btn delete" onclick="deactivateUser(1)">⊖</button>
+                                </td>
+                            </tr>
+                            <tr class="table-row">
+                                <td><strong>Jane Smith</strong></td>
+                                <td>jane@pharmacy.com</td>
+                                <td><span class="role-badge role-pharmacist">Pharmacist</span></td>
+                                <td>Demo Medical Shop</td>
+                                <td>Today 08:15 AM</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>
+                                    <button class="action-btn" onclick="editUser(2)">✎</button>
+                                    <button class="action-btn" onclick="resetPassword(2)">🔐</button>
+                                    <button class="action-btn delete" onclick="deactivateUser(2)">⊖</button>
+                                </td>
+                            </tr>
+                            <tr class="table-row">
+                                <td><strong>Mike Johnson</strong></td>
+                                <td>mike@pharmacy.com</td>
+                                <td><span class="role-badge role-cashier">Cashier</span></td>
+                                <td>Downtown Pharmacy</td>
+                                <td>Yesterday 06:45 PM</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>
+                                    <button class="action-btn" onclick="editUser(3)">✎</button>
+                                    <button class="action-btn" onclick="resetPassword(3)">🔐</button>
+                                    <button class="action-btn delete" onclick="deactivateUser(3)">⊖</button>
+                                </td>
+                            </tr>
+                            <tr class="table-row">
+                                <td><strong>Sarah Wilson</strong></td>
+                                <td>sarah@pharmacy.com</td>
+                                <td><span class="role-badge role-pharmacist">Pharmacist</span></td>
+                                <td>Downtown Pharmacy</td>
+                                <td>Today 09:20 AM</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>
+                                    <button class="action-btn" onclick="editUser(4)">✎</button>
+                                    <button class="action-btn" onclick="resetPassword(4)">🔐</button>
+                                    <button class="action-btn delete" onclick="deactivateUser(4)">⊖</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Inactive Users -->
+            <div class="card" style="margin-top: var(--spacing-2xl);">
+                <h3 class="card-title">Inactive Users</h3>
+                <div class="card-body">
+                    <table class="data-table">
+                        <thead>
+                            <tr class="table-header">
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Deactivated Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="table-row">
+                                <td><strong>David Brown</strong></td>
+                                <td>david@pharmacy.com</td>
+                                <td><span class="role-badge role-cashier">Cashier</span></td>
+                                <td>2025-12-01</td>
+                                <td>
+                                    <button class="action-btn" onclick="reactivateUser(5)">↻ Reactivate</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Add/Edit User Modal -->
+    <div class="modal-overlay" id="userModal" style="display: none;" onclick="closeUserModal(event)">
+        <div class="modal" onclick="event.stopPropagation();">
+            <div class="modal-header">
+                <h2 class="modal-title" id="userModalTitle">Add New User</h2>
+                <button class="modal-close" onclick="closeUserModal()">×</button>
+            </div>
+
+            <div class="modal-body">
+                <form id="userForm" class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Full Name <span class="required">*</span></label>
+                        <input type="text" class="form-input" id="userName" placeholder="User's full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email <span class="required">*</span></label>
+                        <input type="email" class="form-input" id="userEmail" placeholder="user@pharmacy.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-input" id="userPhone" placeholder="+91 XXXXX XXXXX">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Role <span class="required">*</span></label>
+                        <select class="form-select" id="userRole">
+                            <option value="">Select role...</option>
+                            <option value="admin">Admin</option>
+                            <option value="manager">Manager</option>
+                            <option value="pharmacist">Pharmacist</option>
+                            <option value="cashier">Cashier</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Assign Shop <span class="required">*</span></label>
+                        <select class="form-select" id="userShop">
+                            <option value="">Select shop...</option>
+                            <option value="1">Demo Medical Shop</option>
+                            <option value="2">Downtown Pharmacy</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Temporary Password</label>
+                        <div style="display: flex; gap: var(--spacing-sm);">
+                            <input type="text" class="form-input" id="userPassword" placeholder="Auto-generated" readonly style="flex: 1;">
+                            <button type="button" class="btn btn-outline btn-sm" onclick="generatePassword()">Generate</button>
+                        </div>
+                    </div>
+
+                    <div class="form-check" style="grid-column: 1 / -1;">
+                        <input type="checkbox" id="userActive" class="form-check-input" checked>
+                        <label for="userActive" class="form-check-label">User is active</label>
+                    </div>
+
+                    <div style="grid-column: 1 / -1; padding: var(--spacing-lg); background: var(--color-bg-light); border-radius: var(--radius-md); font-size: 12px; color: var(--color-text-light);">
+                        ℹ️ Initial password will be sent to user email. They can reset it on first login.
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeUserModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveUser()">💾 Save User</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reset Password Modal -->
+    <div class="modal-overlay" id="resetModal" style="display: none;" onclick="closeResetModal(event)">
+        <div class="modal" onclick="event.stopPropagation();">
+            <div class="modal-header">
+                <h2 class="modal-title">Reset Password</h2>
+                <button class="modal-close" onclick="closeResetModal()">×</button>
+            </div>
+
+            <div class="modal-body">
+                <p style="margin-bottom: var(--spacing-lg);">Generate a new temporary password for <strong id="resetUserName"></strong>?</p>
+                <div style="padding: var(--spacing-lg); background: var(--color-bg-light); border-radius: var(--radius-md); margin-bottom: var(--spacing-lg);">
+                    <p style="margin: 0 0 var(--spacing-md); font-size: 12px; color: var(--color-text-light);">New temporary password:</p>
+                    <p style="margin: 0; font-size: 16px; font-weight: 700; font-family: monospace;" id="newPassword">TempPass123!</p>
+                </div>
+                <p style="font-size: 12px; color: var(--color-text-light);">Password will be sent to user email. User will be prompted to change it on next login.</p>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeResetModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="confirmPasswordReset()">✓ Send New Password</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openAddUserModal() {
+            document.getElementById('userModalTitle').textContent = 'Add New User';
+            document.getElementById('userForm').reset();
+            document.getElementById('userModal').style.display = 'flex';
+            generatePassword();
+        }
+
+        function editUser(id) {
+            document.getElementById('userModalTitle').textContent = 'Edit User';
+            const names = ['', 'John Doe', 'Jane Smith', 'Mike Johnson', 'Sarah Wilson'];
+            const emails = ['', 'john@pharmacy.com', 'jane@pharmacy.com', 'mike@pharmacy.com', 'sarah@pharmacy.com'];
+            document.getElementById('userName').value = names[id];
+            document.getElementById('userEmail').value = emails[id];
+            document.getElementById('userModal').style.display = 'flex';
+        }
+
+        function closeUserModal(event) {
+            if (event && event.target !== document.getElementById('userModal')) return;
+            document.getElementById('userModal').style.display = 'none';
+        }
+
+        function saveUser() {
+            const name = document.getElementById('userName').value;
+            if (!name) {
+                alert('Please enter user name');
+                return;
+            }
+            const alert = document.createElement('div');
+            alert.className = 'alert alert-success alert-toast';
+            alert.innerHTML = `<span class="alert-icon">✓</span><p class="alert-message">User saved successfully!</p>`;
+            document.body.appendChild(alert);
+            setTimeout(() => alert.remove(), 3000);
+            closeUserModal();
+        }
+
+        function generatePassword() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$';
+            let password = '';
+            for (let i = 0; i < 12; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById('userPassword').value = password;
+        }
+
+        function resetPassword(id) {
+            const names = ['', 'John Doe', 'Jane Smith', 'Mike Johnson', 'Sarah Wilson'];
+            document.getElementById('resetUserName').textContent = names[id];
+            generatePassword();
+            document.getElementById('newPassword').textContent = document.getElementById('userPassword').value;
+            document.getElementById('resetModal').style.display = 'flex';
+        }
+
+        function closeResetModal(event) {
+            if (event && event.target !== document.getElementById('resetModal')) return;
+            document.getElementById('resetModal').style.display = 'none';
+        }
+
+        function confirmPasswordReset() {
+            const alert = document.createElement('div');
+            alert.className = 'alert alert-success alert-toast';
+            alert.innerHTML = `<span class="alert-icon">✓</span><p class="alert-message">Password reset email sent successfully!</p>`;
+            document.body.appendChild(alert);
+            setTimeout(() => alert.remove(), 3000);
+            closeResetModal();
+        }
+
+        function deactivateUser(id) {
+            if (confirm('Deactivate this user?')) {
+                const alert = document.createElement('div');
+                alert.className = 'alert alert-warning alert-toast';
+                alert.innerHTML = `<span class="alert-icon">⚠️</span><p class="alert-message">User deactivated successfully!</p>`;
+                document.body.appendChild(alert);
+                setTimeout(() => alert.remove(), 3000);
+            }
+        }
+
+        function reactivateUser(id) {
+            const alert = document.createElement('div');
+            alert.className = 'alert alert-success alert-toast';
+            alert.innerHTML = `<span class="alert-icon">✓</span><p class="alert-message">User reactivated successfully!</p>`;
+            document.body.appendChild(alert);
+            setTimeout(() => alert.remove(), 3000);
+        }
+
+        // Sidebar & Dropdown
+        document.getElementById('sidebarToggle')?.addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('mobile-open');
+        });
+
+        document.getElementById('userToggle')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.getElementById('userMenu').classList.toggle('active');
+        });
+
+        document.addEventListener('click', () => {
+            document.getElementById('userMenu')?.classList.remove('active');
+        });
+
+        // Logout Handler
+        function handleLogout(event) {
+            event.preventDefault();
+            if (confirm('Are you sure you want to logout?')) {
+                fetch('http://localhost:5000/api/auth/logout', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                }).then(response => {
+                    if (response.ok) {
+                        window.location.href = '/homepage';
+                    } else {
+                        alert('Logout failed. Please try again.');
+                    }
+                }).catch(error => {
+                    console.error('Logout error:', error);
+                    alert('Logout error: ' + error.message);
+                });
+            }
+        }
+    </script>
+    <script src="system.js"></script>
+</body>
+</html>

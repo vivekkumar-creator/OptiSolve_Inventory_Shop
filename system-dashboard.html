@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Dashboard - OptiSolve</title>
+    <link rel="stylesheet" href="system-base.css">
+    <link rel="stylesheet" href="system-layout.css">
+    <link rel="stylesheet" href="system-medical.css">
+</head>
+<body>
+    <!-- Header Navigation Bar -->
+    <header class="app-header">
+        <div class="header-left">
+            <button class="header-burger" id="sidebarToggle" title="Toggle Menu">☰</button>
+            <a href="index.html" class="header-logo">OptiSolve</a>
+            <div class="header-shop">
+                <p class="header-shop-name">System Administration</p>
+                <p class="header-shop-type">Medical Inventory Management</p>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="header-tools">
+                <div class="dropdown">
+                    <button class="header-tool-btn" id="notifToggle" title="Notifications">
+                        🔔
+                        <span class="notification-badge" id="notifCount">0</span>
+                    </button>
+                    <div class="dropdown-menu" id="notifMenu">
+                        <div style="padding: 16px; font-size: 12px; color: #718096;">
+                            No new notifications
+                        </div>
+                    </div>
+                </div>
+                <button class="header-tool-btn" title="Help & Support">❓</button>
+            </div>
+
+            <div class="user-menu">
+                <div class="user-avatar" title="Admin User">AU</div>
+                <div class="user-info">
+                    <p class="user-name">Admin User</p>
+                    <p class="user-role">Super Admin</p>
+                </div>
+                <div class="dropdown">
+                    <button class="user-menu-toggle" id="userToggle">▼</button>
+                    <div class="dropdown-menu" id="userMenu">
+                        <a href="#" class="dropdown-item">👤 Profile</a>
+                        <a href="#" class="dropdown-item">⚙️ Settings</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item danger" id="logoutBtn" onclick="handleLogout(event)">🚪 Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <h2>OptiSolve</h2>
+                <p class="brand-tagline">System Admin</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <li class="menu-item active">
+                    <a href="system-dashboard.html" class="menu-link">
+                        <span class="menu-icon">📊</span>
+                        <span class="menu-label">Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-company.html" class="menu-link">
+                        <span class="menu-icon">🏢</span>
+                        <span class="menu-label">Company</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-shops.html" class="menu-link">
+                        <span class="menu-icon">🏪</span>
+                        <span class="menu-label">Shops</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-users.html" class="menu-link">
+                        <span class="menu-icon">👥</span>
+                        <span class="menu-label">Users</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-roles.html" class="menu-link">
+                        <span class="menu-icon">🔐</span>
+                        <span class="menu-label">Roles & Permissions</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-config.html" class="menu-link">
+                        <span class="menu-icon">⚙️</span>
+                        <span class="menu-label">Configuration</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="masters.html" class="menu-link">
+                        <span class="menu-icon">📚</span>
+                        <span class="menu-label">Masters</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="billing.html" class="menu-link">
+                        <span class="menu-icon">💰</span>
+                        <span class="menu-label">Billing</span>
+                    </a>
+                </li>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="app-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">System Dashboard</h1>
+                    <p class="page-subtitle">System health, users, and configuration overview</p>
+                </div>
+                <div class="page-header-actions">
+                    <div class="page-actions">
+                        <button class="btn btn-primary" onclick="window.location.href='system-users.html'">
+                            <span>➕</span> Add User
+                        </button>
+                        <button class="btn btn-secondary" onclick="window.location.href='system-shops.html'">
+                            <span>🏪</span> Add Shop
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Status Alert -->
+            <div class="alert alert-info" style="margin-bottom: var(--spacing-2xl);">
+                <span class="alert-icon">ℹ️</span>
+                <p class="alert-message"><strong>Last Backup:</strong> Today at 02:30 AM | <strong>License Valid Till:</strong> 31-Dec-2026</p>
+            </div>
+
+            <!-- System Metrics Cards -->
+            <div class="grid-4" style="margin-bottom: var(--spacing-2xl);">
+                <div class="card card-stat">
+                    <div class="stat-icon">👥</div>
+                    <h3 class="stat-label">Active Users</h3>
+                    <p class="stat-value">12</p>
+                    <p class="stat-change">4 online now</p>
+                </div>
+
+                <div class="card card-stat">
+                    <div class="stat-icon">🏪</div>
+                    <h3 class="stat-label">Active Shops</h3>
+                    <p class="stat-value">2</p>
+                    <p class="stat-change">1 inactive</p>
+                </div>
+
+                <div class="card card-stat">
+                    <div class="stat-icon">💊</div>
+                    <h3 class="stat-label">Total Items</h3>
+                    <p class="stat-value">1,245</p>
+                    <p class="stat-change">↑ 50 this month</p>
+                </div>
+
+                <div class="card card-stat">
+                    <div class="stat-icon">💳</div>
+                    <h3 class="stat-label">This Month</h3>
+                    <p class="stat-value">₹2.4L</p>
+                    <p class="stat-change">₹1.8L pending</p>
+                </div>
+            </div>
+
+            <!-- System Alerts -->
+            <div class="alert-summary" style="margin-bottom: var(--spacing-2xl);">
+                <div class="alert-card">
+                    <div class="alert-icon">⚠️</div>
+                    <div class="alert-content">
+                        <p class="alert-count">3</p>
+                        <p class="alert-title">Users Inactive 30+ Days</p>
+                    </div>
+                </div>
+
+                <div class="alert-card warning">
+                    <div class="alert-icon">🔄</div>
+                    <div class="alert-content">
+                        <p class="alert-count">5</p>
+                        <p class="alert-title">Backup Recommended</p>
+                    </div>
+                </div>
+
+                <div class="alert-card info">
+                    <div class="alert-icon">📅</div>
+                    <div class="alert-content">
+                        <p class="alert-count">68</p>
+                        <p class="alert-title">Days to License Renewal</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two Column Layout -->
+            <div class="grid-2" style="margin-bottom: var(--spacing-2xl);">
+                <!-- Recent Users Section -->
+                <div class="card">
+                    <h3 class="card-title">Recent Users</h3>
+                    <div class="card-body">
+                        <table class="data-table">
+                            <thead>
+                                <tr class="table-header">
+                                    <th>Name</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="table-row">
+                                    <td>John Doe</td>
+                                    <td><span class="badge badge-primary">Manager</span></td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                </tr>
+                                <tr class="table-row">
+                                    <td>Jane Smith</td>
+                                    <td><span class="badge badge-success">Pharmacist</span></td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                </tr>
+                                <tr class="table-row">
+                                    <td>Mike Johnson</td>
+                                    <td><span class="badge" style="background: #FFE5B4; color: #E65100;">Cashier</span></td>
+                                    <td><span class="badge badge-warning">Inactive</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="card-footer">
+                        <a href="system-users.html">View all users →</a>
+                    </div>
+                </div>
+
+                <!-- System Configuration Status -->
+                <div class="card">
+                    <h3 class="card-title">Configuration Status</h3>
+                    <div class="card-body">
+                        <div style="display: flex; flex-direction: column; gap: var(--spacing-lg);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: var(--spacing-lg); border-bottom: 1px solid var(--color-border);">
+                                <span>GST Configured</span>
+                                <span class="badge badge-success">✓ 4 Slabs</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: var(--spacing-lg); border-bottom: 1px solid var(--color-border);">
+                                <span>Batch Tracking</span>
+                                <span class="badge badge-success">✓ Enabled</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: var(--spacing-lg); border-bottom: 1px solid var(--color-border);">
+                                <span>Expiry Alerts</span>
+                                <span class="badge badge-success">✓ Enabled</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: var(--spacing-lg); border-bottom: 1px solid var(--color-border);">
+                                <span>Multi-Shop</span>
+                                <span class="badge badge-success">✓ 2 Shops</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span>Backup Status</span>
+                                <span class="badge badge-success">✓ Today</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="system-config.html">Manage configuration →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Log -->
+            <div class="card">
+                <h3 class="card-title">System Activity Log</h3>
+                <div class="card-body">
+                    <table class="data-table">
+                        <thead>
+                            <tr class="table-header">
+                                <th>Time</th>
+                                <th>User</th>
+                                <th>Action</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="table-row">
+                                <td>Today 10:45 AM</td>
+                                <td>John Doe</td>
+                                <td><span class="badge badge-success">Created</span></td>
+                                <td>New Bill #1245 - ₹2,450</td>
+                            </tr>
+                            <tr class="table-row">
+                                <td>Today 09:30 AM</td>
+                                <td>Admin User</td>
+                                <td><span class="badge badge-info">Updated</span></td>
+                                <td>Changed Paracetamol GST to 5%</td>
+                            </tr>
+                            <tr class="table-row">
+                                <td>Yesterday 02:00 AM</td>
+                                <td>System</td>
+                                <td><span class="badge badge-info">Backup</span></td>
+                                <td>Daily automatic backup completed</td>
+                            </tr>
+                            <tr class="table-row">
+                                <td>Yesterday 11:20 PM</td>
+                                <td>Jane Smith</td>
+                                <td><span class="badge" style="background: #FFE5B4; color: #E65100;">Modified</span></td>
+                                <td>Item Amoxicillin - Stock received 100 units</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Sidebar Toggle
+        document.getElementById('sidebarToggle')?.addEventListener('click', () => {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('mobile-open');
+        });
+
+        // Dropdown Menus
+        document.getElementById('notifToggle')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.getElementById('notifMenu').classList.toggle('active');
+            document.getElementById('userMenu').classList.remove('active');
+        });
+
+        document.getElementById('userToggle')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.getElementById('userMenu').classList.toggle('active');
+            document.getElementById('notifMenu').classList.remove('active');
+        });
+
+        document.addEventListener('click', () => {
+            document.getElementById('notifMenu')?.classList.remove('active');
+            document.getElementById('userMenu')?.classList.remove('active');
+        });
+
+        // Logout Handler
+        function handleLogout(event) {
+            event.preventDefault();
+            if (confirm('Are you sure you want to logout?')) {
+                fetch('http://localhost:5000/api/auth/logout', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                }).then(response => {
+                    if (response.ok) {
+                        window.location.href = '/homepage';
+                    } else {
+                        alert('Logout failed. Please try again.');
+                    }
+                }).catch(error => {
+                    console.error('Logout error:', error);
+                    alert('Logout error: ' + error.message);
+                });
+            }
+        }
+    </script>
+    <script src="system.js"></script>
+</body>
+</html>

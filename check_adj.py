@@ -1,0 +1,10 @@
+import sqlite3
+conn = sqlite3.connect('data/inventory.db')
+cur = conn.cursor()
+cur.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='adjustments'")
+print('Table exists:', cur.fetchone())
+cur.execute('SELECT COUNT(*) FROM adjustments')
+print('Row count:', cur.fetchone())
+cur.execute('PRAGMA table_info(adjustments)')
+print('Columns:', [r[1] for r in cur.fetchall()])
+conn.close()

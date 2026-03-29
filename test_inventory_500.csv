@@ -1,0 +1,502 @@
+item_id,item_name,current_stock,unit_cost,ordering_cost,holding_cost,category,supplier,expiry_date,shelf_life_days,unit_type,pack_size,batch_number,mfd_date,selling_price_per_unit
+MED001,Paracetamol 500mg Tablets,150,15.50,50,0.2,Pain Relief,PharmaCorp,2026-02-18,365,tablet,10,BN2602-MED001,2025-02-18,2.02
+MED002,Ibuprofen 400mg Tablets,200,25.75,50,0.2,Pain Relief,MediLife,2026-02-01,365,tablet,10,BN2602-MED002,2025-02-01,3.35
+MED003,Amoxicillin 500mg Capsules,120,18.90,50,0.2,Antibiotics,HealthPharm,2026-01-15,180,tablet,10,BN2601-MED003,2025-07-19,2.46
+MED004,Cetirizine 10mg Tablets,80,12.25,50,0.2,Antihistamine,AllergyMed,2025-12-29,365,tablet,10,BN2512-MED004,2024-12-29,1.59
+MED005,Vitamin C 500mg Tablets,250,8.75,50,0.2,Vitamins,NutraHealth,2025-12-12,730,tablet,10,BN2512-MED005,2023-12-13,1.14
+MED006,Aspirin 75mg Tablets,180,6.50,50,0.2,Cardiovascular,HeartCare,2025-11-25,365,tablet,10,BN2511-MED006,2024-11-25,0.85
+MED007,Omeprazole 20mg Capsules,90,22.00,50,0.2,Gastrointestinal,DigestWell,2025-11-08,180,tablet,10,BN2511-MED007,2025-05-12,2.86
+MED008,Metformin 500mg Tablets,300,4.25,50,0.2,Diabetes,EndoPharm,2025-10-22,365,tablet,10,BN2510-MED008,2024-10-22,0.55
+MED009,Salbutamol Inhaler 100mcg,45,85.00,50,0.2,Respiratory,BreathEasy,2026-04-04,365,unit,1,BN2604-MED009,2025-04-04,110.5
+MED010,Loratadine 10mg Tablets,110,14.50,50,0.2,Antihistamine,AllergyMed,2026-04-05,365,tablet,10,BN2604-MED010,2025-04-05,1.89
+MED011,Azithromycin 500mg Tablets,75,45.50,50,0.2,Antibiotics,HealthPharm,2026-04-10,180,tablet,10,BN2604-MED011,2025-10-12,5.92
+MED012,Prednisolone 5mg Tablets,60,8.90,50,0.2,Steroids,SteroidPharm,2026-04-16,365,tablet,10,BN2604-MED012,2025-04-16,1.16
+MED013,Folic Acid 5mg Tablets,140,3.25,50,0.2,Vitamins,NutraHealth,2026-05-30,730,tablet,10,BN2605-MED013,2024-05-30,0.42
+MED014,Calcium Carbonate 500mg Tablets,200,5.75,50,0.2,Minerals,BoneHealth,2026-06-15,730,tablet,10,BN2606-MED014,2024-06-15,0.75
+MED015,Zinc Sulfate 50mg Tablets,160,7.50,50,0.2,Minerals,NutraHealth,2026-07-20,730,tablet,10,BN2607-MED015,2024-07-20,0.97
+MED016,Iron Tablets 65mg,95,9.25,50,0.2,Minerals,BloodHealth,2026-04-22,365,tablet,10,BN2604-MED016,2025-04-22,1.2
+MED017,Multivitamin Tablets,280,12.00,50,0.2,Vitamins,NutraHealth,2026-08-25,730,tablet,10,BN2608-MED017,2024-08-25,1.56
+MED018,Probiotics Capsules,130,18.75,50,0.2,Digestive,GutHealth,2026-04-28,180,tablet,10,BN2604-MED018,2025-10-30,2.44
+MED019,Omega-3 Fish Oil Capsules,170,22.50,50,0.2,Supplements,OmegaPure,2026-05-04,365,tablet,10,BN2605-MED019,2025-05-04,2.92
+MED020,Magnesium Oxide 400mg Tablets,190,6.90,50,0.2,Minerals,BoneHealth,2026-05-10,730,tablet,10,BN2605-MED020,2024-05-10,0.9
+MED021,Coenzyme Q10 100mg Capsules,85,35.00,50,0.2,Antioxidants,HeartCare,2026-05-16,365,tablet,10,BN2605-MED021,2025-05-16,4.55
+MED022,Glucosamine 500mg Tablets,145,16.25,50,0.2,Joint Health,JointFlex,2026-05-22,730,tablet,10,BN2605-MED022,2024-05-22,2.11
+MED023,Chondroitin 400mg Capsules,110,19.50,50,0.2,Joint Health,JointFlex,2026-05-28,365,tablet,10,BN2605-MED023,2025-05-28,2.54
+MED024,Melatonin 3mg Tablets,70,11.75,50,0.2,Sleep Aid,SleepWell,2026-06-03,730,tablet,10,BN2606-MED024,2024-06-03,1.53
+MED025,Ginkgo Biloba 120mg Tablets,125,14.90,50,0.2,Herbal,CognitiveBoost,2026-06-09,365,tablet,10,BN2606-MED025,2025-06-09,1.94
+MED026,Echinacea 300mg Capsules,95,17.25,50,0.2,Immune Support,ImmunePlus,2026-06-20,180,tablet,10,BN2606-MED026,2025-12-22,2.24
+MED027,Garlic 1000mg Tablets,180,8.50,50,0.2,Herbal,HerbLife,2026-04-10,730,tablet,10,BN2604-MED027,2024-04-10,1.1
+MED028,Ginger 500mg Capsules,135,9.75,50,0.2,Herbal,DigestWell,2026-07-20,365,tablet,10,BN2607-MED028,2025-07-20,1.27
+MED029,Saw Palmetto 160mg Capsules,75,21.50,50,0.2,Mens Health,MensCare,2026-08-20,730,tablet,10,BN2608-MED029,2024-08-20,2.79
+MED030,Evening Primrose Oil 1000mg,90,18.90,50,0.2,Womens Health,WomensWell,2026-09-20,365,tablet,10,BN2609-MED030,2025-09-20,2.46
+MED031,Black Cohosh 540mg Tablets,65,16.75,50,0.2,Womens Health,WomensWell,2026-10-20,730,tablet,10,BN2610-MED031,2024-10-20,2.18
+MED032,Cranberry 500mg Capsules,155,12.25,50,0.2,Urinary Health,UTIrelief,2026-11-20,365,tablet,10,BN2611-MED032,2025-11-20,1.59
+MED033,D-Mannose 500mg Capsules,120,15.50,50,0.2,Urinary Health,UTIrelief,2026-03-30,730,tablet,10,BN2603-MED033,2024-03-30,2.02
+MED034,Lutein 10mg Capsules,100,19.25,50,0.2,Eye Health,VisionCare,2026-12-20,365,tablet,10,BN2612-MED034,2025-12-20,2.5
+MED035,Zeaxanthin 2mg Capsules,85,22.00,50,0.2,Eye Health,VisionCare,2026-04-15,730,tablet,10,BN2604-MED035,2024-04-15,2.86
+MED036,Biotin 5000mcg Tablets,140,7.90,50,0.2,Hair & Skin,BeautyBoost,2027-01-20,365,tablet,10,BN2701-MED036,2026-01-20,1.03
+MED037,Collagen Peptides 5000mg,195,24.50,50,0.2,Hair & Skin,BeautyBoost,2026-05-25,730,unit,1,BN2605-MED037,2024-05-25,31.85
+MED038,Hyaluronic Acid 100mg Capsules,110,16.90,50,0.2,Hair & Skin,BeautyBoost,2027-02-20,365,tablet,10,BN2702-MED038,2026-02-20,2.2
+MED039,Creatine Monohydrate 5g,225,12.75,50,0.2,Sports Nutrition,FitnessFuel,2026-06-30,1095,unit,1,BN2606-MED039,2023-07-01,16.57
+MED040,Whey Protein 25g,180,18.25,50,0.2,Sports Nutrition,FitnessFuel,2026-06-20,365,unit,1,BN2606-MED040,2025-06-20,23.73
+MED041,BCAAs 5g Tablets,160,9.50,50,0.2,Sports Nutrition,FitnessFuel,2026-07-15,730,tablet,10,BN2607-MED041,2024-07-15,1.23
+MED042,Pre-Workout Supplement 300g,75,29.90,50,0.2,Sports Nutrition,FitnessFuel,2026-07-20,365,unit,1,BN2607-MED042,2025-07-20,38.87
+MED043,Post-Workout Recovery 500g,95,22.75,50,0.2,Sports Nutrition,FitnessFuel,2026-08-20,730,unit,1,BN2608-MED043,2024-08-20,29.57
+MED044,Electrolyte Tablets,210,6.25,50,0.2,Hydration,HydroBoost,2026-09-20,365,unit,1,BN2609-MED044,2025-09-20,8.12
+MED045,Protein Bars 50g,145,8.90,50,0.2,Sports Nutrition,FitnessFuel,2026-10-20,180,unit,1,BN2610-MED045,2026-04-23,11.57
+MED046,Energy Gels 30g,120,4.75,50,0.2,Sports Nutrition,FitnessFuel,2026-11-20,365,unit,1,BN2611-MED046,2025-11-20,6.17
+MED047,Plant-Based Protein 25g,135,19.50,50,0.2,Sports Nutrition,PlantPower,2026-03-20,730,unit,1,BN2603-MED047,2024-03-20,25.35
+MED048,Vegan Multivitamin,175,15.25,50,0.2,Vitamins,PlantPower,2026-12-20,365,unit,1,BN2612-MED048,2025-12-20,19.82
+MED049,Spirulina 500mg Tablets,200,11.50,50,0.2,Superfoods,GreenLife,2026-04-25,730,tablet,10,BN2604-MED049,2024-04-25,1.5
+MED050,Chlorella 500mg Tablets,165,13.75,50,0.2,Superfoods,GreenLife,2027-01-20,365,tablet,10,BN2701-MED050,2026-01-20,1.79
+MED051,Green Tea Extract 500mg,185,9.90,50,0.2,Antioxidants,TeaLife,2026-05-30,730,unit,1,BN2605-MED051,2024-05-30,12.87
+MED052,Milk Thistle 150mg Capsules,130,14.25,50,0.2,Liver Support,LiverCare,2027-02-20,365,tablet,10,BN2702-MED052,2026-02-20,1.85
+MED053,Turmeric Curcumin 500mg,240,10.50,50,0.2,Anti-Inflammatory,JointFlex,2026-06-20,730,unit,1,BN2606-MED053,2024-06-20,13.65
+MED053B,Diclofenac 50mg Tablets,85,7.25,50,0.2,Pain Relief,PharmaCorp,2026-06-20,365,tablet,10,BN2606-MED053B,2025-06-20,0.94
+MED054,Naproxen 250mg Tablets,95,9.75,50,0.2,Pain Relief,MediLife,2026-07-20,365,tablet,10,BN2607-MED054,2025-07-20,1.27
+MED055,Tramadol 50mg Capsules,40,18.50,50,0.2,Pain Relief,StrongPain,2026-08-20,180,tablet,10,BN2608-MED055,2026-02-21,2.41
+MED056,Codeine Phosphate 30mg,25,12.90,50,0.2,Pain Relief,StrongPain,2026-09-20,180,unit,1,BN2609-MED056,2026-03-24,16.77
+MED057,Morphine Sulfate 10mg,15,45.75,50,0.2,Pain Relief,StrongPain,2026-10-20,180,unit,1,BN2610-MED057,2026-04-23,59.48
+MED058,Oxycodone 5mg Tablets,20,28.25,50,0.2,Pain Relief,StrongPain,2026-11-20,180,tablet,10,BN2611-MED058,2026-05-24,3.67
+MED059,Hydrocodone 10mg Tablets,18,32.50,50,0.2,Pain Relief,StrongPain,2026-12-20,180,tablet,10,BN2612-MED059,2026-06-23,4.22
+MED060,Fentanyl 25mcg Patches,12,125.00,50,0.2,Pain Relief,StrongPain,2027-01-20,365,unit,5,BN2701-MED060,2026-01-20,162.5
+MED061,Ciprofloxacin 500mg Tablets,110,8.75,50,0.2,Antibiotics,HealthPharm,2027-02-20,180,tablet,10,BN2702-MED061,2026-08-24,1.14
+MED062,Doxycycline 100mg Capsules,85,6.90,50,0.2,Antibiotics,HealthPharm,2026-06-20,180,tablet,10,BN2606-MED062,2025-12-22,0.9
+MED063,Clindamycin 300mg Capsules,65,15.25,50,0.2,Antibiotics,HealthPharm,2026-07-20,180,tablet,10,BN2607-MED063,2026-01-21,1.98
+MED064,Metronidazole 400mg Tablets,90,4.50,50,0.2,Antibiotics,HealthPharm,2026-08-20,180,tablet,10,BN2608-MED064,2026-02-21,0.59
+MED065,Tetracycline 500mg Capsules,75,7.25,50,0.2,Antibiotics,HealthPharm,2026-09-20,180,tablet,10,BN2609-MED065,2026-03-24,0.94
+MED066,Erythromycin 500mg Tablets,100,12.50,50,0.2,Antibiotics,HealthPharm,2026-10-20,180,tablet,10,BN2610-MED066,2026-04-23,1.62
+MED067,Penicillin V 500mg Tablets,120,5.75,50,0.2,Antibiotics,HealthPharm,2026-11-20,180,tablet,10,BN2611-MED067,2026-05-24,0.75
+MED068,Cephalexin 500mg Capsules,95,9.25,50,0.2,Antibiotics,HealthPharm,2026-12-20,180,tablet,10,BN2612-MED068,2026-06-23,1.2
+MED069,Sulfamethoxazole-Trimethoprim,80,6.75,50,0.2,Antibiotics,HealthPharm,2027-01-20,180,unit,1,BN2701-MED069,2026-07-24,8.78
+MED070,Vancomycin 125mg Capsules,35,85.50,50,0.2,Antibiotics,HealthPharm,2027-02-20,180,tablet,10,BN2702-MED070,2026-08-24,11.12
+MED071,Fluconazole 150mg Tablets,70,18.75,50,0.2,Antifungal,FungiCare,2026-06-20,365,tablet,10,BN2606-MED071,2025-06-20,2.44
+MED072,Ketoconazole 200mg Tablets,55,22.25,50,0.2,Antifungal,FungiCare,2026-07-20,365,tablet,10,BN2607-MED072,2025-07-20,2.89
+MED073,Itraconazole 100mg Capsules,45,35.50,50,0.2,Antifungal,FungiCare,2026-08-20,365,tablet,10,BN2608-MED073,2025-08-20,4.62
+MED074,Clotrimazole Cream 1%,125,7.50,50,0.2,Antifungal,FungiCare,2026-09-20,365,unit,1,BN2609-MED074,2025-09-20,9.75
+MED075,Miconazole Cream 2%,110,8.25,50,0.2,Antifungal,FungiCare,2027-03-20,365,unit,1,BN2703-MED075,2026-03-20,10.72
+MED076,Terbinafine 250mg Tablets,60,24.75,50,0.2,Antifungal,FungiCare,2027-04-20,365,tablet,10,BN2704-MED076,2026-04-20,3.22
+MED077,Griseofulvin 500mg Tablets,40,19.50,50,0.2,Antifungal,FungiCare,2027-05-20,365,tablet,10,BN2705-MED077,2026-05-20,2.54
+MED078,Nystatin Oral Suspension,85,12.90,50,0.2,Antifungal,FungiCare,2027-06-20,180,liquid,1,BN2706-MED078,2026-12-22,16.77
+MED079,Amphotericin B Injection,8,450.00,50,0.2,Antifungal,FungiCare,2027-07-20,365,unit,1,BN2707-MED079,2026-07-20,585.0
+MED080,Caspofungin Injection,5,875.00,50,0.2,Antifungal,FungiCare,2027-08-20,365,unit,1,BN2708-MED080,2026-08-20,1137.5
+MED081,Acyclovir 400mg Tablets,140,11.25,50,0.2,Antiviral,VirusCare,2027-09-20,365,tablet,10,BN2709-MED081,2026-09-20,1.46
+MED082,Valacyclovir 500mg Tablets,105,28.75,50,0.2,Antiviral,VirusCare,2027-10-20,365,tablet,10,BN2710-MED082,2026-10-20,3.74
+MED083,Ganciclovir 250mg Injection,12,185.50,50,0.2,Antiviral,VirusCare,2027-11-20,180,unit,1,BN2711-MED083,2027-05-24,241.15
+MED084,Oseltamivir 75mg Capsules,200,45.25,50,0.2,Antiviral,VirusCare,2027-12-20,365,tablet,10,BN2712-MED084,2026-12-20,5.88
+MED085,Ribavirin 200mg Tablets,75,67.50,50,0.2,Antiviral,VirusCare,2028-01-20,180,tablet,10,BN2801-MED085,2027-07-24,8.78
+MED086,Zidovudine 300mg Tablets,65,42.75,50,0.2,Antiviral,VirusCare,2028-02-20,365,tablet,10,BN2802-MED086,2027-02-20,5.56
+MED087,Lamivudine 150mg Tablets,90,31.25,50,0.2,Antiviral,VirusCare,2028-03-20,365,tablet,10,BN2803-MED087,2027-03-21,4.06
+MED088,Didanosine 400mg Tablets,45,55.90,50,0.2,Antiviral,VirusCare,2028-04-20,365,tablet,10,BN2804-MED088,2027-04-21,7.27
+MED089,Stavudine 40mg Capsules,35,48.25,50,0.2,Antiviral,VirusCare,2028-05-20,365,tablet,10,BN2805-MED089,2027-05-21,6.27
+MED090,Abacavir 300mg Tablets,70,89.50,50,0.2,Antiviral,VirusCare,2028-06-20,365,tablet,10,BN2806-MED090,2027-06-21,11.64
+MED091,Atorvastatin 10mg Tablets,180,8.75,50,0.2,Cardiovascular,HeartCare,2028-07-20,365,tablet,10,BN2807-MED091,2027-07-21,1.14
+MED092,Simvastatin 20mg Tablets,165,7.25,50,0.2,Cardiovascular,HeartCare,2028-08-20,365,tablet,10,BN2808-MED092,2027-08-21,0.94
+MED093,Rosuvastatin 10mg Tablets,140,15.50,50,0.2,Cardiovascular,HeartCare,2028-09-20,365,tablet,10,BN2809-MED093,2027-09-21,2.02
+MED094,Pravastatin 20mg Tablets,125,9.90,50,0.2,Cardiovascular,HeartCare,2028-10-20,365,tablet,10,BN2810-MED094,2027-10-21,1.29
+MED095,Fenofibrate 160mg Capsules,95,12.25,50,0.2,Cardiovascular,HeartCare,2028-11-20,365,tablet,10,BN2811-MED095,2027-11-21,1.59
+MED096,Gemfibrozil 600mg Tablets,85,8.50,50,0.2,Cardiovascular,HeartCare,2028-12-20,365,tablet,10,BN2812-MED096,2027-12-21,1.1
+MED097,Ezetimibe 10mg Tablets,110,14.75,50,0.2,Cardiovascular,HeartCare,2029-01-20,365,tablet,10,BN2901-MED097,2028-01-21,1.92
+MED098,Niacin 500mg Tablets,135,5.25,50,0.2,Cardiovascular,HeartCare,2029-02-20,365,tablet,10,BN2902-MED098,2028-02-21,0.68
+MED099,Clopidogrel 75mg Tablets,155,11.90,50,0.2,Cardiovascular,HeartCare,2027-03-20,365,tablet,10,BN2703-MED099,2026-03-20,1.55
+MED100,Warfarin 5mg Tablets,90,3.75,50,0.2,Cardiovascular,HeartCare,2027-04-20,365,tablet,10,BN2704-MED100,2026-04-20,0.49
+MED101,Lisinopril 10mg Tablets,200,4.25,50,0.2,Cardiovascular,HeartCare,2027-05-20,365,tablet,10,BN2705-MED101,2026-05-20,0.55
+MED102,Enalapril 10mg Tablets,175,5.50,50,0.2,Cardiovascular,HeartCare,2027-06-20,365,tablet,10,BN2706-MED102,2026-06-20,0.72
+MED103,Ramipril 5mg Capsules,150,7.75,50,0.2,Cardiovascular,HeartCare,2027-07-20,365,tablet,10,BN2707-MED103,2026-07-20,1.01
+MED104,Losartan 50mg Tablets,185,6.90,50,0.2,Cardiovascular,HeartCare,2027-08-20,365,tablet,10,BN2708-MED104,2026-08-20,0.9
+MED105,Valsartan 80mg Tablets,160,9.25,50,0.2,Cardiovascular,HeartCare,2027-09-20,365,tablet,10,BN2709-MED105,2026-09-20,1.2
+MED106,Telmisartan 40mg Tablets,135,11.50,50,0.2,Cardiovascular,HeartCare,2027-10-20,365,tablet,10,BN2710-MED106,2026-10-20,1.5
+MED107,Olmesartan 20mg Tablets,120,13.75,50,0.2,Cardiovascular,HeartCare,2027-11-20,365,tablet,10,BN2711-MED107,2026-11-20,1.79
+MED108,Candesartan 8mg Tablets,145,10.25,50,0.2,Cardiovascular,HeartCare,2027-12-20,365,tablet,10,BN2712-MED108,2026-12-20,1.33
+MED109,Irbesartan 150mg Tablets,130,8.90,50,0.2,Cardiovascular,HeartCare,2028-01-20,365,tablet,10,BN2801-MED109,2027-01-20,1.16
+MED110,Amlodipine 5mg Tablets,220,3.50,50,0.2,Cardiovascular,HeartCare,2028-02-20,365,tablet,10,BN2802-MED110,2027-02-20,0.45
+MED111,Nifedipine 10mg Capsules,165,4.75,50,0.2,Cardiovascular,HeartCare,2028-03-20,365,tablet,10,BN2803-MED111,2027-03-21,0.62
+MED112,Diltiazem 60mg Tablets,140,6.25,50,0.2,Cardiovascular,HeartCare,2028-04-20,365,tablet,10,BN2804-MED112,2027-04-21,0.81
+MED113,Verapamil 80mg Tablets,125,5.90,50,0.2,Cardiovascular,HeartCare,2028-05-20,365,tablet,10,BN2805-MED113,2027-05-21,0.77
+MED114,Metoprolol 50mg Tablets,195,4.15,50,0.2,Cardiovascular,HeartCare,2028-06-20,365,tablet,10,BN2806-MED114,2027-06-21,0.54
+MED115,Atenolol 50mg Tablets,180,3.25,50,0.2,Cardiovascular,HeartCare,2028-07-20,365,tablet,10,BN2807-MED115,2027-07-21,0.42
+MED116,Propranolol 40mg Tablets,170,3.90,50,0.2,Cardiovascular,HeartCare,2028-08-20,365,tablet,10,BN2808-MED116,2027-08-21,0.51
+MED117,Bisoprolol 5mg Tablets,155,5.75,50,0.2,Cardiovascular,HeartCare,2028-09-20,365,tablet,10,BN2809-MED117,2027-09-21,0.75
+MED118,Carvedilol 6.25mg Tablets,135,7.25,50,0.2,Cardiovascular,HeartCare,2028-10-20,365,tablet,10,BN2810-MED118,2027-10-21,0.94
+MED119,Sotalol 80mg Tablets,115,8.50,50,0.2,Cardiovascular,HeartCare,2028-11-20,365,tablet,10,BN2811-MED119,2027-11-21,1.1
+MED120,Digoxin 0.25mg Tablets,95,2.75,50,0.2,Cardiovascular,HeartCare,2028-12-20,365,tablet,10,BN2812-MED120,2027-12-21,0.36
+MED121,Furosemide 40mg Tablets,240,2.25,50,0.2,Cardiovascular,HeartCare,2029-01-20,365,tablet,10,BN2901-MED121,2028-01-21,0.29
+MED122,Hydrochlorothiazide 25mg,210,1.75,50,0.2,Cardiovascular,HeartCare,2029-02-20,365,unit,1,BN2902-MED122,2028-02-21,2.27
+MED123,Spironolactone 25mg Tablets,175,3.50,50,0.2,Cardiovascular,HeartCare,2027-03-20,365,tablet,10,BN2703-MED123,2026-03-20,0.45
+MED124,Amiloride 5mg Tablets,145,4.25,50,0.2,Cardiovascular,HeartCare,2027-04-20,365,tablet,10,BN2704-MED124,2026-04-20,0.55
+MED125,Triamterene 50mg Tablets,130,5.75,50,0.2,Cardiovascular,HeartCare,2027-05-20,365,tablet,10,BN2705-MED125,2026-05-20,0.75
+MED126,Chlorthalidone 25mg Tablets,160,3.90,50,0.2,Cardiovascular,HeartCare,2027-06-20,365,tablet,10,BN2706-MED126,2026-06-20,0.51
+MED127,Indapamide 1.25mg Tablets,140,6.25,50,0.2,Cardiovascular,HeartCare,2027-07-20,365,tablet,10,BN2707-MED127,2026-07-20,0.81
+MED128,Bumetanide 1mg Tablets,120,7.50,50,0.2,Cardiovascular,HeartCare,2027-08-20,365,tablet,10,BN2708-MED128,2026-08-20,0.97
+MED129,Torsemide 10mg Tablets,110,8.75,50,0.2,Cardiovascular,HeartCare,2027-09-20,365,tablet,10,BN2709-MED129,2026-09-20,1.14
+MED130,Ethacrynic Acid 25mg Tablets,85,12.50,50,0.2,Cardiovascular,HeartCare,2027-10-20,365,tablet,10,BN2710-MED130,2026-10-20,1.62
+MED131,Insulin Regular 100IU/ml,45,125.00,50,0.2,Diabetes,EndoPharm,2027-11-20,365,unit,1,BN2711-MED131,2026-11-20,162.5
+MED132,Insulin NPH 100IU/ml,50,135.00,50,0.2,Diabetes,EndoPharm,2027-12-20,365,unit,1,BN2712-MED132,2026-12-20,175.5
+MED133,Insulin Aspart 100IU/ml,40,145.00,50,0.2,Diabetes,EndoPharm,2028-01-20,365,unit,1,BN2801-MED133,2027-01-20,188.5
+MED134,Insulin Glargine 100IU/ml,55,155.00,50,0.2,Diabetes,EndoPharm,2028-02-20,365,unit,1,BN2802-MED134,2027-02-20,201.5
+MED135,Insulin Detemir 100IU/ml,35,165.00,50,0.2,Diabetes,EndoPharm,2028-03-20,365,unit,1,BN2803-MED135,2027-03-21,214.5
+MED136,Glimepiride 2mg Tablets,120,4.75,50,0.2,Diabetes,EndoPharm,2028-04-20,365,tablet,10,BN2804-MED136,2027-04-21,0.62
+MED137,Glipizide 5mg Tablets,135,3.25,50,0.2,Diabetes,EndoPharm,2028-05-20,365,tablet,10,BN2805-MED137,2027-05-21,0.42
+MED138,Glyburide 5mg Tablets,125,3.90,50,0.2,Diabetes,EndoPharm,2028-06-20,365,tablet,10,BN2806-MED138,2027-06-21,0.51
+MED139,Pioglitazone 15mg Tablets,95,8.50,50,0.2,Diabetes,EndoPharm,2028-07-20,365,tablet,10,BN2807-MED139,2027-07-21,1.1
+MED140,Rosiglitazone 4mg Tablets,80,9.25,50,0.2,Diabetes,EndoPharm,2028-08-20,365,tablet,10,BN2808-MED140,2027-08-21,1.2
+MED141,Sitagliptin 100mg Tablets,110,18.75,50,0.2,Diabetes,EndoPharm,2028-09-20,365,tablet,10,BN2809-MED141,2027-09-21,2.44
+MED142,Vildagliptin 50mg Tablets,105,16.25,50,0.2,Diabetes,EndoPharm,2028-10-20,365,tablet,10,BN2810-MED142,2027-10-21,2.11
+MED143,Saxagliptin 5mg Tablets,90,19.50,50,0.2,Diabetes,EndoPharm,2028-11-20,365,tablet,10,BN2811-MED143,2027-11-21,2.54
+MED144,Linagliptin 5mg Tablets,85,20.75,50,0.2,Diabetes,EndoPharm,2028-12-20,365,tablet,10,BN2812-MED144,2027-12-21,2.7
+MED145,Alogliptin 25mg Tablets,75,21.25,50,0.2,Diabetes,EndoPharm,2029-01-20,365,tablet,10,BN2901-MED145,2028-01-21,2.76
+MED146,Exenatide Injection 10mcg,25,285.00,50,0.2,Diabetes,EndoPharm,2029-02-20,365,unit,1,BN2902-MED146,2028-02-21,370.5
+MED147,Liraglutide Injection 6mg,20,325.00,50,0.2,Diabetes,EndoPharm,2027-03-20,365,unit,1,BN2703-MED147,2026-03-20,422.5
+MED148,Dulaglutide Injection 1.5mg,18,375.00,50,0.2,Diabetes,EndoPharm,2027-04-20,365,unit,1,BN2704-MED148,2026-04-20,487.5
+MED149,Empagliflozin 10mg Tablets,130,14.25,50,0.2,Diabetes,EndoPharm,2027-05-20,365,tablet,10,BN2705-MED149,2026-05-20,1.85
+MED150,Canagliflozin 100mg Tablets,115,15.75,50,0.2,Diabetes,EndoPharm,2027-06-20,365,tablet,10,BN2706-MED150,2026-06-20,2.05
+MED151,Dapagliflozin 10mg Tablets,125,13.50,50,0.2,Diabetes,EndoPharm,2027-07-20,365,tablet,10,BN2707-MED151,2026-07-20,1.76
+MED152,Levothyroxine 25mcg Tablets,200,2.75,50,0.2,Thyroid,ThyroCare,2027-08-20,365,tablet,10,BN2708-MED152,2026-08-20,0.36
+MED153,Liothyronine 5mcg Tablets,85,8.25,50,0.2,Thyroid,ThyroCare,2027-09-20,365,tablet,10,BN2709-MED153,2026-09-20,1.07
+MED154,Propylthiouracil 50mg Tablets,70,12.50,50,0.2,Thyroid,ThyroCare,2027-10-20,365,tablet,10,BN2710-MED154,2026-10-20,1.62
+MED155,Methimazole 5mg Tablets,90,9.75,50,0.2,Thyroid,ThyroCare,2027-11-20,365,tablet,10,BN2711-MED155,2026-11-20,1.27
+MED156,Prednisone 5mg Tablets,160,3.25,50,0.2,Steroids,SteroidPharm,2027-12-20,365,tablet,10,BN2712-MED156,2026-12-20,0.42
+MED157,Dexamethasone 0.5mg Tablets,120,4.50,50,0.2,Steroids,SteroidPharm,2028-01-20,365,tablet,10,BN2801-MED157,2027-01-20,0.59
+MED158,Hydrocortisone 10mg Tablets,140,2.90,50,0.2,Steroids,SteroidPharm,2028-02-20,365,tablet,10,BN2802-MED158,2027-02-20,0.38
+MED159,Methylprednisolone 4mg Tablets,105,6.75,50,0.2,Steroids,SteroidPharm,2028-03-20,365,tablet,10,BN2803-MED159,2027-03-21,0.88
+MED160,Fluticasone Nasal Spray 50mcg,175,18.50,50,0.2,Respiratory,BreathEasy,2028-04-20,365,liquid,1,BN2804-MED160,2027-04-21,24.05
+MED161,Budesonide Inhaler 200mcg,65,75.00,50,0.2,Respiratory,BreathEasy,2028-05-20,365,unit,1,BN2805-MED161,2027-05-21,97.5
+MED162,Beclomethasone Inhaler 250mcg,70,65.50,50,0.2,Respiratory,BreathEasy,2028-06-20,365,unit,1,BN2806-MED162,2027-06-21,85.15
+MED163,Montelukast 10mg Tablets,145,12.25,50,0.2,Respiratory,BreathEasy,2028-07-20,365,tablet,10,BN2807-MED163,2027-07-21,1.59
+MED164,Zafirlukast 20mg Tablets,120,15.75,50,0.2,Respiratory,BreathEasy,2028-08-20,365,tablet,10,BN2808-MED164,2027-08-21,2.05
+MED165,Theophylline 200mg Tablets,100,4.25,50,0.2,Respiratory,BreathEasy,2028-09-20,365,tablet,10,BN2809-MED165,2027-09-21,0.55
+MED166,Ipratropium Bromide Inhaler,55,85.25,50,0.2,Respiratory,BreathEasy,2028-10-20,365,unit,1,BN2810-MED166,2027-10-21,110.83
+MED167,Tiotropium Bromide 18mcg,40,125.00,50,0.2,Respiratory,BreathEasy,2028-11-20,365,unit,1,BN2811-MED167,2027-11-21,162.5
+MED168,Formoterol 12mcg Inhaler,45,95.50,50,0.2,Respiratory,BreathEasy,2028-12-20,365,unit,1,BN2812-MED168,2027-12-21,124.15
+MED169,Salmeterol 25mcg Inhaler,50,88.75,50,0.2,Respiratory,BreathEasy,2029-01-20,365,unit,1,BN2901-MED169,2028-01-21,115.38
+MED170,Albuterol Nebulizer Solution,90,12.50,50,0.2,Respiratory,BreathEasy,2029-02-20,365,liquid,1,BN2902-MED170,2028-02-21,16.25
+MED171,Ranitidine 150mg Tablets,185,3.75,50,0.2,Gastrointestinal,DigestWell,2027-03-20,365,tablet,10,BN2703-MED171,2026-03-20,0.49
+MED172,Famotidine 20mg Tablets,170,5.25,50,0.2,Gastrointestinal,DigestWell,2027-04-20,365,tablet,10,BN2704-MED172,2026-04-20,0.68
+MED173,Cimetidine 400mg Tablets,155,2.90,50,0.2,Gastrointestinal,DigestWell,2027-05-20,365,tablet,10,BN2705-MED173,2026-05-20,0.38
+MED174,Esomeprazole 20mg Capsules,140,16.50,50,0.2,Gastrointestinal,DigestWell,2027-06-20,365,tablet,10,BN2706-MED174,2026-06-20,2.15
+MED175,Pantoprazole 40mg Tablets,165,12.75,50,0.2,Gastrointestinal,DigestWell,2027-07-20,365,tablet,10,BN2707-MED175,2026-07-20,1.66
+MED176,Lansoprazole 30mg Capsules,150,14.25,50,0.2,Gastrointestinal,DigestWell,2027-08-20,365,tablet,10,BN2708-MED176,2026-08-20,1.85
+MED177,Rabeprazole 20mg Tablets,135,15.90,50,0.2,Gastrointestinal,DigestWell,2027-09-20,365,tablet,10,BN2709-MED177,2026-09-20,2.07
+MED178,Dexlansoprazole 30mg Capsules,125,18.50,50,0.2,Gastrointestinal,DigestWell,2027-10-20,365,tablet,10,BN2710-MED178,2026-10-20,2.41
+MED179,Sucralfate 1g Tablets,195,7.25,50,0.2,Gastrointestinal,DigestWell,2027-11-20,365,tablet,10,BN2711-MED179,2026-11-20,0.94
+MED180,Misoprostol 200mcg Tablets,75,22.50,50,0.2,Gastrointestinal,DigestWell,2027-12-20,365,tablet,10,BN2712-MED180,2026-12-20,2.92
+MED181,Loperamide 2mg Capsules,220,4.50,50,0.2,Gastrointestinal,DigestWell,2028-01-20,365,tablet,10,BN2801-MED181,2027-01-20,0.59
+MED182,Bismuth Subsalicylate 262mg,180,6.75,50,0.2,Gastrointestinal,DigestWell,2028-02-20,365,unit,1,BN2802-MED182,2027-02-20,8.78
+MED183,Simethicone 125mg Capsules,200,5.25,50,0.2,Gastrointestinal,DigestWell,2028-03-20,365,tablet,10,BN2803-MED183,2027-03-21,0.68
+MED184,Dicyclomine 10mg Tablets,145,7.90,50,0.2,Gastrointestinal,DigestWell,2028-04-20,365,tablet,10,BN2804-MED184,2027-04-21,1.03
+MED185,Hyoscyamine 0.125mg Tablets,130,8.25,50,0.2,Gastrointestinal,DigestWell,2028-05-20,365,tablet,10,BN2805-MED185,2027-05-21,1.07
+MED186,Meclizine 25mg Tablets,160,4.75,50,0.2,Gastrointestinal,DigestWell,2028-06-20,365,tablet,10,BN2806-MED186,2027-06-21,0.62
+MED187,Promethazine 25mg Tablets,120,5.50,50,0.2,Gastrointestinal,DigestWell,2028-07-20,365,tablet,10,BN2807-MED187,2027-07-21,0.72
+MED188,Ondansetron 4mg Tablets,140,12.25,50,0.2,Gastrointestinal,DigestWell,2028-08-20,365,tablet,10,BN2808-MED188,2027-08-21,1.59
+MED189,Metoclopramide 10mg Tablets,155,3.90,50,0.2,Gastrointestinal,DigestWell,2028-09-20,365,tablet,10,BN2809-MED189,2027-09-21,0.51
+MED190,Dimenhydrinate 50mg Tablets,175,2.75,50,0.2,Gastrointestinal,DigestWell,2028-10-20,365,tablet,10,BN2810-MED190,2027-10-21,0.36
+MED191,Sertraline 50mg Tablets,135,8.25,50,0.2,Psychiatric,MindCare,2028-11-20,365,tablet,10,BN2811-MED191,2027-11-21,1.07
+MED192,Fluoxetine 20mg Capsules,150,7.50,50,0.2,Psychiatric,MindCare,2028-12-20,365,tablet,10,BN2812-MED192,2027-12-21,0.97
+MED193,Citalopram 20mg Tablets,145,6.75,50,0.2,Psychiatric,MindCare,2029-01-20,365,tablet,10,BN2901-MED193,2028-01-21,0.88
+MED194,Escitalopram 10mg Tablets,130,9.25,50,0.2,Psychiatric,MindCare,2029-02-20,365,tablet,10,BN2902-MED194,2028-02-21,1.2
+MED195,Paroxetine 20mg Tablets,125,8.90,50,0.2,Psychiatric,MindCare,2027-03-20,365,tablet,10,BN2703-MED195,2026-03-20,1.16
+MED196,Venlafaxine 75mg Tablets,115,11.50,50,0.2,Psychiatric,MindCare,2027-04-20,365,tablet,10,BN2704-MED196,2026-04-20,1.5
+MED197,Duloxetine 30mg Capsules,110,14.75,50,0.2,Psychiatric,MindCare,2027-05-20,365,tablet,10,BN2705-MED197,2026-05-20,1.92
+MED198,Bupropion 150mg Tablets,105,12.25,50,0.2,Psychiatric,MindCare,2027-06-20,365,tablet,10,BN2706-MED198,2026-06-20,1.59
+MED199,Mirtazapine 15mg Tablets,95,9.50,50,0.2,Psychiatric,MindCare,2027-07-20,365,tablet,10,BN2707-MED199,2026-07-20,1.23
+MED200,Amitriptyline 25mg Tablets,140,4.25,50,0.2,Psychiatric,MindCare,2027-08-20,365,tablet,10,BN2708-MED200,2026-08-20,0.55
+MED201,Lithium Carbonate 300mg Capsules,75,8.75,50,0.2,Psychiatric,MindCare,2027-09-20,365,tablet,10,BN2709-MED201,2026-09-20,1.14
+MED202,Valproic Acid 250mg Tablets,85,7.25,50,0.2,Psychiatric,MindCare,2027-10-20,365,tablet,10,BN2710-MED202,2026-10-20,0.94
+MED203,Carbamazepine 200mg Tablets,90,5.50,50,0.2,Psychiatric,MindCare,2027-11-20,365,tablet,10,BN2711-MED203,2026-11-20,0.72
+MED204,Lamotrigine 100mg Tablets,95,12.90,50,0.2,Psychiatric,MindCare,2027-12-20,365,tablet,10,BN2712-MED204,2026-12-20,1.68
+MED205,Gabapentin 300mg Capsules,165,6.75,50,0.2,Psychiatric,MindCare,2028-01-20,365,tablet,10,BN2801-MED205,2027-01-20,0.88
+MED206,Pregabalin 75mg Capsules,135,15.25,50,0.2,Psychiatric,MindCare,2028-02-20,365,tablet,10,BN2802-MED206,2027-02-20,1.98
+MED207,Topiramate 50mg Tablets,120,11.50,50,0.2,Psychiatric,MindCare,2028-03-20,365,tablet,10,BN2803-MED207,2027-03-21,1.5
+MED208,Oxcarbazepine 300mg Tablets,105,13.75,50,0.2,Psychiatric,MindCare,2028-04-20,365,tablet,10,BN2804-MED208,2027-04-21,1.79
+MED209,Zonisamide 100mg Capsules,85,18.50,50,0.2,Psychiatric,MindCare,2028-05-20,365,tablet,10,BN2805-MED209,2027-05-21,2.41
+MED210,Levetiracetam 500mg Tablets,125,9.25,50,0.2,Psychiatric,MindCare,2028-06-20,365,tablet,10,BN2806-MED210,2027-06-21,1.2
+MED211,Diazepam 5mg Tablets,110,3.75,50,0.2,Psychiatric,MindCare,2028-07-20,365,tablet,10,BN2807-MED211,2027-07-21,0.49
+MED212,Alprazolam 0.5mg Tablets,95,4.50,50,0.2,Psychiatric,MindCare,2028-08-20,365,tablet,10,BN2808-MED212,2027-08-21,0.59
+MED213,Lorazepam 1mg Tablets,100,5.25,50,0.2,Psychiatric,MindCare,2028-09-20,365,tablet,10,BN2809-MED213,2027-09-21,0.68
+MED214,Clonazepam 0.5mg Tablets,85,6.90,50,0.2,Psychiatric,MindCare,2028-10-20,365,tablet,10,BN2810-MED214,2027-10-21,0.9
+MED215,Temazepam 15mg Capsules,75,7.25,50,0.2,Psychiatric,MindCare,2028-11-20,365,tablet,10,BN2811-MED215,2027-11-21,0.94
+MED216,Zolpidem 10mg Tablets,120,8.50,50,0.2,Sleep Aid,SleepWell,2028-12-20,365,tablet,10,BN2812-MED216,2027-12-21,1.1
+MED217,Zopiclone 7.5mg Tablets,95,9.75,50,0.2,Sleep Aid,SleepWell,2029-01-20,365,tablet,10,BN2901-MED217,2028-01-21,1.27
+MED218,Eszopiclone 2mg Tablets,80,12.25,50,0.2,Sleep Aid,SleepWell,2029-02-20,365,tablet,10,BN2902-MED218,2028-02-21,1.59
+MED219,Ramelteon 8mg Tablets,70,14.50,50,0.2,Sleep Aid,SleepWell,2027-03-20,365,tablet,10,BN2703-MED219,2026-03-20,1.89
+MED220,Trazodone 50mg Tablets,115,5.90,50,0.2,Sleep Aid,SleepWell,2027-04-20,365,tablet,10,BN2704-MED220,2026-04-20,0.77
+MED221,Modafinil 100mg Tablets,65,18.75,50,0.2,CNS Stimulants,FocusCare,2027-05-20,365,tablet,10,BN2705-MED221,2026-05-20,2.44
+MED222,Armodafinil 150mg Tablets,55,22.50,50,0.2,CNS Stimulants,FocusCare,2027-06-20,365,tablet,10,BN2706-MED222,2026-06-20,2.92
+MED223,Methylphenidate 10mg Tablets,45,12.25,50,0.2,CNS Stimulants,FocusCare,2027-07-20,365,tablet,10,BN2707-MED223,2026-07-20,1.59
+MED224,Amphetamine 5mg Tablets,30,15.75,50,0.2,CNS Stimulants,FocusCare,2027-08-20,365,tablet,10,BN2708-MED224,2026-08-20,2.05
+MED225,Dextroamphetamine 10mg Tablets,35,14.25,50,0.2,CNS Stimulants,FocusCare,2027-09-20,365,tablet,10,BN2709-MED225,2026-09-20,1.85
+MED226,Atomoxetine 40mg Capsules,50,16.50,50,0.2,CNS Stimulants,FocusCare,2027-10-20,365,tablet,10,BN2710-MED226,2026-10-20,2.15
+MED227,Donepezil 5mg Tablets,85,19.25,50,0.2,Alzheimers,CognitiveBoost,2027-11-20,365,tablet,10,BN2711-MED227,2026-11-20,2.5
+MED228,Rivastigmine 1.5mg Capsules,70,21.75,50,0.2,Alzheimers,CognitiveBoost,2027-12-20,365,tablet,10,BN2712-MED228,2026-12-20,2.83
+MED229,Galantamine 8mg Capsules,65,18.90,50,0.2,Alzheimers,CognitiveBoost,2028-01-20,365,tablet,10,BN2801-MED229,2027-01-20,2.46
+MED230,Memantine 10mg Tablets,90,12.50,50,0.2,Alzheimers,CognitiveBoost,2028-02-20,365,tablet,10,BN2802-MED230,2027-02-20,1.62
+MED231,Risperidone 1mg Tablets,110,8.75,50,0.2,Antipsychotics,MindCare,2028-03-20,365,tablet,10,BN2803-MED231,2027-03-21,1.14
+MED232,Olanzapine 5mg Tablets,95,9.25,50,0.2,Antipsychotics,MindCare,2028-04-20,365,tablet,10,BN2804-MED232,2027-04-21,1.2
+MED233,Quetiapine 25mg Tablets,120,7.50,50,0.2,Antipsychotics,MindCare,2028-05-20,365,tablet,10,BN2805-MED233,2027-05-21,0.97
+MED234,Aripiprazole 10mg Tablets,85,15.90,50,0.2,Antipsychotics,MindCare,2028-06-20,365,tablet,10,BN2806-MED234,2027-06-21,2.07
+MED235,Ziprasidone 40mg Capsules,75,18.25,50,0.2,Antipsychotics,MindCare,2028-07-20,365,tablet,10,BN2807-MED235,2027-07-21,2.37
+MED236,Chlorpromazine 25mg Tablets,100,4.25,50,0.2,Antipsychotics,MindCare,2028-08-20,365,tablet,10,BN2808-MED236,2027-08-21,0.55
+MED237,Haloperidol 2mg Tablets,90,5.75,50,0.2,Antipsychotics,MindCare,2028-09-20,365,tablet,10,BN2809-MED237,2027-09-21,0.75
+MED238,Fluphenazine 1mg Tablets,80,6.90,50,0.2,Antipsychotics,MindCare,2028-10-20,365,tablet,10,BN2810-MED238,2027-10-21,0.9
+MED239,Perphenazine 4mg Tablets,85,7.25,50,0.2,Antipsychotics,MindCare,2028-11-20,365,tablet,10,BN2811-MED239,2027-11-21,0.94
+MED240,Clozapine 25mg Tablets,60,12.50,50,0.2,Antipsychotics,MindCare,2028-12-20,365,tablet,10,BN2812-MED240,2027-12-21,1.62
+MED241,Benztropine 1mg Tablets,135,4.75,50,0.2,Parkinsons,ParkinCare,2029-01-20,365,tablet,10,BN2901-MED241,2028-01-21,0.62
+MED242,Trihexyphenidyl 2mg Tablets,125,3.90,50,0.2,Parkinsons,ParkinCare,2029-02-20,365,tablet,10,BN2902-MED242,2028-02-21,0.51
+MED243,Levodopa 100mg Tablets,140,5.25,50,0.2,Parkinsons,ParkinCare,2027-03-20,365,tablet,10,BN2703-MED243,2026-03-20,0.68
+MED244,Carbidopa-Levodopa 25-100mg,115,8.75,50,0.2,Parkinsons,ParkinCare,2027-04-20,365,unit,1,BN2704-MED244,2026-04-20,11.38
+MED245,Entacapone 200mg Tablets,95,12.25,50,0.2,Parkinsons,ParkinCare,2027-05-20,365,tablet,10,BN2705-MED245,2026-05-20,1.59
+MED246,Ropinirole 0.5mg Tablets,105,9.50,50,0.2,Parkinsons,ParkinCare,2027-06-20,365,tablet,10,BN2706-MED246,2026-06-20,1.23
+MED247,Pramipexole 0.125mg Tablets,100,10.75,50,0.2,Parkinsons,ParkinCare,2027-07-20,365,tablet,10,BN2707-MED247,2026-07-20,1.4
+MED248,Selegiline 5mg Tablets,110,7.90,50,0.2,Parkinsons,ParkinCare,2027-08-20,365,tablet,10,BN2708-MED248,2026-08-20,1.03
+MED249,Rasagiline 1mg Tablets,85,18.50,50,0.2,Parkinsons,ParkinCare,2027-09-20,365,tablet,10,BN2709-MED249,2026-09-20,2.41
+MED250,Amantadine 100mg Tablets,120,6.25,50,0.2,Parkinsons,ParkinCare,2027-10-20,365,tablet,10,BN2710-MED250,2026-10-20,0.81
+MED251,Heparin Injection 5000IU/ml,40,125.00,50,0.2,Anticoagulants,BloodCare,2027-11-20,365,unit,1,BN2711-MED251,2026-11-20,162.5
+MED252,Enoxaparin Injection 40mg,35,185.50,50,0.2,Anticoagulants,BloodCare,2027-12-20,365,unit,1,BN2712-MED252,2026-12-20,241.15
+MED253,Dalteparin Injection 5000IU,30,165.25,50,0.2,Anticoagulants,BloodCare,2028-01-20,365,unit,1,BN2801-MED253,2027-01-20,214.83
+MED254,Fondaparinux Injection 2.5mg,25,245.75,50,0.2,Anticoagulants,BloodCare,2028-02-20,365,unit,1,BN2802-MED254,2027-02-20,319.48
+MED255,Rivaroxaban 20mg Tablets,145,22.50,50,0.2,Anticoagulants,BloodCare,2028-03-20,365,tablet,10,BN2803-MED255,2027-03-21,2.92
+MED256,Apixaban 5mg Tablets,130,19.75,50,0.2,Anticoagulants,BloodCare,2028-04-20,365,tablet,10,BN2804-MED256,2027-04-21,2.57
+MED257,Dabigatran 150mg Capsules,115,21.25,50,0.2,Anticoagulants,BloodCare,2028-05-20,365,tablet,10,BN2805-MED257,2027-05-21,2.76
+MED258,Edoxaban 30mg Tablets,105,18.90,50,0.2,Anticoagulants,BloodCare,2028-06-20,365,tablet,10,BN2806-MED258,2027-06-21,2.46
+MED259,Epoetin Alfa Injection 4000IU,20,285.00,50,0.2,Hematopoietic,BloodCare,2028-07-20,365,unit,1,BN2807-MED259,2027-07-21,370.5
+MED260,Darbepoetin Alfa Injection 25mcg,15,325.50,50,0.2,Hematopoietic,BloodCare,2028-08-20,365,unit,1,BN2808-MED260,2027-08-21,423.15
+MED261,Filgrastim Injection 300mcg,18,425.75,50,0.2,Hematopoietic,BloodCare,2028-09-20,365,unit,1,BN2809-MED261,2027-09-21,553.48
+MED262,Sargramostim Injection 250mcg,12,485.25,50,0.2,Hematopoietic,BloodCare,2028-10-20,365,unit,1,BN2810-MED262,2027-10-21,630.83
+MED263,Factor VIII 500IU Injection,8,1250.00,50,0.2,Hemophilia,BloodCare,2028-11-20,365,unit,1,BN2811-MED263,2027-11-21,1625.0
+MED264,Factor IX 500IU Injection,6,1450.50,50,0.2,Hemophilia,BloodCare,2028-12-20,365,unit,1,BN2812-MED264,2027-12-21,1885.65
+MED265,Desmopressin 0.1mg Tablets,95,12.75,50,0.2,Hemophilia,BloodCare,2029-01-20,365,tablet,10,BN2901-MED265,2028-01-21,1.66
+MED266,Tranexamic Acid 500mg Tablets,140,8.25,50,0.2,Hemophilia,BloodCare,2029-02-20,365,tablet,10,BN2902-MED266,2028-02-21,1.07
+MED267,Ferric Gluconate Injection 62.5mg,45,75.50,50,0.2,Anemia,BloodCare,2027-03-20,365,unit,1,BN2703-MED267,2026-03-20,98.15
+MED268,Sodium Ferric Gluconate 100mg,50,85.25,50,0.2,Anemia,BloodCare,2027-04-20,365,unit,1,BN2704-MED268,2026-04-20,110.83
+MED269,Ferrous Sulfate 325mg Tablets,200,2.75,50,0.2,Anemia,BloodCare,2027-05-20,365,tablet,10,BN2705-MED269,2026-05-20,0.36
+MED270,Ferrous Gluconate 324mg Tablets,175,3.25,50,0.2,Anemia,BloodCare,2027-06-20,365,tablet,10,BN2706-MED270,2026-06-20,0.42
+MED271,Hydroxocobalamin 1mg Injection,65,45.75,50,0.2,Vitamins,NutraHealth,2027-07-20,365,unit,1,BN2707-MED271,2026-07-20,59.48
+MED272,Cyanocobalamin 1mg Tablets,155,8.50,50,0.2,Vitamins,NutraHealth,2027-08-20,365,tablet,10,BN2708-MED272,2026-08-20,1.1
+MED273,Folic Acid 1mg Tablets,185,4.25,50,0.2,Vitamins,NutraHealth,2027-09-20,365,tablet,10,BN2709-MED273,2026-09-20,0.55
+MED274,Pyridoxine 50mg Tablets,165,3.75,50,0.2,Vitamins,NutraHealth,2027-10-20,365,tablet,10,BN2710-MED274,2026-10-20,0.49
+MED275,Ascorbic Acid 500mg Tablets,240,5.90,50,0.2,Vitamins,NutraHealth,2027-11-20,365,tablet,10,BN2711-MED275,2026-11-20,0.77
+MED276,Thiamine 100mg Tablets,135,4.50,50,0.2,Vitamins,NutraHealth,2027-12-20,365,tablet,10,BN2712-MED276,2026-12-20,0.59
+MED277,Riboflavin 50mg Tablets,150,5.25,50,0.2,Vitamins,NutraHealth,2028-01-20,365,tablet,10,BN2801-MED277,2027-01-20,0.68
+MED278,Niacin 100mg Tablets,160,3.90,50,0.2,Vitamins,NutraHealth,2028-02-20,365,tablet,10,BN2802-MED278,2027-02-20,0.51
+MED279,Calcium Pantothenate 500mg,145,7.75,50,0.2,Vitamins,NutraHealth,2028-03-20,365,unit,1,BN2803-MED279,2027-03-21,10.08
+MED280,Vitamin D3 1000IU Tablets,195,6.25,50,0.2,Vitamins,NutraHealth,2028-04-20,365,tablet,10,BN2804-MED280,2027-04-21,0.81
+MED281,Vitamin K1 10mg Tablets,120,9.50,50,0.2,Vitamins,NutraHealth,2028-05-20,365,tablet,10,BN2805-MED281,2027-05-21,1.23
+MED282,Vitamin E 400IU Capsules,170,8.75,50,0.2,Vitamins,NutraHealth,2028-06-20,365,tablet,10,BN2806-MED282,2027-06-21,1.14
+MED283,Vitamin A 10000IU Capsules,140,7.25,50,0.2,Vitamins,NutraHealth,2028-07-20,365,tablet,10,BN2807-MED283,2027-07-21,0.94
+MED284,Potassium Chloride 10mEq Tablets,180,4.90,50,0.2,Electrolytes,HydroBoost,2028-08-20,365,tablet,10,BN2808-MED284,2027-08-21,0.64
+MED285,Sodium Chloride 1g Tablets,165,2.75,50,0.2,Electrolytes,HydroBoost,2028-09-20,365,tablet,10,BN2809-MED285,2027-09-21,0.36
+MED286,Magnesium Sulfate Injection 2g,55,25.50,50,0.2,Electrolytes,HydroBoost,2028-10-20,365,unit,1,BN2810-MED286,2027-10-21,33.15
+MED287,Calcium Gluconate Injection 1g,70,18.75,50,0.2,Electrolytes,HydroBoost,2028-11-20,365,unit,1,BN2811-MED287,2027-11-21,24.38
+MED288,Phosphorus 250mg Tablets,125,11.25,50,0.2,Electrolytes,HydroBoost,2028-12-20,365,tablet,10,BN2812-MED288,2027-12-21,1.46
+MED289,Zinc 50mg Tablets,190,5.50,50,0.2,Minerals,NutraHealth,2029-01-20,365,tablet,10,BN2901-MED289,2028-01-21,0.72
+MED290,Copper 2mg Tablets,135,6.75,50,0.2,Minerals,NutraHealth,2029-02-20,365,tablet,10,BN2902-MED290,2028-02-21,0.88
+MED291,Manganese 5mg Tablets,150,4.25,50,0.2,Minerals,NutraHealth,2027-03-20,365,tablet,10,BN2703-MED291,2026-03-20,0.55
+MED292,Selenium 200mcg Tablets,165,7.90,50,0.2,Minerals,NutraHealth,2027-04-20,365,tablet,10,BN2704-MED292,2026-04-20,1.03
+MED293,Chromium 200mcg Tablets,140,8.25,50,0.2,Minerals,NutraHealth,2027-05-20,365,tablet,10,BN2705-MED293,2026-05-20,1.07
+MED294,Molybdenum 500mcg Tablets,125,9.75,50,0.2,Minerals,NutraHealth,2027-06-20,365,tablet,10,BN2706-MED294,2026-06-20,1.27
+MED295,Vanadium 100mcg Tablets,115,11.50,50,0.2,Minerals,NutraHealth,2027-07-20,365,tablet,10,BN2707-MED295,2026-07-20,1.5
+MED296,Boron 3mg Tablets,155,5.25,50,0.2,Minerals,NutraHealth,2027-08-20,365,tablet,10,BN2708-MED296,2026-08-20,0.68
+MED297,Silicon 100mg Tablets,170,6.90,50,0.2,Minerals,NutraHealth,2027-09-20,365,tablet,10,BN2709-MED297,2026-09-20,0.9
+MED298,Coenzyme Q10 200mg Capsules,95,28.75,50,0.2,Antioxidants,HeartCare,2027-10-20,365,tablet,10,BN2710-MED298,2026-10-20,3.74
+MED299,Alpha Lipoic Acid 300mg Capsules,110,19.50,50,0.2,Antioxidants,ImmunePlus,2027-11-20,365,tablet,10,BN2711-MED299,2026-11-20,2.54
+MED300,N-Acetyl Cysteine 600mg Tablets,125,15.25,50,0.2,Antioxidants,LiverCare,2027-12-20,365,tablet,10,BN2712-MED300,2026-12-20,1.98
+MED301,Glutathione 500mg Capsules,85,32.50,50,0.2,Antioxidants,LiverCare,2028-01-20,365,tablet,10,BN2801-MED301,2027-01-20,4.22
+MED302,Resveratrol 100mg Capsules,100,24.75,50,0.2,Antioxidants,HeartCare,2028-02-20,365,tablet,10,BN2802-MED302,2027-02-20,3.22
+MED303,Curcumin 500mg Capsules,180,12.90,50,0.2,Anti-Inflammatory,JointFlex,2028-03-20,365,tablet,10,BN2803-MED303,2027-03-21,1.68
+MED304,Bromelain 500mg Capsules,145,16.75,50,0.2,Anti-Inflammatory,JointFlex,2028-04-20,365,tablet,10,BN2804-MED304,2027-04-21,2.18
+MED305,Quercetin 500mg Capsules,135,14.25,50,0.2,Anti-Inflammatory,ImmunePlus,2028-05-20,365,tablet,10,BN2805-MED305,2027-05-21,1.85
+MED306,Green Tea Extract 400mg Capsules,160,11.50,50,0.2,Antioxidants,TeaLife,2028-06-20,365,tablet,10,BN2806-MED306,2027-06-21,1.5
+MED307,Milk Thistle Extract 300mg,175,13.75,50,0.2,Liver Support,LiverCare,2028-07-20,365,unit,1,BN2807-MED307,2027-07-21,17.88
+MED308,Dandelion Root 500mg Capsules,155,9.25,50,0.2,Liver Support,LiverCare,2028-08-20,365,tablet,10,BN2808-MED308,2027-08-21,1.2
+MED309,Artichoke Extract 300mg Capsules,140,15.90,50,0.2,Liver Support,LiverCare,2028-09-20,365,tablet,10,BN2809-MED309,2027-09-21,2.07
+MED310,Beta Glucan 500mg Capsules,125,18.50,50,0.2,Immune Support,ImmunePlus,2028-10-20,365,tablet,10,BN2810-MED310,2027-10-21,2.41
+MED311,Echinacea Purpurea 400mg,165,12.25,50,0.2,Immune Support,ImmunePlus,2028-11-20,365,unit,1,BN2811-MED311,2027-11-21,15.93
+MED312,Astragalus Root 500mg Capsules,150,14.75,50,0.2,Immune Support,ImmunePlus,2028-12-20,365,tablet,10,BN2812-MED312,2027-12-21,1.92
+MED313,Reishi Mushroom 500mg Capsules,135,19.25,50,0.2,Immune Support,ImmunePlus,2029-01-20,365,tablet,10,BN2901-MED313,2028-01-21,2.5
+MED314,Shiitake Mushroom 500mg Capsules,145,16.90,50,0.2,Immune Support,ImmunePlus,2029-02-20,365,tablet,10,BN2902-MED314,2028-02-21,2.2
+MED315,Maitake Mushroom 500mg Capsules,130,21.50,50,0.2,Immune Support,ImmunePlus,2027-03-20,365,tablet,10,BN2703-MED315,2026-03-20,2.79
+MED316,Olive Leaf Extract 500mg,170,13.25,50,0.2,Antimicrobial,ImmunePlus,2027-04-20,365,unit,1,BN2704-MED316,2026-04-20,17.23
+MED317,Oregano Oil 500mg Capsules,155,15.75,50,0.2,Antimicrobial,ImmunePlus,2027-05-20,365,liquid,1,BN2705-MED317,2026-05-20,20.48
+MED318,Garlic Extract 1000mg Tablets,185,9.90,50,0.2,Cardiovascular,HerbLife,2027-06-20,365,tablet,10,BN2706-MED318,2026-06-20,1.29
+MED319,Hawthorn Berry 500mg Capsules,160,12.50,50,0.2,Cardiovascular,HeartCare,2027-07-20,365,tablet,10,BN2707-MED319,2026-07-20,1.62
+MED320,Cayenne Pepper 500mg Capsules,175,8.75,50,0.2,Cardiovascular,HerbLife,2027-08-20,365,tablet,10,BN2708-MED320,2026-08-20,1.14
+MED321,Coleus Forskohlii 250mg Capsules,120,17.25,50,0.2,Cardiovascular,HeartCare,2027-09-20,365,tablet,10,BN2709-MED321,2026-09-20,2.24
+MED322,Red Yeast Rice 600mg Capsules,105,14.90,50,0.2,Cardiovascular,HeartCare,2027-10-20,365,tablet,10,BN2710-MED322,2026-10-20,1.94
+MED323,Psyllium Husk 500mg Capsules,195,7.50,50,0.2,Fiber,DigestWell,2027-11-20,365,tablet,10,BN2711-MED323,2026-11-20,0.97
+MED324,Inulin 500mg Capsules,180,9.25,50,0.2,Prebiotics,GutHealth,2027-12-20,365,tablet,10,BN2712-MED324,2026-12-20,1.2
+MED325,Aloe Vera 500mg Capsules,165,8.90,50,0.2,Digestive,DigestWell,2028-01-20,365,tablet,10,BN2801-MED325,2027-01-20,1.16
+MED326,Peppermint Oil 500mg Capsules,150,11.75,50,0.2,Digestive,DigestWell,2028-02-20,365,liquid,1,BN2802-MED326,2027-02-20,15.28
+MED327,Ginger Root 500mg Capsules,175,7.25,50,0.2,Digestive,DigestWell,2028-03-20,365,tablet,10,BN2803-MED327,2027-03-21,0.94
+MED328,Slippery Elm 400mg Capsules,140,13.50,50,0.2,Digestive,DigestWell,2028-04-20,365,tablet,10,BN2804-MED328,2027-04-21,1.76
+MED329,Chamomile 500mg Capsules,155,9.75,50,0.2,Sleep Aid,SleepWell,2028-05-20,365,tablet,10,BN2805-MED329,2027-05-21,1.27
+MED330,Valerian Root 500mg Capsules,145,12.25,50,0.2,Sleep Aid,SleepWell,2028-06-20,365,tablet,10,BN2806-MED330,2027-06-21,1.59
+MED331,Kava Kava 250mg Capsules,95,16.75,50,0.2,Sleep Aid,SleepWell,2028-07-20,365,tablet,10,BN2807-MED331,2027-07-21,2.18
+MED332,Hops 500mg Capsules,130,10.90,50,0.2,Sleep Aid,SleepWell,2028-08-20,365,tablet,10,BN2808-MED332,2027-08-21,1.42
+MED333,Passion Flower 500mg Capsules,125,11.50,50,0.2,Sleep Aid,SleepWell,2028-09-20,365,tablet,10,BN2809-MED333,2027-09-21,1.5
+MED334,Lemon Balm 500mg Capsules,140,9.25,50,0.2,Sleep Aid,SleepWell,2028-10-20,365,tablet,10,BN2810-MED334,2027-10-21,1.2
+MED335,Siberian Ginseng 500mg Capsules,115,15.90,50,0.2,Adaptogens,EnergyBoost,2028-11-20,365,tablet,10,BN2811-MED335,2027-11-21,2.07
+MED336,Ashwagandha 500mg Capsules,165,12.75,50,0.2,Adaptogens,EnergyBoost,2028-12-20,365,tablet,10,BN2812-MED336,2027-12-21,1.66
+MED337,Rhodiola Rosea 500mg Capsules,135,18.25,50,0.2,Adaptogens,EnergyBoost,2029-01-20,365,tablet,10,BN2901-MED337,2028-01-21,2.37
+MED338,Holy Basil 500mg Capsules,150,10.50,50,0.2,Adaptogens,EnergyBoost,2029-02-20,365,tablet,10,BN2902-MED338,2028-02-21,1.36
+MED339,Schisandra 500mg Capsules,125,14.75,50,0.2,Adaptogens,EnergyBoost,2027-03-20,365,tablet,10,BN2703-MED339,2026-03-20,1.92
+MED340,Cordyceps 500mg Capsules,110,22.50,50,0.2,Adaptogens,EnergyBoost,2027-04-20,365,tablet,10,BN2704-MED340,2026-04-20,2.92
+MED341,Maca Root 500mg Capsules,175,13.90,50,0.2,Hormone Support,WomensWell,2027-05-20,365,tablet,10,BN2705-MED341,2026-05-20,1.81
+MED342,Black Cohosh 500mg Capsules,140,15.25,50,0.2,Womens Health,WomensWell,2027-06-20,365,tablet,10,BN2706-MED342,2026-06-20,1.98
+MED343,Evening Primrose 500mg Capsules,155,12.50,50,0.2,Womens Health,WomensWell,2027-07-20,365,tablet,10,BN2707-MED343,2026-07-20,1.62
+MED344,Red Clover 500mg Capsules,135,11.75,50,0.2,Womens Health,WomensWell,2027-08-20,365,tablet,10,BN2708-MED344,2026-08-20,1.53
+MED345,Chasteberry 500mg Capsules,125,14.25,50,0.2,Womens Health,WomensWell,2027-09-20,365,tablet,10,BN2709-MED345,2026-09-20,1.85
+MED346,Saw Palmetto 500mg Capsules,145,16.90,50,0.2,Mens Health,MensCare,2027-10-20,365,tablet,10,BN2710-MED346,2026-10-20,2.2
+MED347,Pygeum Africanum 100mg Capsules,120,18.75,50,0.2,Mens Health,MensCare,2027-11-20,365,tablet,10,BN2711-MED347,2026-11-20,2.44
+MED348,Nettle Root 500mg Capsules,160,9.50,50,0.2,Mens Health,MensCare,2027-12-20,365,tablet,10,BN2712-MED348,2026-12-20,1.23
+MED349,Pumpkin Seed 500mg Capsules,170,8.25,50,0.2,Mens Health,MensCare,2028-01-20,365,tablet,10,BN2801-MED349,2027-01-20,1.07
+MED350,Lycopene 10mg Capsules,155,12.90,50,0.2,Antioxidants,BeautyBoost,2028-02-20,365,tablet,10,BN2802-MED350,2027-02-20,1.68
+MED351,Lutein 20mg Capsules,165,14.75,50,0.2,Eye Health,VisionCare,2028-03-20,365,tablet,10,BN2803-MED351,2027-03-21,1.92
+MED352,Zeaxanthin 4mg Capsules,140,16.25,50,0.2,Eye Health,VisionCare,2028-04-20,365,tablet,10,BN2804-MED352,2027-04-21,2.11
+MED353,Bilberry 500mg Capsules,150,11.50,50,0.2,Eye Health,VisionCare,2028-05-20,365,tablet,10,BN2805-MED353,2027-05-21,1.5
+MED354,Collagen Type 1 & 3 1000mg,185,19.75,50,0.2,Hair & Skin,BeautyBoost,2028-06-20,365,unit,1,BN2806-MED354,2027-06-21,25.68
+MED355,Hyaluronic Acid 500mg Capsules,160,17.25,50,0.2,Hair & Skin,BeautyBoost,2028-07-20,365,tablet,10,BN2807-MED355,2027-07-21,2.24
+MED356,Biotin 10000mcg Tablets,175,9.90,50,0.2,Hair & Skin,BeautyBoost,2028-08-20,365,tablet,10,BN2808-MED356,2027-08-21,1.29
+MED357,Silica 500mg Capsules,155,10.75,50,0.2,Hair & Skin,BeautyBoost,2028-09-20,365,tablet,10,BN2809-MED357,2027-09-21,1.4
+MED358,DMAE 250mg Capsules,130,13.25,50,0.2,Hair & Skin,BeautyBoost,2028-10-20,365,tablet,10,BN2810-MED358,2027-10-21,1.72
+MED359,Alpha Hydroxy Acid 500mg,145,11.90,50,0.2,Hair & Skin,BeautyBoost,2028-11-20,365,unit,1,BN2811-MED359,2027-11-21,15.47
+MED360,Wheat Germ Oil 500mg Capsules,165,8.75,50,0.2,Hair & Skin,BeautyBoost,2028-12-20,365,liquid,1,BN2812-MED360,2027-12-21,11.38
+MED361,Whey Protein Isolate 25g,190,16.50,50,0.2,Sports Nutrition,FitnessFuel,2029-01-20,365,unit,1,BN2901-MED361,2028-01-21,21.45
+MED362,Casein Protein 25g,175,15.25,50,0.2,Sports Nutrition,FitnessFuel,2029-02-20,365,unit,1,BN2902-MED362,2028-02-21,19.82
+MED363,Egg White Protein 25g,160,17.75,50,0.2,Sports Nutrition,FitnessFuel,2027-03-20,365,unit,1,BN2703-MED363,2026-03-20,23.07
+MED364,Soy Protein Isolate 25g,155,12.90,50,0.2,Sports Nutrition,FitnessFuel,2027-04-20,365,unit,1,BN2704-MED364,2026-04-20,16.77
+MED365,Hemp Protein 25g,145,14.50,50,0.2,Sports Nutrition,FitnessFuel,2027-05-20,365,unit,1,BN2705-MED365,2026-05-20,18.85
+MED366,Pea Protein 25g,170,13.75,50,0.2,Sports Nutrition,FitnessFuel,2027-06-20,365,unit,1,BN2706-MED366,2026-06-20,17.88
+MED367,Brown Rice Protein 25g,165,11.25,50,0.2,Sports Nutrition,FitnessFuel,2027-07-20,365,unit,1,BN2707-MED367,2026-07-20,14.62
+MED368,BCAA 2:1:1 5g Tablets,185,9.75,50,0.2,Sports Nutrition,FitnessFuel,2027-08-20,365,tablet,10,BN2708-MED368,2026-08-20,1.27
+MED369,Glutamine 5g Tablets,195,8.50,50,0.2,Sports Nutrition,FitnessFuel,2027-09-20,365,tablet,10,BN2709-MED369,2026-09-20,1.1
+MED370,Citrulline 6g Tablets,175,12.25,50,0.2,Sports Nutrition,FitnessFuel,2027-10-20,365,tablet,10,BN2710-MED370,2026-10-20,1.59
+MED371,Beta Alanine 3g Tablets,180,10.90,50,0.2,Sports Nutrition,FitnessFuel,2027-11-20,365,tablet,10,BN2711-MED371,2026-11-20,1.42
+MED372,Taurine 1g Tablets,200,7.25,50,0.2,Sports Nutrition,FitnessFuel,2027-12-20,365,tablet,10,BN2712-MED372,2026-12-20,0.94
+MED373,Caffeine 200mg Tablets,155,6.75,50,0.2,Sports Nutrition,FitnessFuel,2028-01-20,365,tablet,10,BN2801-MED373,2027-01-20,0.88
+MED374,Green Coffee Bean 500mg,165,9.25,50,0.2,Weight Management,FitLife,2028-02-20,365,unit,1,BN2802-MED374,2027-02-20,12.03
+MED375,Garcinia Cambogia 500mg,150,11.50,50,0.2,Weight Management,FitLife,2028-03-20,365,unit,1,BN2803-MED375,2027-03-21,14.95
+MED376,CLA 1000mg Capsules,140,13.75,50,0.2,Weight Management,FitLife,2028-04-20,365,tablet,10,BN2804-MED376,2027-04-21,1.79
+MED377,Raspberry Ketones 500mg,135,15.25,50,0.2,Weight Management,FitLife,2028-05-20,365,unit,1,BN2805-MED377,2027-05-21,19.82
+MED378,Green Tea Extract 500mg,170,8.90,50,0.2,Weight Management,FitLife,2028-06-20,365,unit,1,BN2806-MED378,2027-06-21,11.57
+MED379,Apple Cider Vinegar 500mg,185,7.50,50,0.2,Weight Management,FitLife,2028-07-20,365,unit,1,BN2807-MED379,2027-07-21,9.75
+MED380,Chitosan 500mg Capsules,145,12.75,50,0.2,Weight Management,FitLife,2028-08-20,365,tablet,10,BN2808-MED380,2027-08-21,1.66
+MED381,5-HTP 100mg Capsules,120,16.25,50,0.2,Weight Management,FitLife,2028-09-20,365,tablet,10,BN2809-MED381,2027-09-21,2.11
+MED382,Carnitine 500mg Capsules,155,14.50,50,0.2,Weight Management,FitLife,2028-10-20,365,tablet,10,BN2810-MED382,2027-10-21,1.89
+MED383,Orlistat 120mg Capsules,95,18.75,50,0.2,Weight Management,FitLife,2028-11-20,365,tablet,10,BN2811-MED383,2027-11-21,2.44
+MED384,Sibutramine 10mg Tablets,70,22.50,50,0.2,Weight Management,FitLife,2028-12-20,365,tablet,10,BN2812-MED384,2027-12-21,2.92
+MED385,Phentermine 30mg Tablets,60,19.25,50,0.2,Weight Management,FitLife,2029-01-20,365,tablet,10,BN2901-MED385,2028-01-21,2.5
+MED386,Diethylpropion 75mg Tablets,75,15.90,50,0.2,Weight Management,FitLife,2029-02-20,365,tablet,10,BN2902-MED386,2028-02-21,2.07
+MED387,Benzphetamine 25mg Tablets,55,17.75,50,0.2,Weight Management,FitLife,2027-03-20,365,tablet,10,BN2703-MED387,2026-03-20,2.31
+MED388,Phendimetrazine 35mg Tablets,65,16.50,50,0.2,Weight Management,FitLife,2027-04-20,365,tablet,10,BN2704-MED388,2026-04-20,2.15
+MED389,Methylcellulose 500mg Tablets,180,6.25,50,0.2,Fiber,DigestWell,2027-05-20,365,tablet,10,BN2705-MED389,2026-05-20,0.81
+MED390,Polycarbophil 500mg Tablets,165,7.75,50,0.2,Fiber,DigestWell,2027-06-20,365,tablet,10,BN2706-MED390,2026-06-20,1.01
+MED391,Docusate Sodium 100mg Capsules,190,4.90,50,0.2,Laxatives,DigestWell,2027-07-20,365,tablet,10,BN2707-MED391,2026-07-20,0.64
+MED392,Docusate Calcium 240mg Tablets,175,5.25,50,0.2,Laxatives,DigestWell,2027-08-20,365,tablet,10,BN2708-MED392,2026-08-20,0.68
+MED393,Bisacodyl 5mg Tablets,160,3.75,50,0.2,Laxatives,DigestWell,2027-09-20,365,tablet,10,BN2709-MED393,2026-09-20,0.49
+MED394,Senna 8.6mg Tablets,170,4.50,50,0.2,Laxatives,DigestWell,2027-10-20,365,tablet,10,BN2710-MED394,2026-10-20,0.59
+MED395,Cascara Sagrada 425mg Tablets,155,8.25,50,0.2,Laxatives,DigestWell,2027-11-20,365,tablet,10,BN2711-MED395,2026-11-20,1.07
+MED396,Castor Oil 500mg Capsules,140,6.90,50,0.2,Laxatives,DigestWell,2027-12-20,365,liquid,1,BN2712-MED396,2026-12-20,8.97
+MED397,Magnesium Hydroxide 400mg,185,3.25,50,0.2,Antacids,DigestWell,2028-01-20,365,unit,1,BN2801-MED397,2027-01-20,4.23
+MED398,Aluminum Hydroxide 500mg,170,4.75,50,0.2,Antacids,DigestWell,2028-02-20,365,unit,1,BN2802-MED398,2027-02-20,6.17
+MED399,Calcium Carbonate 1000mg,195,5.50,50,0.2,Antacids,DigestWell,2028-03-20,365,unit,1,BN2803-MED399,2027-03-21,7.15
+MED400,Sodium Bicarbonate 500mg,180,2.90,50,0.2,Antacids,DigestWell,2028-04-20,365,unit,1,BN2804-MED400,2027-04-21,3.77
+MED401,Charcoal Activated 250mg,200,4.25,50,0.2,Detox,LiverCare,2028-05-20,365,unit,1,BN2805-MED401,2027-05-21,5.53
+MED402,Bentonite Clay 500mg Capsules,175,7.50,50,0.2,Detox,LiverCare,2028-06-20,365,tablet,10,BN2806-MED402,2027-06-21,0.97
+MED403,Zeolite 500mg Capsules,160,9.75,50,0.2,Detox,LiverCare,2028-07-20,365,tablet,10,BN2807-MED403,2027-07-21,1.27
+MED404,Chlorella Vulgaris 500mg,185,11.25,50,0.2,Detox,GreenLife,2028-08-20,365,unit,1,BN2808-MED404,2027-08-21,14.62
+MED405,Spirulina Platensis 500mg,190,10.50,50,0.2,Detox,GreenLife,2028-09-20,365,unit,1,BN2809-MED405,2027-09-21,13.65
+MED406,Wheatgrass 500mg Tablets,170,8.75,50,0.2,Detox,GreenLife,2028-10-20,365,tablet,10,BN2810-MED406,2027-10-21,1.14
+MED407,Barley Grass 500mg Tablets,165,9.25,50,0.2,Detox,GreenLife,2028-11-20,365,tablet,10,BN2811-MED407,2027-11-21,1.2
+MED408,Alfalfa 500mg Tablets,180,7.90,50,0.2,Detox,GreenLife,2028-12-20,365,tablet,10,BN2812-MED408,2027-12-21,1.03
+MED409,Kelp 500mg Tablets,155,8.50,50,0.2,Thyroid,ThyroCare,2029-01-20,365,tablet,10,BN2901-MED409,2028-01-21,1.1
+MED410,Bladderwrack 500mg Capsules,145,9.75,50,0.2,Thyroid,ThyroCare,2029-02-20,365,tablet,10,BN2902-MED410,2028-02-21,1.27
+MED411,Irish Moss 500mg Capsules,150,10.25,50,0.2,Thyroid,ThyroCare,2027-03-20,365,tablet,10,BN2703-MED411,2026-03-20,1.33
+MED412,Bugleweed 500mg Capsules,135,11.50,50,0.2,Thyroid,ThyroCare,2027-04-20,365,tablet,10,BN2704-MED412,2026-04-20,1.5
+MED413,Lemon Balm 500mg Capsules,160,9.90,50,0.2,Thyroid,ThyroCare,2027-05-20,365,tablet,10,BN2705-MED413,2026-05-20,1.29
+MED414,Oat Straw 500mg Capsules,155,8.25,50,0.2,Nervous System,MindCare,2027-06-20,365,tablet,10,BN2706-MED414,2026-06-20,1.07
+MED415,Skullcap 500mg Capsules,140,12.75,50,0.2,Nervous System,MindCare,2027-07-20,365,tablet,10,BN2707-MED415,2026-07-20,1.66
+MED416,St Johns Wort 300mg Capsules,165,11.25,50,0.2,Nervous System,MindCare,2027-08-20,365,tablet,10,BN2708-MED416,2026-08-20,1.46
+MED417,Kava Root 250mg Capsules,130,15.50,50,0.2,Nervous System,MindCare,2027-09-20,365,tablet,10,BN2709-MED417,2026-09-20,2.02
+MED418,California Poppy 500mg Capsules,125,13.75,50,0.2,Nervous System,MindCare,2027-10-20,365,tablet,10,BN2710-MED418,2026-10-20,1.79
+MED419,Hyssop 500mg Capsules,115,14.25,50,0.2,Nervous System,MindCare,2027-11-20,365,tablet,10,BN2711-MED419,2026-11-20,1.85
+MED420,Damiana 500mg Capsules,135,12.50,50,0.2,Aphrodisiac,NaturalLife,2027-12-20,365,tablet,10,BN2712-MED420,2026-12-20,1.62
+MED421,Muira Puama 500mg Capsules,120,16.75,50,0.2,Aphrodisiac,NaturalLife,2028-01-20,365,tablet,10,BN2801-MED421,2027-01-20,2.18
+MED422,Catuaba 500mg Capsules,110,15.90,50,0.2,Aphrodisiac,NaturalLife,2028-02-20,365,tablet,10,BN2802-MED422,2027-02-20,2.07
+MED423,Yohimbe 500mg Capsules,95,18.25,50,0.2,Aphrodisiac,NaturalLife,2028-03-20,365,tablet,10,BN2803-MED423,2027-03-21,2.37
+MED424,Maca Powder 500mg Capsules,170,13.50,50,0.2,Aphrodisiac,NaturalLife,2028-04-20,365,tablet,10,BN2804-MED424,2027-04-21,1.76
+MED425,Tribulus Terrestris 500mg,155,12.25,50,0.2,Aphrodisiac,NaturalLife,2028-05-20,365,unit,1,BN2805-MED425,2027-05-21,15.93
+MED426,Horney Goat Weed 500mg,140,14.75,50,0.2,Aphrodisiac,NaturalLife,2028-06-20,365,unit,1,BN2806-MED426,2027-06-21,19.18
+MED427,Ginseng Korean 500mg Capsules,165,17.50,50,0.2,Energy,EnergyBoost,2028-07-20,365,tablet,10,BN2807-MED427,2027-07-21,2.27
+MED428,Ginseng American 500mg Capsules,150,16.25,50,0.2,Energy,EnergyBoost,2028-08-20,365,tablet,10,BN2808-MED428,2027-08-21,2.11
+MED429,Ginseng Siberian 500mg Capsules,145,15.75,50,0.2,Energy,EnergyBoost,2028-09-20,365,tablet,10,BN2809-MED429,2027-09-21,2.05
+MED430,Cordyceps Sinensis 500mg,125,21.75,50,0.2,Energy,EnergyBoost,2028-10-20,365,unit,1,BN2810-MED430,2027-10-21,28.28
+MED431,Reishi Mushroom 500mg Capsules,140,19.25,50,0.2,Energy,EnergyBoost,2028-11-20,365,tablet,10,BN2811-MED431,2027-11-21,2.5
+MED432,Lion's Mane 500mg Capsules,155,18.50,50,0.2,Cognitive,CognitiveBoost,2028-12-20,365,tablet,10,BN2812-MED432,2027-12-21,2.41
+MED433,Gotu Kola 500mg Capsules,160,11.90,50,0.2,Cognitive,CognitiveBoost,2029-01-20,365,tablet,10,BN2901-MED433,2028-01-21,1.55
+MED434,Bacopa Monnieri 500mg Capsules,145,14.25,50,0.2,Cognitive,CognitiveBoost,2029-02-20,365,tablet,10,BN2902-MED434,2028-02-21,1.85
+MED435,Ginkgo Biloba 240mg Capsules,170,13.75,50,0.2,Cognitive,CognitiveBoost,2027-03-20,365,tablet,10,BN2703-MED435,2026-03-20,1.79
+MED436,Vinpocetine 10mg Tablets,135,16.50,50,0.2,Cognitive,CognitiveBoost,2027-04-20,365,tablet,10,BN2704-MED436,2026-04-20,2.15
+MED437,Huperzine A 200mcg Tablets,120,19.75,50,0.2,Cognitive,CognitiveBoost,2027-05-20,365,tablet,10,BN2705-MED437,2026-05-20,2.57
+MED438,Phosphatidylserine 100mg Capsules,115,22.25,50,0.2,Cognitive,CognitiveBoost,2027-06-20,365,tablet,10,BN2706-MED438,2026-06-20,2.89
+MED439,Acetyl L-Carnitine 500mg Capsules,140,15.90,50,0.2,Cognitive,CognitiveBoost,2027-07-20,365,tablet,10,BN2707-MED439,2026-07-20,2.07
+MED440,Alpha GPC 300mg Capsules,125,18.75,50,0.2,Cognitive,CognitiveBoost,2027-08-20,365,tablet,10,BN2708-MED440,2026-08-20,2.44
+MED441,DHA 500mg Capsules,175,12.50,50,0.2,Cognitive,CognitiveBoost,2027-09-20,365,tablet,10,BN2709-MED441,2026-09-20,1.62
+MED442,EPA 500mg Capsules,170,13.25,50,0.2,Cognitive,CognitiveBoost,2027-10-20,365,tablet,10,BN2710-MED442,2026-10-20,1.72
+MED443,Inositol 500mg Tablets,185,9.75,50,0.2,Mood Support,MindCare,2027-11-20,365,tablet,10,BN2711-MED443,2026-11-20,1.27
+MED444,Choline 500mg Tablets,165,10.50,50,0.2,Cognitive,CognitiveBoost,2027-12-20,365,tablet,10,BN2712-MED444,2026-12-20,1.36
+MED445,DMAE 500mg Capsules,150,12.75,50,0.2,Cognitive,CognitiveBoost,2028-01-20,365,tablet,10,BN2801-MED445,2027-01-20,1.66
+MED446,Centella Asiatica 500mg,155,11.25,50,0.2,Cognitive,CognitiveBoost,2028-02-20,365,unit,1,BN2802-MED446,2027-02-20,14.62
+MED447,Rhodiola Rosea 300mg Capsules,160,17.50,50,0.2,Stress Relief,EnergyBoost,2028-03-20,365,tablet,10,BN2803-MED447,2027-03-21,2.27
+MED448,Ashwagandha 300mg Capsules,175,14.25,50,0.2,Stress Relief,EnergyBoost,2028-04-20,365,tablet,10,BN2804-MED448,2027-04-21,1.85
+MED449,Holy Basil 300mg Capsules,170,12.90,50,0.2,Stress Relief,EnergyBoost,2028-05-20,365,tablet,10,BN2805-MED449,2027-05-21,1.68
+MED450,Schisandra Chinensis 500mg,145,15.75,50,0.2,Stress Relief,EnergyBoost,2028-06-20,365,unit,1,BN2806-MED450,2027-06-21,20.48
+MED451,Panax Ginseng 200mg Capsules,155,19.25,50,0.2,Energy,EnergyBoost,2028-07-20,365,tablet,10,BN2807-MED451,2027-07-21,2.5
+MED452,Eleuthero Root 500mg Capsules,160,13.50,50,0.2,Energy,EnergyBoost,2028-08-20,365,tablet,10,BN2808-MED452,2027-08-21,1.76
+MED453,Licorice Root 500mg Capsules,150,10.75,50,0.2,Adrenal Support,EnergyBoost,2028-09-20,365,tablet,10,BN2809-MED453,2027-09-21,1.4
+MED454,Suma Root 500mg Capsules,135,14.90,50,0.2,Energy,EnergyBoost,2028-10-20,365,tablet,10,BN2810-MED454,2027-10-21,1.94
+MED455,Jiaogulan 500mg Capsules,125,16.25,50,0.2,Energy,EnergyBoost,2028-11-20,365,tablet,10,BN2811-MED455,2027-11-21,2.11
+MED456,Arnica Montana 30C Pellets,180,8.75,50,0.2,Homeopathic,HomeoCare,2028-12-20,365,unit,1,BN2812-MED456,2027-12-21,11.38
+MED457,Belladonna 30C Pellets,165,9.25,50,0.2,Homeopathic,HomeoCare,2029-01-20,365,unit,1,BN2901-MED457,2028-01-21,12.03
+MED458,Calcarea Carbonica 30C Pellets,155,8.90,50,0.2,Homeopathic,HomeoCare,2029-02-20,365,unit,1,BN2902-MED458,2028-02-21,11.57
+MED459,Nux Vomica 30C Pellets,170,9.50,50,0.2,Homeopathic,HomeoCare,2027-03-20,365,unit,1,BN2703-MED459,2026-03-20,12.35
+MED460,Pulsatilla 30C Pellets,175,8.25,50,0.2,Homeopathic,HomeoCare,2027-04-20,365,unit,1,BN2704-MED460,2026-04-20,10.72
+MED461,Sulphur 30C Pellets,160,9.75,50,0.2,Homeopathic,HomeoCare,2027-05-20,365,unit,1,BN2705-MED461,2026-05-20,12.68
+MED462,Lycopodium 30C Pellets,150,10.25,50,0.2,Homeopathic,HomeoCare,2027-06-20,365,unit,1,BN2706-MED462,2026-06-20,13.33
+MED463,Sepia 30C Pellets,145,10.75,50,0.2,Homeopathic,HomeoCare,2027-07-20,365,unit,1,BN2707-MED463,2026-07-20,13.97
+MED464,Thuja Occidentalis 30C Pellets,155,9.90,50,0.2,Homeopathic,HomeoCare,2027-08-20,365,unit,1,BN2708-MED464,2026-08-20,12.87
+MED465,Arsenicum Album 30C Pellets,165,9.25,50,0.2,Homeopathic,HomeoCare,2027-09-20,365,unit,1,BN2709-MED465,2026-09-20,12.03
+MED466,Bryonia Alba 30C Pellets,160,8.75,50,0.2,Homeopathic,HomeoCare,2027-10-20,365,unit,1,BN2710-MED466,2026-10-20,11.38
+MED467,Cantharis 30C Pellets,140,10.50,50,0.2,Homeopathic,HomeoCare,2027-11-20,365,unit,1,BN2711-MED467,2026-11-20,13.65
+MED468,Chamomilla 30C Pellets,170,8.90,50,0.2,Homeopathic,HomeoCare,2027-12-20,365,unit,1,BN2712-MED468,2026-12-20,11.57
+MED469,Coffea Cruda 30C Pellets,155,9.50,50,0.2,Homeopathic,HomeoCare,2028-01-20,365,unit,1,BN2801-MED469,2027-01-20,12.35
+MED470,Ignatia Amara 30C Pellets,150,10.25,50,0.2,Homeopathic,HomeoCare,2028-02-20,365,unit,1,BN2802-MED470,2027-02-20,13.33
+MED471,Hypericum Perforatum 30C Pellets,145,10.90,50,0.2,Homeopathic,HomeoCare,2028-03-20,365,unit,1,BN2803-MED471,2027-03-21,14.17
+MED472,Kali Bichromicum 30C Pellets,135,11.25,50,0.2,Homeopathic,HomeoCare,2028-04-20,365,unit,1,BN2804-MED472,2027-04-21,14.62
+MED473,Mercurius Vivus 30C Pellets,140,10.75,50,0.2,Homeopathic,HomeoCare,2028-05-20,365,unit,1,BN2805-MED473,2027-05-21,13.97
+MED474,Natrum Muriaticum 30C Pellets,165,9.25,50,0.2,Homeopathic,HomeoCare,2028-06-20,365,unit,1,BN2806-MED474,2027-06-21,12.03
+MED475,Phosphorus 30C Pellets,160,9.75,50,0.2,Homeopathic,HomeoCare,2028-07-20,365,unit,1,BN2807-MED475,2027-07-21,12.68
+MED476,Rhus Toxicodendron 30C Pellets,175,8.50,50,0.2,Homeopathic,HomeoCare,2028-08-20,365,unit,1,BN2808-MED476,2027-08-21,11.05
+MED477,Silicea 30C Pellets,170,9.90,50,0.2,Homeopathic,HomeoCare,2028-09-20,365,unit,1,BN2809-MED477,2027-09-21,12.87
+MED478,Staphysagria 30C Pellets,155,10.50,50,0.2,Homeopathic,HomeoCare,2028-10-20,365,unit,1,BN2810-MED478,2027-10-21,13.65
+MED479,Symphytum Officinale 30C Pellets,150,11.25,50,0.2,Homeopathic,HomeoCare,2028-11-20,365,unit,1,BN2811-MED479,2027-11-21,14.62
+MED480,Tuberculinum 30C Pellets,145,11.75,50,0.2,Homeopathic,HomeoCare,2028-12-20,365,unit,1,BN2812-MED480,2027-12-21,15.28
+MED481,Allium Cepa 30C Pellets,180,8.25,50,0.2,Homeopathic,HomeoCare,2029-01-20,365,unit,1,BN2901-MED481,2028-01-21,10.72
+MED482,Apis Mellifica 30C Pellets,175,8.75,50,0.2,Homeopathic,HomeoCare,2029-02-20,365,unit,1,BN2902-MED482,2028-02-21,11.38
+MED483,Argentum Nitricum 30C Pellets,170,9.25,50,0.2,Homeopathic,HomeoCare,2027-03-20,365,unit,1,BN2703-MED483,2026-03-20,12.03
+MED484,Arnica Montana 200C Pellets,165,12.50,50,0.2,Homeopathic,HomeoCare,2027-04-20,365,unit,1,BN2704-MED484,2026-04-20,16.25
+MED485,Belladonna 200C Pellets,160,11.75,50,0.2,Homeopathic,HomeoCare,2027-05-20,365,unit,1,BN2705-MED485,2026-05-20,15.28
+MED486,Calcarea Carbonica 200C Pellets,155,11.25,50,0.2,Homeopathic,HomeoCare,2027-06-20,365,unit,1,BN2706-MED486,2026-06-20,14.62
+MED487,Nux Vomica 200C Pellets,170,10.50,50,0.2,Homeopathic,HomeoCare,2027-07-20,365,unit,1,BN2707-MED487,2026-07-20,13.65
+MED488,Pulsatilla 200C Pellets,175,9.75,50,0.2,Homeopathic,HomeoCare,2027-08-20,365,unit,1,BN2708-MED488,2026-08-20,12.68
+MED489,Sulphur 200C Pellets,165,10.25,50,0.2,Homeopathic,HomeoCare,2027-09-20,365,unit,1,BN2709-MED489,2026-09-20,13.33
+MED490,Lycopodium 200C Pellets,160,10.90,50,0.2,Homeopathic,HomeoCare,2027-10-20,365,unit,1,BN2710-MED490,2026-10-20,14.17
+MED491,Sepia 200C Pellets,155,11.50,50,0.2,Homeopathic,HomeoCare,2027-11-20,365,unit,1,BN2711-MED491,2026-11-20,14.95
+MED492,Thuja Occidentalis 200C Pellets,170,10.75,50,0.2,Homeopathic,HomeoCare,2027-12-20,365,unit,1,BN2712-MED492,2026-12-20,13.97
+MED493,Arsenicum Album 200C Pellets,175,10.25,50,0.2,Homeopathic,HomeoCare,2028-01-20,365,unit,1,BN2801-MED493,2027-01-20,13.33
+MED494,Bryonia Alba 200C Pellets,170,9.75,50,0.2,Homeopathic,HomeoCare,2028-02-20,365,unit,1,BN2802-MED494,2027-02-20,12.68
+MED495,Cantharis 200C Pellets,160,12.25,50,0.2,Homeopathic,HomeoCare,2028-03-20,365,unit,1,BN2803-MED495,2027-03-21,15.93
+MED496,Chamomilla 200C Pellets,180,9.50,50,0.2,Homeopathic,HomeoCare,2028-04-20,365,unit,1,BN2804-MED496,2027-04-21,12.35
+MED497,Coffea Cruda 200C Pellets,175,10.75,50,0.2,Homeopathic,HomeoCare,2028-05-20,365,unit,1,BN2805-MED497,2027-05-21,13.97
+MED498,Ignatia Amara 200C Pellets,170,11.25,50,0.2,Homeopathic,HomeoCare,2028-06-20,365,unit,1,BN2806-MED498,2027-06-21,14.62
+MED499,Hypericum Perforatum 200C Pellets,165,12.50,50,0.2,Homeopathic,HomeoCare,2028-07-20,365,unit,1,BN2807-MED499,2027-07-21,16.25
+MED500,Kali Bichromicum 200C Pellets,160,11.90,50,0.2,Homeopathic,HomeoCare,2028-08-20,365,unit,1,BN2808-MED500,2027-08-21,15.47

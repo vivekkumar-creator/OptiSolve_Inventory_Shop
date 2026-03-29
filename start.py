@@ -1,8 +1,3 @@
-"""
-Startup script for OptiSolve
-Installs dependencies and starts the application
-"""
-
 import subprocess
 import sys
 import os

@@ -262,9 +262,12 @@ class DataProcessor:
         
         df_with_stats = self.df.copy()
         
-        # Add demand standard deviation (estimated as 20% of mean if not available)
+        # Add demand standard deviation (estimated as 5% of mean for estimated data, minimum 3 units)
         if 'demand_std' not in df_with_stats.columns:
-            df_with_stats['demand_std'] = df_with_stats['demand'] * 0.2
+            df_with_stats['demand_std'] = (df_with_stats['demand'] * 0.05).apply(lambda x: max(x, 3))
+        else:
+            # Ensure existing demand_std also has minimum
+            df_with_stats['demand_std'] = df_with_stats['demand_std'].apply(lambda x: max(x, 3) if pd.notna(x) else max(df_with_stats['demand'].mean() * 0.05, 3))
         
         return df_with_stats
     
@@ -337,10 +340,68 @@ class DataProcessor:
             except Exception as e:
                 print(f"Note: Processing as aggregated data (not transactional): {e}")
         
+        # Apply intelligent demand estimation for any zero/missing demands
+        self.df = self._estimate_zero_demands(business_type)
+        
         df_processed = self.calculate_demand_statistics()
         df_processed = self.add_default_parameters(business_type)
         
         return df_processed
+    
+    def _estimate_zero_demands(self, business_type='general'):
+        """
+        Estimate demand for items where demand is zero or missing.
+        Uses current stock as proxy based on business type turnover rates.
+        """
+        df_with_estimates = self.df.copy()
+        
+        # Stock turnover assumptions by business type (times per year)
+        turnover_rates = {
+            'textile': 4,           # 3-4 times/year
+            'medical': 8,           # 6-10 times/year (faster turnover for medicines)
+            'restaurant': 24,       # 2 times/month (very fast)
+            'retail': 12,           # ~1 time/month
+            'general': 6            # Default assumption
+        }
+        
+        # Business-type default demands
+        default_demands = {
+            'textile': 300,
+            'medical': 150,
+            'restaurant': 400,
+            'retail': 200,
+            'general': 100
+        }
+        
+        turnover = turnover_rates.get(business_type, 6)
+        default_demand = default_demands.get(business_type, 100)
+        
+        # For each item with zero or missing demand, estimate based on stock
+        for idx, row in df_with_estimates.iterrows():
+            demand = row.get('demand', 0)
+            
+            # If demand is zero or NaN, estimate from stock
+            if pd.isna(demand) or demand == 0:
+                current_stock = float(row.get('current_stock', 0))
+                
+                if current_stock > 0:
+                    # Estimate: stock * turnover rate
+                    estimated_demand = current_stock * turnover
+                    df_with_estimates.at[idx, 'demand'] = max(estimated_demand, 10)  # Minimum 10 units
+                else:
+                    # Use business-type default if no stock data
+                    df_with_estimates.at[idx, 'demand'] = default_demand
+            
+            # Always ensure demand_std is set with minimum value
+            current_demand_std = row.get('demand_std', 0)
+            current_demand = df_with_estimates.at[idx, 'demand']
+            
+            if pd.isna(current_demand_std) or current_demand_std == 0:
+                # For estimated demand (no actual sales data), use conservative 5% variability
+                # This prevents inflated safety stock when only stock-based estimation is used
+                df_with_estimates.at[idx, 'demand_std'] = max(current_demand * 0.05, 3)
+        
+        return df_with_estimates
     
     def to_optimization_format(self):
         """Convert DataFrame to list of dicts for optimizer"""

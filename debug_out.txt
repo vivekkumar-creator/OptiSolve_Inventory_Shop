@@ -1,0 +1,5 @@
+Login: 200 success=True user_id=13
+Bootstrap: 500 {"debug_traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Vivek\\Documents\\Workspace\\OptiSolve_Inventory_Shop\\app.py\", line 4867, in bootstrap_phase4_from_inventory\n    created
+Alerts: count=0
+Unknown batch: 404 success=False
+UnknownItem bill: 500 success=False

@@ -69,6 +69,23 @@ class InventoryDatabase:
         item_columns = [row[1] for row in cursor.fetchall()]
         if 'expiry_date' not in item_columns:
             cursor.execute('ALTER TABLE items ADD COLUMN expiry_date DATE')
+        # Extended inventory columns
+        _new_item_cols = {
+            'ordering_cost': 'ALTER TABLE items ADD COLUMN ordering_cost REAL',
+            'holding_cost':  'ALTER TABLE items ADD COLUMN holding_cost REAL',
+            'category':      'ALTER TABLE items ADD COLUMN category TEXT',
+            'supplier':      'ALTER TABLE items ADD COLUMN supplier TEXT',
+            'demand':        'ALTER TABLE items ADD COLUMN demand REAL',
+            'demand_source': 'ALTER TABLE items ADD COLUMN demand_source TEXT',
+            'strategy_used': 'ALTER TABLE items ADD COLUMN strategy_used TEXT',
+            'orders_per_year':    'ALTER TABLE items ADD COLUMN orders_per_year REAL',
+            'total_annual_cost':  'ALTER TABLE items ADD COLUMN total_annual_cost REAL',
+            'unit_type':     "ALTER TABLE items ADD COLUMN unit_type TEXT DEFAULT 'unit'",
+            'pack_size':     'ALTER TABLE items ADD COLUMN pack_size INTEGER DEFAULT 1',
+        }
+        for _col, _sql in _new_item_cols.items():
+            if _col not in item_columns:
+                cursor.execute(_sql)
         
         # Sales transactions table
         cursor.execute('''
@@ -388,8 +405,478 @@ class InventoryDatabase:
                 FOREIGN KEY (item_id) REFERENCES item_master_extended(item_id)
             )
         ''')
+
+        # Phase 0: Companies table (business profiles)
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS companies (
+                company_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL UNIQUE,
+                business_name TEXT NOT NULL,
+                owner_name TEXT,
+                email TEXT,
+                phone TEXT,
+                business_type TEXT,
+                gst_number TEXT,
+                pan_number TEXT,
+                address TEXT,
+                city TEXT,
+                state TEXT,
+                pincode TEXT,
+                drug_license_number TEXT,
+                license_validity_date DATE,
+                is_active INTEGER DEFAULT 1,
+                bank_name TEXT,
+                account_number TEXT,
+                ifsc_code TEXT,
+                account_holder TEXT,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (user_id) REFERENCES users(user_id)
+            )
+        ''')
+
+        # Phase 0: Shops table (multi-location management)
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS shops (
+                shop_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                shop_name TEXT NOT NULL,
+                location TEXT,
+                manager_id INTEGER,
+                manager_name TEXT,
+                phone TEXT,
+                address TEXT,
+                city TEXT,
+                state TEXT,
+                pincode TEXT,
+                drug_license_number TEXT,
+                license_validity_date DATE,
+                is_active INTEGER DEFAULT 1,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (user_id) REFERENCES users(user_id),
+                FOREIGN KEY (manager_id) REFERENCES system_users(user_id)
+            )
+        ''')
+
+        # Phase 0: System Users table (staff management)
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS system_users (
+                user_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                company_id INTEGER NOT NULL,
+                full_name TEXT NOT NULL,
+                email TEXT NOT NULL,
+                phone TEXT,
+                password_hash TEXT NOT NULL,
+                role TEXT DEFAULT 'pharmacist',
+                shop_id INTEGER,
+                last_login TIMESTAMP,
+                is_active INTEGER DEFAULT 1,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (company_id) REFERENCES companies(company_id),
+                FOREIGN KEY (shop_id) REFERENCES shops(shop_id)
+            )
+        ''')
+
+        # Phase 0: GST Slabs table (tax configuration)
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS gst_slabs (
+                slab_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                gst_percent REAL NOT NULL,
+                category TEXT,
+                description TEXT,
+                is_active INTEGER DEFAULT 1,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (user_id) REFERENCES users(user_id)
+            )
+        ''')
+
+        # Phase 3: Purchase & GRN Tables
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS purchase_orders (
+                po_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                supplier_id INTEGER NOT NULL,
+                po_number TEXT UNIQUE NOT NULL,
+                po_date DATE NOT NULL,
+                expected_delivery_date DATE,
+                subtotal REAL DEFAULT 0,
+                cgst_amount REAL DEFAULT 0,
+                sgst_amount REAL DEFAULT 0,
+                igst_amount REAL DEFAULT 0,
+                total_gst REAL DEFAULT 0,
+                discount_amount REAL DEFAULT 0,
+                total_amount REAL DEFAULT 0,
+                status TEXT DEFAULT 'draft',
+                notes TEXT,
+                created_by INTEGER,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (user_id) REFERENCES users(user_id),
+                FOREIGN KEY (supplier_id) REFERENCES supplier_master(supplier_id),
+                FOREIGN KEY (created_by) REFERENCES system_users(user_id)
+            )
+        ''')
+
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS po_items (
+                po_item_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                po_id INTEGER NOT NULL,
+                item_id INTEGER NOT NULL,
+                quantity_ordered REAL NOT NULL,
+                unit_cost REAL NOT NULL,
+                gst_slab REAL DEFAULT 0,
+                gst_amount REAL DEFAULT 0,
+                item_total REAL DEFAULT 0,
+                quantity_received REAL DEFAULT 0,
+                status TEXT DEFAULT 'pending',
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (po_id) REFERENCES purchase_orders(po_id),
+                FOREIGN KEY (item_id) REFERENCES item_master_extended(item_id)
+            )
+        ''')
+
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS grn (
+                grn_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                supplier_id INTEGER NOT NULL,
+                po_id INTEGER,
+                grn_number TEXT UNIQUE NOT NULL,
+                grn_date DATE NOT NULL,
+                received_by INTEGER,
+                subtotal REAL DEFAULT 0,
+                total_gst REAL DEFAULT 0,
+                discount_amount REAL DEFAULT 0,
+                total_amount REAL DEFAULT 0,
+                status TEXT DEFAULT 'draft',
+                notes TEXT,
+                finalized_at TIMESTAMP,
+                finalized_by INTEGER,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (user_id) REFERENCES users(user_id),
+                FOREIGN KEY (supplier_id) REFERENCES supplier_master(supplier_id),
+                FOREIGN KEY (po_id) REFERENCES purchase_orders(po_id),
+                FOREIGN KEY (received_by) REFERENCES system_users(user_id),
+                FOREIGN KEY (finalized_by) REFERENCES system_users(user_id)
+            )
+        ''')
+
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS grn_items (
+                grn_item_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                grn_id INTEGER NOT NULL,
+                item_id INTEGER NOT NULL,
+                po_item_id INTEGER,
+                quantity_ordered REAL,
+                quantity_received REAL NOT NULL,
+                batch_number TEXT NOT NULL,
+                mfd_date DATE,
+                expiry_date DATE NOT NULL,
+                unit_cost REAL NOT NULL,
+                gst_slab REAL DEFAULT 0,
+                gst_amount REAL DEFAULT 0,
+                item_total REAL DEFAULT 0,
+                variance_flag INTEGER DEFAULT 0,
+                variance_reason TEXT,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (grn_id) REFERENCES grn(grn_id),
+                FOREIGN KEY (item_id) REFERENCES item_master_extended(item_id),
+                FOREIGN KEY (po_item_id) REFERENCES po_items(po_item_id)
+            )
+        ''')
+
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS supplier_rates (
+                rate_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                supplier_id INTEGER NOT NULL,
+                item_id INTEGER NOT NULL,
+                unit_cost REAL NOT NULL,
+                min_order_qty REAL DEFAULT 0,
+                discount_pct REAL DEFAULT 0,
+                effective_from DATE,
+                effective_to DATE,
+                is_active INTEGER DEFAULT 1,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (supplier_id) REFERENCES supplier_master(supplier_id),
+                FOREIGN KEY (item_id) REFERENCES item_master_extended(item_id),
+                UNIQUE(supplier_id, item_id, effective_from)
+            )
+        ''')
+
+        # Phase 4: Batch & Expiry Management Tables
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS batch_ledger (
+                batch_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                item_id INTEGER NOT NULL,
+                batch_number TEXT NOT NULL,
+                mfd_date DATE,
+                expiry_date DATE NOT NULL,
+                quantity_received REAL NOT NULL DEFAULT 0,
+                quantity_available REAL NOT NULL DEFAULT 0,
+                location_id TEXT,
+                status TEXT DEFAULT 'ACTIVE',
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                UNIQUE(user_id, item_id, batch_number, expiry_date),
+                FOREIGN KEY (item_id) REFERENCES item_master_extended(item_id)
+            )
+        ''')
+
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS batch_movements (
+                movement_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                batch_id INTEGER NOT NULL,
+                movement_type TEXT NOT NULL,
+                quantity REAL NOT NULL,
+                reference_type TEXT,
+                reference_id INTEGER,
+                movement_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                notes TEXT,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (batch_id) REFERENCES batch_ledger(batch_id)
+            )
+        ''')
+
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS expiry_alerts (
+                alert_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                item_id INTEGER NOT NULL,
+                batch_id INTEGER NOT NULL,
+                days_to_expiry INTEGER NOT NULL,
+                alert_status TEXT NOT NULL,
+                acknowledged INTEGER DEFAULT 0,
+                acknowledged_at TIMESTAMP,
+                is_resolved INTEGER DEFAULT 0,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (batch_id) REFERENCES batch_ledger(batch_id)
+            )
+        ''')
         
+        # ═══════════════ Phase 5: Returns & Adjustments ═══════════════
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS sales_returns (
+                return_id    INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id      INTEGER NOT NULL,
+                bill_id      INTEGER,
+                customer_id  INTEGER,
+                return_date  DATE NOT NULL,
+                return_number TEXT UNIQUE,
+                reason       TEXT,
+                return_status TEXT DEFAULT 'pending',
+                refund_amount REAL DEFAULT 0,
+                refund_mode   TEXT DEFAULT 'cash',
+                approved_by   INTEGER,
+                notes         TEXT,
+                created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (bill_id) REFERENCES bills(bill_id)
+            )
+        ''')
+
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS return_items (
+                return_item_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                return_id  INTEGER NOT NULL,
+                item_id    INTEGER,
+                item_name  TEXT,
+                quantity   REAL NOT NULL,
+                unit_price REAL NOT NULL,
+                gst_slab   REAL DEFAULT 0,
+                batch_number TEXT,
+                expiry_date  DATE,
+                reason       TEXT,
+                restock      INTEGER DEFAULT 1,
+                created_at   TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (return_id) REFERENCES sales_returns(return_id) ON DELETE CASCADE
+            )
+        ''')
+
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS adjustments (
+                adjustment_id   INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id         INTEGER NOT NULL,
+                item_id         INTEGER,
+                item_name       TEXT,
+                adjustment_type TEXT NOT NULL,
+                quantity_change REAL NOT NULL,
+                reason          TEXT,
+                batch_number    TEXT,
+                approved_by     INTEGER,
+                notes           TEXT,
+                created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        ''')
+
+        # ═══════════════ Phase 6: Accounts & Receivables ═══════════════
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS customer_ledger (
+                ledger_id         INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id           INTEGER NOT NULL,
+                customer_id       INTEGER NOT NULL,
+                transaction_type  TEXT NOT NULL,
+                reference_id      INTEGER,
+                reference_number  TEXT,
+                amount            REAL NOT NULL DEFAULT 0,
+                balance           REAL NOT NULL DEFAULT 0,
+                notes             TEXT,
+                transaction_date  DATE NOT NULL,
+                created_at        TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (customer_id) REFERENCES customer_master(customer_id)
+            )
+        ''')
+
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS payments (
+                payment_id        INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id           INTEGER NOT NULL,
+                customer_id       INTEGER NOT NULL,
+                payment_date      DATE NOT NULL,
+                amount            REAL NOT NULL,
+                payment_mode      TEXT DEFAULT 'cash',
+                reference_number  TEXT,
+                notes             TEXT,
+                created_at        TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (customer_id) REFERENCES customer_master(customer_id)
+            )
+        ''')
+
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS invoices (
+                invoice_id        INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id           INTEGER NOT NULL,
+                bill_id           INTEGER,
+                customer_id       INTEGER,
+                invoice_number    TEXT UNIQUE,
+                invoice_date      DATE NOT NULL,
+                subtotal          REAL DEFAULT 0,
+                tax_amount        REAL DEFAULT 0,
+                total_amount      REAL DEFAULT 0,
+                status            TEXT DEFAULT 'draft',
+                notes             TEXT,
+                created_at        TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (bill_id) REFERENCES bills(bill_id)
+            )
+        ''')
+
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS supplier_ledger (
+                ledger_id         INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id           INTEGER NOT NULL,
+                supplier_id       INTEGER NOT NULL,
+                transaction_type  TEXT NOT NULL,
+                reference_id      INTEGER,
+                reference_number  TEXT,
+                amount            REAL NOT NULL DEFAULT 0,
+                balance           REAL NOT NULL DEFAULT 0,
+                notes             TEXT,
+                transaction_date  DATE NOT NULL,
+                created_at        TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (supplier_id) REFERENCES supplier_master(supplier_id)
+            )
+        ''')
+
+        # ── Phase 8: Tax & Compliance tables ──────────────────────────
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS gst_ledger (
+                gst_ledger_id      INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id            INTEGER NOT NULL,
+                transaction_type   TEXT    NOT NULL,  -- BILL / PURCHASE / RETURN
+                reference_id       INTEGER,
+                reference_number   TEXT,
+                cgst_amount        REAL    NOT NULL DEFAULT 0,
+                sgst_amount        REAL    NOT NULL DEFAULT 0,
+                igst_amount        REAL    NOT NULL DEFAULT 0,
+                total_gst          REAL    NOT NULL DEFAULT 0,
+                taxable_amount     REAL    NOT NULL DEFAULT 0,
+                hsn_code           TEXT,
+                gst_slab           REAL    DEFAULT 0,
+                transaction_date   DATE    NOT NULL,
+                created_at         TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        ''')
+
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS hsn_mapping (
+                hsn_id      INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id     INTEGER NOT NULL,
+                item_id     INTEGER NOT NULL,
+                hsn_code    TEXT    NOT NULL,
+                gst_slab    REAL    NOT NULL DEFAULT 0,
+                description TEXT,
+                created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                UNIQUE(user_id, item_id)
+            )
+        ''')
+
+        # ── Phase 9: Multi-Location Management ──────────────────────────────
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS stock_transfers (
+                transfer_id     INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id         INTEGER NOT NULL,
+                from_shop_id    INTEGER NOT NULL,
+                to_shop_id      INTEGER NOT NULL,
+                transfer_date   DATE    NOT NULL,
+                status          TEXT    NOT NULL DEFAULT 'PENDING',
+                notes           TEXT,
+                approved_by     TEXT,
+                created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (from_shop_id) REFERENCES shops(shop_id),
+                FOREIGN KEY (to_shop_id)   REFERENCES shops(shop_id)
+            )
+        ''')
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS transfer_items (
+                transfer_item_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                transfer_id      INTEGER NOT NULL,
+                item_id          INTEGER DEFAULT 0,
+                item_name        TEXT    NOT NULL DEFAULT '',
+                batch_number     TEXT,
+                quantity_sent    REAL    NOT NULL DEFAULT 0,
+                quantity_received REAL   DEFAULT 0,
+                FOREIGN KEY (transfer_id) REFERENCES stock_transfers(transfer_id)
+            )
+        ''')
+
         self.conn.commit()
+
+        # Backward-compatible migrations for batch_ledger (Phase 4 columns)
+        for _sql in [
+            "ALTER TABLE batch_ledger ADD COLUMN selling_price_per_unit REAL",
+            "ALTER TABLE batch_ledger ADD COLUMN purchase_price_per_pack REAL",
+            "ALTER TABLE batch_ledger ADD COLUMN quantity_in_packs REAL",
+            "ALTER TABLE batch_ledger ADD COLUMN pack_size INTEGER DEFAULT 1",
+        ]:
+            try:
+                self.conn.execute(_sql)
+                self.conn.commit()
+            except Exception:
+                pass  # Column already exists
+
+        # Backward-compatible migrations for grn_items (selling price & pack size)
+        for _sql in [
+            "ALTER TABLE grn_items ADD COLUMN selling_price_per_unit REAL",
+            "ALTER TABLE grn_items ADD COLUMN pack_size INTEGER DEFAULT 1",
+        ]:
+            try:
+                self.conn.execute(_sql)
+                self.conn.commit()
+            except Exception:
+                pass  # Column already exists
 
         # Seed default subscription plans only when empty
         try:
@@ -501,6 +988,13 @@ class InventoryDatabase:
                     print(f'[migrate] {_tbl} upgraded with user_id')
             except Exception as _e:
                 print(f'[migrate] {_tbl} user_id: {_e}')
+
+        # Phase 9 migration: add gst_number column to shops if missing
+        try:
+            self.conn.execute("ALTER TABLE shops ADD COLUMN gst_number TEXT DEFAULT ''")
+            self.conn.commit()
+        except Exception:
+            pass  # Column already exists
 
         # Seed default Phase 0 settings and permissions when empty
         try:
@@ -1310,12 +1804,17 @@ class InventoryDatabase:
         return dict(row) if row else None
     
     def get_all_items(self, user_id=0):
-        """Get all inventory items for a specific user"""
+        """Get all inventory items for a specific user, with FEFO batch info joined in."""
         cursor = self.conn.cursor()
         cursor.execute('''
             SELECT
                 i.*,
+                -- FEFO batch details (earliest non-exhausted batch)
+                bl_fefo.batch_number          AS batch_number,
+                bl_fefo.mfd_date              AS mfd_date,
+                bl_fefo.selling_price_per_unit AS selling_price_per_unit,
                 COALESCE(
+                    bl_fefo.expiry_date,
                     p.next_expiry_date,
                     i.expiry_date,
                     CASE
@@ -1325,6 +1824,7 @@ class InventoryDatabase:
                 ) AS next_expiry_date,
                 CASE
                     WHEN COALESCE(
+                        bl_fefo.expiry_date,
                         p.next_expiry_date,
                         i.expiry_date,
                         CASE
@@ -1333,6 +1833,7 @@ class InventoryDatabase:
                         END
                     ) IS NOT NULL
                     THEN CAST(julianday(COALESCE(
+                        bl_fefo.expiry_date,
                         p.next_expiry_date,
                         i.expiry_date,
                         CASE
@@ -1343,6 +1844,16 @@ class InventoryDatabase:
                     ELSE NULL
                 END AS days_to_expiry
             FROM items i
+            -- Join earliest active batch (FEFO)
+            LEFT JOIN (
+                SELECT item_id,
+                       batch_number, mfd_date, expiry_date, selling_price_per_unit,
+                       ROW_NUMBER() OVER (PARTITION BY item_id ORDER BY
+                           CASE WHEN expiry_date IS NULL THEN 1 ELSE 0 END,
+                           expiry_date ASC) AS rn
+                FROM batch_ledger
+                WHERE user_id = ? AND quantity_available > 0 AND status != 'EXHAUSTED'
+            ) bl_fefo ON bl_fefo.item_id = i.item_id AND bl_fefo.rn = 1
             LEFT JOIN (
                 SELECT item_name, MIN(expiry_date) AS next_expiry_date
                 FROM purchases
@@ -1353,9 +1864,9 @@ class InventoryDatabase:
             ) p ON p.item_name = i.item_name
             WHERE i.user_id = ?
             ORDER BY i.item_name
-        ''', (user_id, user_id))
+        ''', (user_id, user_id, user_id))
         return [dict(row) for row in cursor.fetchall()]
-    
+
     def get_dashboard_data(self, user_id=0):
         """Get dashboard summary data for a specific user"""
         cursor = self.conn.cursor()
@@ -1552,6 +2063,249 @@ class InventoryDatabase:
                 WHERE item_id = ? AND is_read = 0 AND user_id = ?
             ''', (item_id, user_id))
         self.conn.commit()
+
+    # ─── Phase 4: Batch & Expiry Methods ───────────────────────────────────
+
+    def upsert_batch_from_grn(self, user_id, item_id, batch_number, mfd_date, expiry_date, quantity_received, grn_id=None,
+                               selling_price_per_unit=None, pack_size=1, purchase_price_per_pack=None):
+        """Create/update batch ledger entry and register IN movement from GRN."""
+        cursor = self.conn.cursor()
+        qty = float(quantity_received or 0)
+        if qty <= 0:
+            return None
+
+        today = datetime.now().strftime('%Y-%m-%d')
+        status = 'EXPIRED' if expiry_date and expiry_date < today else 'ACTIVE'
+        pack_size = int(pack_size or 1)
+        qty_in_packs = qty  # quantity_received is already in packs (strips/bottles)
+
+        cursor.execute('''
+            SELECT batch_id, quantity_received, quantity_available
+            FROM batch_ledger
+            WHERE user_id = ? AND item_id = ? AND batch_number = ? AND expiry_date = ?
+        ''', (user_id, item_id, batch_number, expiry_date))
+        existing = cursor.fetchone()
+
+        if existing:
+            batch_id = existing['batch_id']
+            new_received = float(existing['quantity_received'] or 0) + qty
+            # For tablets: quantity_available is stored in individual units
+            new_available = float(existing['quantity_available'] or 0) + (qty * pack_size)
+            cursor.execute('''
+                UPDATE batch_ledger
+                SET quantity_received = ?, quantity_available = ?,
+                    mfd_date = COALESCE(?, mfd_date), status = ?,
+                    selling_price_per_unit = COALESCE(?, selling_price_per_unit),
+                    purchase_price_per_pack = COALESCE(?, purchase_price_per_pack),
+                    quantity_in_packs = COALESCE(quantity_in_packs, 0) + ?,
+                    pack_size = ?,
+                    updated_at = CURRENT_TIMESTAMP
+                WHERE batch_id = ?
+            ''', (new_received, new_available, mfd_date, status,
+                  selling_price_per_unit, purchase_price_per_pack, qty_in_packs,
+                  pack_size, batch_id))
+        else:
+            # For tablets: quantity_available = packs * tabs_per_pack
+            qty_available = qty * pack_size
+            cursor.execute('''
+                INSERT INTO batch_ledger
+                    (user_id, item_id, batch_number, mfd_date, expiry_date,
+                     quantity_received, quantity_available, status,
+                     selling_price_per_unit, purchase_price_per_pack,
+                     quantity_in_packs, pack_size)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ''', (user_id, item_id, batch_number, mfd_date, expiry_date,
+                  qty, qty_available, status,
+                  selling_price_per_unit, purchase_price_per_pack,
+                  qty_in_packs, pack_size))
+            batch_id = cursor.lastrowid
+
+        cursor.execute('''
+            INSERT INTO batch_movements
+                (user_id, batch_id, movement_type, quantity, reference_type, reference_id, notes)
+            VALUES (?, ?, 'IN', ?, 'GRN', ?, ?)
+        ''', (user_id, batch_id, qty, grn_id, f'GRN receipt for batch {batch_number}'))
+
+        self.conn.commit()
+        return batch_id
+
+    def bootstrap_batches_from_inventory(self, user_id):
+        """Auto-create batch_ledger rows for items that have no batch yet.
+
+        For each item in the `items` table that has current_stock > 0 and no
+        corresponding batch_ledger entry, we create one batch with a generated
+        batch number (INV-<item_id>-001) so expiry alerts can fire immediately.
+        Items with no expiry_date get a batch entry too (expiry stays NULL, no alert).
+        Returns count of new batch records created.
+        """
+        cursor = self.conn.cursor()
+
+        cursor.execute('''
+            SELECT item_id, item_name, current_stock, expiry_date
+            FROM items
+            WHERE user_id = ?
+              AND current_stock > 0
+              AND expiry_date IS NOT NULL
+        ''', (user_id,))
+        all_items = cursor.fetchall()
+
+        created = 0
+        today = datetime.now().strftime('%Y-%m-%d')
+
+        for row in all_items:
+            item_id = row['item_id']
+            batch_number = f'INV-{item_id:04d}-001'
+
+            # Skip if a batch already exists for this item
+            cursor.execute('''
+                SELECT batch_id FROM batch_ledger
+                WHERE user_id = ? AND item_id = ? AND batch_number = ?
+            ''', (user_id, item_id, batch_number))
+            if cursor.fetchone():
+                continue
+
+            expiry_date = row['expiry_date']
+            status = 'EXPIRED' if expiry_date and expiry_date < today else 'ACTIVE'
+            qty = float(row['current_stock'] or 0)
+
+            cursor.execute('''
+                INSERT INTO batch_ledger
+                    (user_id, item_id, batch_number, mfd_date, expiry_date,
+                     quantity_received, quantity_available, status)
+                VALUES (?, ?, ?, NULL, ?, ?, ?, ?)
+            ''', (user_id, item_id, batch_number, expiry_date, qty, qty, status))
+            batch_id = cursor.lastrowid
+
+            cursor.execute('''
+                INSERT INTO batch_movements
+                    (user_id, batch_id, movement_type, quantity, reference_type, reference_id, notes)
+                VALUES (?, ?, 'IN', ?, 'BOOTSTRAP', NULL, 'Auto-created from existing inventory')
+            ''', (user_id, batch_id, qty))
+            created += 1
+
+        self.conn.commit()
+        return created
+
+    def get_fifo_batches(self, user_id, item_id):
+        """Return active batches for an item ordered oldest-expiry-first (FEFO)."""
+        cursor = self.conn.cursor()
+        cursor.execute('''
+            SELECT
+                bl.batch_id, bl.batch_number, bl.expiry_date, bl.quantity_available,
+                bl.selling_price_per_unit, bl.pack_size,
+                CAST(julianday(bl.expiry_date) - julianday('now') AS INTEGER) AS days_to_expiry
+            FROM batch_ledger bl
+            WHERE bl.user_id = ?
+              AND bl.item_id = ?
+              AND bl.quantity_available > 0
+              AND bl.status != 'EXPIRED'
+            ORDER BY
+                CASE WHEN bl.expiry_date IS NULL THEN 1 ELSE 0 END,
+                bl.expiry_date ASC
+        ''', (user_id, item_id))
+        return [dict(r) for r in cursor.fetchall()]
+
+    def get_batch_ledger(self, user_id, item_id=None, include_empty=False):
+        """Get batch ledger with item and expiry metadata."""
+        cursor = self.conn.cursor()
+        sql = '''
+            SELECT
+                bl.batch_id, bl.item_id, i.item_name, bl.batch_number, bl.mfd_date, bl.expiry_date,
+                bl.quantity_received, bl.quantity_available, bl.location_id, bl.status,
+                CAST(julianday(bl.expiry_date) - julianday('now') AS INTEGER) AS days_to_expiry,
+                bl.created_at, bl.updated_at
+            FROM batch_ledger bl
+            LEFT JOIN items i ON bl.item_id = i.item_id AND i.user_id = bl.user_id
+            WHERE bl.user_id = ?
+        '''
+        params = [user_id]
+        if item_id is not None:
+            sql += ' AND bl.item_id = ?'
+            params.append(item_id)
+        if not include_empty:
+            sql += ' AND bl.quantity_available > 0'
+        sql += ' ORDER BY bl.expiry_date ASC, bl.batch_number ASC'
+
+        cursor.execute(sql, tuple(params))
+        return [dict(row) for row in cursor.fetchall()]
+
+    def refresh_expiry_alerts(self, user_id, red_days=30, orange_days=60, yellow_days=90):
+        """Rebuild expiry alerts from active batch ledger records.
+
+        Thresholds (days to expiry):
+          red_days    — closest to expiry, most urgent  (default ≤ 30 days)
+          orange_days — medium urgency                   (default ≤ 60 days)
+          yellow_days — early warning, least urgent      (default ≤ 90 days)
+        """
+        cursor = self.conn.cursor()
+
+        cursor.execute('DELETE FROM expiry_alerts WHERE user_id = ?', (user_id,))
+
+        cursor.execute('''
+            SELECT batch_id, item_id,
+                   CAST(julianday(expiry_date) - julianday('now') AS INTEGER) AS days_to_expiry
+            FROM batch_ledger
+            WHERE user_id = ?
+              AND quantity_available > 0
+              AND expiry_date IS NOT NULL
+        ''', (user_id,))
+        rows = cursor.fetchall()
+
+        created_count = 0
+        for row in rows:
+            days_to_expiry = int(row['days_to_expiry']) if row['days_to_expiry'] is not None else 99999
+            if days_to_expiry <= 0:
+                alert_status = 'RED'
+            elif days_to_expiry <= int(red_days):
+                alert_status = 'RED'
+            elif days_to_expiry <= int(orange_days):
+                alert_status = 'ORANGE'
+            elif days_to_expiry <= int(yellow_days):
+                alert_status = 'YELLOW'
+            else:
+                continue
+
+            cursor.execute('''
+                INSERT INTO expiry_alerts
+                    (user_id, item_id, batch_id, days_to_expiry, alert_status, acknowledged, is_resolved)
+                VALUES (?, ?, ?, ?, ?, 0, 0)
+            ''', (user_id, row['item_id'], row['batch_id'], days_to_expiry, alert_status))
+            created_count += 1
+
+        self.conn.commit()
+        return created_count
+
+    def get_expiry_alerts(self, user_id, include_acknowledged=False):
+        """Return expiry alerts joined with item and batch info."""
+        cursor = self.conn.cursor()
+        sql = '''
+            SELECT
+                ea.alert_id, ea.item_id, i.item_name, ea.batch_id, bl.batch_number, bl.expiry_date,
+                ea.days_to_expiry, ea.alert_status, ea.acknowledged, ea.acknowledged_at,
+                ea.created_at, ea.updated_at
+            FROM expiry_alerts ea
+            LEFT JOIN batch_ledger bl ON ea.batch_id = bl.batch_id
+            LEFT JOIN items i ON ea.item_id = i.item_id AND i.user_id = ea.user_id
+            WHERE ea.user_id = ?
+        '''
+        params = [user_id]
+        if not include_acknowledged:
+            sql += ' AND ea.acknowledged = 0'
+        sql += ' ORDER BY ea.days_to_expiry ASC, ea.created_at DESC'
+
+        cursor.execute(sql, tuple(params))
+        return [dict(row) for row in cursor.fetchall()]
+
+    def acknowledge_expiry_alert(self, user_id, alert_id):
+        """Mark one expiry alert as acknowledged."""
+        cursor = self.conn.cursor()
+        cursor.execute('''
+            UPDATE expiry_alerts
+            SET acknowledged = 1, acknowledged_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP
+            WHERE user_id = ? AND alert_id = ?
+        ''', (user_id, alert_id))
+        self.conn.commit()
+        return cursor.rowcount > 0
     
     def get_sales_trend(self, item_name, days=30, user_id=0):
         """Get sales trend for an item for a specific user"""
@@ -1877,10 +2631,7 @@ class InventoryDatabase:
                 bi.bill_item_id,
                 bi.bill_id,
                 bi.item_id,
-                i.item_code,
-                i.item_name,
-                i.unit_id,
-                u.unit_code,
+                COALESCE(i.item_name, bi.item_id) as item_name,
                 bi.quantity,
                 bi.unit_price,
                 bi.gst_slab,
@@ -1889,8 +2640,7 @@ class InventoryDatabase:
                 bi.batch_number,
                 bi.expiry_date
             FROM bill_items bi
-            JOIN item_master_extended i ON bi.item_id = i.item_id
-            LEFT JOIN units_master u ON i.unit_id = u.unit_id
+            LEFT JOIN items i ON bi.item_id = i.item_id
             WHERE bi.bill_id = ?
             ORDER BY bi.created_at
         ''', (bill_id,))
@@ -1938,6 +2688,7 @@ class InventoryDatabase:
         cursor.execute('''
             SELECT 
                 b.bill_id,
+                b.user_id,
                 b.bill_number,
                 b.bill_date,
                 b.bill_time,
@@ -1949,7 +2700,7 @@ class InventoryDatabase:
                 c.email,
                 c.city,
                 c.credit_limit,
-                c.outstanding,
+                c.outstanding_amount,
                 b.subtotal,
                 b.total_gst,
                 b.discount_amount,

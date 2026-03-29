@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Management - OptiSolve</title>
+    <link rel="stylesheet" href="system-base.css">
+    <link rel="stylesheet" href="system-layout.css">
+    <link rel="stylesheet" href="system-medical.css">
+</head>
+<body>
+    <!-- Header Navigation Bar -->
+    <header class="app-header">
+        <div class="header-left">
+            <button class="header-burger" id="sidebarToggle" title="Toggle Menu">☰</button>
+            <a href="index.html" class="header-logo">OptiSolve</a>
+            <div class="header-shop">
+                <p class="header-shop-name">System Administration</p>
+                <p class="header-shop-type">Medical Inventory Management</p>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="header-tools">
+                <button class="header-tool-btn" title="Help & Support">❓</button>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar">AU</div>
+                <div class="user-info">
+                    <p class="user-name">Admin User</p>
+                    <p class="user-role">Super Admin</p>
+                </div>
+                <div class="dropdown">
+                    <button class="user-menu-toggle" id="userToggle">▼</button>
+                    <div class="dropdown-menu" id="userMenu">
+                        <a href="#" class="dropdown-item">👤 Profile</a>
+                        <a href="#" class="dropdown-item danger" id="logoutBtn" onclick="handleLogout(event)">🚪 Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <h2>OptiSolve</h2>
+                <p class="brand-tagline">System Admin</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="system-dashboard.html" class="menu-link">
+                        <span class="menu-icon">📊</span>
+                        <span class="menu-label">Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-company.html" class="menu-link">
+                        <span class="menu-icon">🏢</span>
+                        <span class="menu-label">Company</span>
+                    </a>
+                </li>
+                <li class="menu-item active">
+                    <a href="system-shops.html" class="menu-link">
+                        <span class="menu-icon">🏪</span>
+                        <span class="menu-label">Shops</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-users.html" class="menu-link">
+                        <span class="menu-icon">👥</span>
+                        <span class="menu-label">Users</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-roles.html" class="menu-link">
+                        <span class="menu-icon">🔐</span>
+                        <span class="menu-label">Roles & Permissions</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-config.html" class="menu-link">
+                        <span class="menu-icon">⚙️</span>
+                        <span class="menu-label">Configuration</span>
+                    </a>
+                </li>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="app-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Shop Management</h1>
+                    <p class="page-subtitle">Manage multiple shop locations and staff</p>
+                </div>
+                <div class="page-header-actions">
+                    <button class="btn btn-primary" onclick="openAddShopModal()">
+                        <span>➕</span> Add New Shop
+                    </button>
+                </div>
+            </div>
+
+            <!-- Shops Table Card -->
+            <div class="card">
+                <h3 class="card-title">Active Shops</h3>
+                <div class="card-body">
+                    <table class="data-table">
+                        <thead>
+                            <tr class="table-header">
+                                <th>Shop Name</th>
+                                <th>Location</th>
+                                <th>Manager</th>
+                                <th>License No.</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="table-row">
+                                <td><strong>Demo Medical Shop</strong></td>
+                                <td>Mumbai</td>
+                                <td>John Doe</td>
+                                <td>DL/MH/2024/D-456789</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>
+                                    <button class="action-btn" onclick="editShop(1)">✎</button>
+                                    <button class="action-btn" onclick="toggleShopStatus(1)">⊖</button>
+                                    <button class="action-btn delete" onclick="deleteShop(1)">🗑</button>
+                                </td>
+                            </tr>
+                            <tr class="table-row">
+                                <td><strong>Downtown Pharmacy</strong></td>
+                                <td>Pune</td>
+                                <td>Jane Smith</td>
+                                <td>DL/MH/2024/D-456790</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>
+                                    <button class="action-btn" onclick="editShop(2)">✎</button>
+                                    <button class="action-btn" onclick="toggleShopStatus(2)">⊖</button>
+                                    <button class="action-btn delete" onclick="deleteShop(2)">🗑</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Inactive Shops -->
+            <div class="card" style="margin-top: var(--spacing-2xl);">
+                <h3 class="card-title">Inactive Shops</h3>
+                <div class="card-body">
+                    <table class="data-table">
+                        <thead>
+                            <tr class="table-header">
+                                <th>Shop Name</th>
+                                <th>Location</th>
+                                <th>Manager</th>
+                                <th>Deactivated Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="table-row">
+                                <td><strong>Old Retail Store</strong></td>
+                                <td>Bangalore</td>
+                                <td>Mike Johnson</td>
+                                <td>2025-06-15</td>
+                                <td>
+                                    <button class="action-btn" onclick="toggleShopStatus(3)">↻ Reactivate</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Add/Edit Shop Modal -->
+    <div class="modal-overlay" id="shopModal" style="display: none;" onclick="closeShopModal(event)">
+        <div class="modal" onclick="event.stopPropagation();">
+            <div class="modal-header">
+                <h2 class="modal-title" id="shopModalTitle">Add New Shop</h2>
+                <button class="modal-close" onclick="closeShopModal()">×</button>
+            </div>
+
+            <div class="modal-body">
+                <form id="shopForm" class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Shop Name <span class="required">*</span></label>
+                        <input type="text" class="form-input" id="shopName" placeholder="Shop name">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Location <span class="required">*</span></label>
+                        <input type="text" class="form-input" id="shopLocation" placeholder="City/Area">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Shop Manager <span class="required">*</span></label>
+                        <select class="form-select" id="shopManager">
+                            <option value="">Select manager...</option>
+                            <option value="1">John Doe</option>
+                            <option value="2">Jane Smith</option>
+                            <option value="3">Mike Johnson</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-input" id="shopPhone" placeholder="+91 XXXXX XXXXX">
+                    </div>
+
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label class="form-label">Address <span class="required">*</span></label>
+                        <textarea class="form-textarea" id="shopAddress" placeholder="Full address"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Drug License Number <span class="required">*</span></label>
+                        <input type="text" class="form-input" id="shopLicense" placeholder="DL/MH/XXXX/D-XXXXXX">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">License Validity</label>
+                        <input type="date" class="form-input" id="shopLicenseDate">
+                    </div>
+
+                    <div class="form-check" style="grid-column: 1 / -1;">
+                        <input type="checkbox" id="shopActive" class="form-check-input" checked>
+                        <label for="shopActive" class="form-check-label">Activate this shop</label>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeShopModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveShop()">💾 Save Shop</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openAddShopModal() {
+            document.getElementById('shopModalTitle').textContent = 'Add New Shop';
+            document.getElementById('shopForm').reset();
+            document.getElementById('shopModal').style.display = 'flex';
+        }
+
+        function editShop(id) {
+            document.getElementById('shopModalTitle').textContent = 'Edit Shop';
+            // Populate form with existing data
+            document.getElementById('shopName').value = id === 1 ? 'Demo Medical Shop' : 'Downtown Pharmacy';
+            document.getElementById('shopLocation').value = id === 1 ? 'Mumbai' : 'Pune';
+            document.getElementById('shopManager').value = id === 1 ? '1' : '2';
+            document.getElementById('shopModal').style.display = 'flex';
+        }
+
+        function closeShopModal(event) {
+            if (event && event.target !== document.getElementById('shopModal')) return;
+            document.getElementById('shopModal').style.display = 'none';
+        }
+
+        function saveShop() {
+            const name = document.getElementById('shopName').value;
+            if (!name) {
+                alert('Please enter shop name');
+                return;
+            }
+            const alert = document.createElement('div');
+            alert.className = 'alert alert-success alert-toast';
+            alert.innerHTML = `<span class="alert-icon">✓</span><p class="alert-message">Shop saved successfully!</p>`;
+            document.body.appendChild(alert);
+            setTimeout(() => alert.remove(), 3000);
+            closeShopModal();
+        }
+
+        function toggleShopStatus(id) {
+            const alert = document.createElement('div');
+            alert.className = 'alert alert-success alert-toast';
+            alert.innerHTML = `<span class="alert-icon">✓</span><p class="alert-message">Shop status updated!</p>`;
+            document.body.appendChild(alert);
+            setTimeout(() => alert.remove(), 3000);
+        }
+
+        function deleteShop(id) {
+            if (confirm('Are you sure you want to delete this shop?')) {
+                const alert = document.createElement('div');
+                alert.className = 'alert alert-danger alert-toast';
+                alert.innerHTML = `<span class="alert-icon">✓</span><p class="alert-message">Shop deleted successfully!</p>`;
+                document.body.appendChild(alert);
+                setTimeout(() => alert.remove(), 3000);
+            }
+        }
+
+        // Sidebar & Dropdown
+        document.getElementById('sidebarToggle')?.addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('mobile-open');
+        });
+
+        document.getElementById('userToggle')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.getElementById('userMenu').classList.toggle('active');
+        });
+
+        document.addEventListener('click', () => {
+            document.getElementById('userMenu')?.classList.remove('active');
+        });
+
+        // Logout Handler
+        function handleLogout(event) {
+            event.preventDefault();
+            if (confirm('Are you sure you want to logout?')) {
+                fetch('http://localhost:5000/api/auth/logout', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                }).then(response => {
+                    if (response.ok) {
+                        window.location.href = '/homepage';
+                    } else {
+                        alert('Logout failed. Please try again.');
+                    }
+                }).catch(error => {
+                    console.error('Logout error:', error);
+                    alert('Logout error: ' + error.message);
+                });
+            }
+        }
+    </script>
+    <script src="system.js"></script>
+</body>
+</html>

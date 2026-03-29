@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roles & Permissions - OptiSolve</title>
+    <link rel="stylesheet" href="system-base.css">
+    <link rel="stylesheet" href="system-layout.css">
+    <link rel="stylesheet" href="system-medical.css">
+    <style>
+        .role-tabs {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+            border-bottom: 2px solid var(--color-border);
+        }
+        .role-tab {
+            padding: var(--spacing-md) var(--spacing-lg);
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-text-light);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all var(--transition);
+        }
+        .role-tab.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+        .permission-matrix {
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            overflow: auto;
+        }
+        .permission-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .permission-table th,
+        .permission-table td {
+            padding: var(--spacing-md);
+            text-align: left;
+        }
+        .permission-table th {
+            background: var(--color-bg-light);
+            font-weight: 600;
+            font-size: 12px;
+            color: var(--color-text-light);
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--color-border);
+        }
+        .permission-table tr {
+            border-bottom: 1px solid var(--color-border);
+        }
+        .permission-table tr:last-child {
+            border: none;
+        }
+        .permission-category {
+            font-weight: 600;
+            padding-top: var(--spacing-lg) !important;
+            padding-bottom: var(--spacing-sm) !important;
+            background: var(--color-bg-light);
+            color: var(--color-primary);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .permission-item {
+            padding-left: var(--spacing-xl) !important;
+            font-size: 13px;
+            color: var(--color-text);
+        }
+        .permission-check {
+            text-align: center;
+        }
+        .role-preset {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            background: var(--color-bg-light);
+            color: var(--color-text);
+            cursor: pointer;
+            transition: all var(--transition);
+            border: 1px solid var(--color-border);
+        }
+        .role-preset:hover {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+        .preset-info {
+            font-size: 12px;
+            color: var(--color-text-light);
+            padding: var(--spacing-md);
+            background: var(--color-bg-light);
+            border-radius: var(--radius-md);
+            margin-top: var(--spacing-md);
+        }
+        .permission-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-xl);
+        }
+        .stat-card {
+            padding: var(--spacing-lg);
+            background: var(--color-bg-light);
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+        .stat-label {
+            font-size: 12px;
+            color: var(--color-text-light);
+            margin-top: var(--spacing-sm);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation Bar -->
+    <header class="app-header">
+        <div class="header-left">
+            <button class="header-burger" id="sidebarToggle" title="Toggle Menu">☰</button>
+            <a href="index.html" class="header-logo">OptiSolve</a>
+            <div class="header-shop">
+                <p class="header-shop-name">System Administration</p>
+                <p class="header-shop-type">Medical Inventory Management</p>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="header-tools">
+                <button class="header-tool-btn" title="Help & Support">❓</button>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar">AU</div>
+                <div class="user-info">
+                    <p class="user-name">Admin User</p>
+                    <p class="user-role">Super Admin</p>
+                </div>
+                <div class="dropdown">
+                    <button class="user-menu-toggle" id="userToggle">▼</button>
+                    <div class="dropdown-menu" id="userMenu">
+                        <a href="#" class="dropdown-item">👤 Profile</a>
+                        <a href="#" class="dropdown-item danger" id="logoutBtn" onclick="handleLogout(event)">🚪 Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <h2>OptiSolve</h2>
+                <p class="brand-tagline">System Admin</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="system-dashboard.html" class="menu-link">
+                        <span class="menu-icon">📊</span>
+                        <span class="menu-label">Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-company.html" class="menu-link">
+                        <span class="menu-icon">🏢</span>
+                        <span class="menu-label">Company</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-shops.html" class="menu-link">
+                        <span class="menu-icon">🏪</span>
+                        <span class="menu-label">Shops</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-users.html" class="menu-link">
+                        <span class="menu-icon">👥</span>
+                        <span class="menu-label">Users</span>
+                    </a>
+                </li>
+                <li class="menu-item active">
+                    <a href="system-roles.html" class="menu-link">
+                        <span class="menu-icon">🔐</span>
+                        <span class="menu-label">Roles & Permissions</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-config.html" class="menu-link">
+                        <span class="menu-icon">⚙️</span>
+                        <span class="menu-label">Configuration</span>
+                    </a>
+                </li>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="app-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Roles & Permissions</h1>
+                    <p class="page-subtitle">Define access control and permissions for each role</p>
+                </div>
+                <div class="page-header-actions">
+                    <button class="btn btn-outline" onclick="resetToDefaults()">↻ Reset to Defaults</button>
+                    <button class="btn btn-primary" onclick="savePermissions()">💾 Save Changes</button>
+                </div>
+            </div>
+
+            <!-- Quick Presets -->
+            <div class="card">
+                <h3 class="card-title">Quick Presets</h3>
+                <div class="card-body">
+                    <div style="display: flex; gap: var(--spacing-md); flex-wrap: wrap;">
+                        <span class="role-preset" onclick="applyPreset('admin')">Admin (All Access)</span>
+                        <span class="role-preset" onclick="applyPreset('manager')">Manager (Restricted)</span>
+                        <span class="role-preset" onclick="applyPreset('pharmacist')">Pharmacist (Limited)</span>
+                        <span class="role-preset" onclick="applyPreset('cashier')">Cashier (Minimal)</span>
+                    </div>
+                    <div class="preset-info">
+                        💡 Tip: Click a preset to apply standard configurations for that role type.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Role Tabs -->
+            <div class="role-tabs">
+                <button class="role-tab active" onclick="switchRole(this, 'admin')">👑 Admin</button>
+                <button class="role-tab" onclick="switchRole(this, 'manager')">💼 Manager</button>
+                <button class="role-tab" onclick="switchRole(this, 'pharmacist')">💊 Pharmacist</button>
+                <button class="role-tab" onclick="switchRole(this, 'cashier')">🛒 Cashier</button>
+            </div>
+
+            <!-- Permission Matrix -->
+            <div class="card">
+                <div class="permission-matrix">
+                    <table class="permission-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 300px;">Permission</th>
+                                <th style="width: 100px; text-align: center;">View</th>
+                                <th style="width: 100px; text-align: center;">Create</th>
+                                <th style="width: 100px; text-align: center;">Edit</th>
+                                <th style="width: 100px; text-align: center;">Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody id="permissionBody">
+                            <!-- BILLING SECTION -->
+                            <tr class="permission-category">
+                                <td colspan="5">🧾 Billing & Invoicing</td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>View Bills & Invoices</td>
+                                <td class="permission-check"><input type="checkbox" id="admin_bill_view" checked data-role="admin"></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>Create New Bill</td>
+                                <td></td>
+                                <td class="permission-check"><input type="checkbox" id="admin_bill_create" checked data-role="admin"></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>Edit Bill / Modify Items</td>
+                                <td></td>
+                                <td></td>
+                                <td class="permission-check"><input type="checkbox" id="admin_bill_edit" checked data-role="admin"></td>
+                                <td></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>Delete Bill</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="permission-check"><input type="checkbox" id="admin_bill_delete" checked data-role="admin"></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>Print / Download Bill</td>
+                                <td class="permission-check"><input type="checkbox" id="admin_bill_print" checked data-role="admin"></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+
+                            <!-- INVENTORY SECTION -->
+                            <tr class="permission-category">
+                                <td colspan="5">📦 Inventory & Stock Management</td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>View Stock & Inventory</td>
+                                <td class="permission-check"><input type="checkbox" id="admin_inv_view" checked data-role="admin"></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>Add New Items</td>
+                                <td></td>
+                                <td class="permission-check"><input type="checkbox" id="admin_inv_create" checked data-role="admin"></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>Edit Item Details & Prices</td>
+                                <td></td>
+                                <td></td>
+                                <td class="permission-check"><input type="checkbox" id="admin_inv_edit" checked data-role="admin"></td>
+                                <td></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>Delete Item from Inventory</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="permission-check"><input type="checkbox" id="admin_inv_delete" checked data-role="admin"></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>Adjust Stock / Batch Management</td>
+                                <td></td>
+                                <td></td>
+                                <td class="permission-check"><input type="checkbox" id="admin_inv_adjust" checked data-role="admin"></td>
+                                <td></td>
+                            </tr>
+
+                            <!-- REPORTS SECTION -->
+                            <tr class="permission-category">
+                                <td colspan="5">📊 Reports & Analytics</td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>View Reports & Analytics</td>
+                                <td class="permission-check"><input type="checkbox" id="admin_rep_view" checked data-role="admin"></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>Export Reports to Excel/PDF</td>
+                                <td class="permission-check"><input type="checkbox" id="admin_rep_export" checked data-role="admin"></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>Schedule Automated Reports</td>
+                                <td></td>
+                                <td class="permission-check"><input type="checkbox" id="admin_rep_schedule" checked data-role="admin"></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>Share Reports with Users</td>
+                                <td></td>
+                                <td></td>
+                                <td class="permission-check"><input type="checkbox" id="admin_rep_share" checked data-role="admin"></td>
+                                <td></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>Archive / Delete Old Reports</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="permission-check"><input type="checkbox" id="admin_rep_delete" checked data-role="admin"></td>
+                            </tr>
+
+                            <!-- MASTERS SECTION -->
+                            <tr class="permission-category">
+                                <td colspan="5">⭐ Masters & Configuration</td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>View Masters & Settings</td>
+                                <td class="permission-check"><input type="checkbox" id="admin_mas_view" checked data-role="admin"></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>Create Masters (Drug Item)</td>
+                                <td></td>
+                                <td class="permission-check"><input type="checkbox" id="admin_mas_create" checked data-role="admin"></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>Edit Masters & Properties</td>
+                                <td></td>
+                                <td></td>
+                                <td class="permission-check"><input type="checkbox" id="admin_mas_edit" checked data-role="admin"></td>
+                                <td></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>Delete Masters/Items</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="permission-check"><input type="checkbox" id="admin_mas_delete" checked data-role="admin"></td>
+                            </tr>
+
+                            <!-- ACCOUNTS SECTION -->
+                            <tr class="permission-category">
+                                <td colspan="5">💰 Accounts & Financial</td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>View Accounts & Ledgers</td>
+                                <td class="permission-check"><input type="checkbox" id="admin_acc_view" checked data-role="admin"></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>Create Account / Counter</td>
+                                <td></td>
+                                <td class="permission-check"><input type="checkbox" id="admin_acc_create" checked data-role="admin"></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>Edit Account Details</td>
+                                <td></td>
+                                <td></td>
+                                <td class="permission-check"><input type="checkbox" id="admin_acc_edit" checked data-role="admin"></td>
+                                <td></td>
+                            </tr>
+
+                            <!-- RETURNS SECTION -->
+                            <tr class="permission-category">
+                                <td colspan="5">↩️ Returns & Adjustments</td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>View Return Requests</td>
+                                <td class="permission-check"><input type="checkbox" id="admin_ret_view" checked data-role="admin"></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>Process & Approve Returns</td>
+                                <td></td>
+                                <td class="permission-check"><input type="checkbox" id="admin_ret_create" checked data-role="admin"></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+
+                            <!-- USERS SECTION -->
+                            <tr class="permission-category">
+                                <td colspan="5">👥 User Management</td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>View Users & Roles</td>
+                                <td class="permission-check"><input type="checkbox" id="admin_usr_view" checked data-role="admin"></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>Create New User</td>
+                                <td></td>
+                                <td class="permission-check"><input type="checkbox" id="admin_usr_create" checked data-role="admin"></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>Edit User & Role Assignment</td>
+                                <td></td>
+                                <td></td>
+                                <td class="permission-check"><input type="checkbox" id="admin_usr_edit" checked data-role="admin"></td>
+                                <td></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>Delete / Deactivate User</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="permission-check"><input type="checkbox" id="admin_usr_delete" checked data-role="admin"></td>
+                            </tr>
+
+                            <!-- SETTINGS SECTION -->
+                            <tr class="permission-category">
+                                <td colspan="5">⚙️ System Settings</td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>View System Settings</td>
+                                <td class="permission-check"><input type="checkbox" id="admin_set_view" checked data-role="admin"></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>Edit System Settings</td>
+                                <td></td>
+                                <td></td>
+                                <td class="permission-check"><input type="checkbox" id="admin_set_edit" checked data-role="admin"></td>
+                                <td></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>View Activity Logs</td>
+                                <td class="permission-check"><input type="checkbox" id="admin_set_logs" checked data-role="admin"></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr class="permission-item">
+                                <td>Backup & Restore Data</td>
+                                <td></td>
+                                <td class="permission-check"><input type="checkbox" id="admin_set_backup" checked data-role="admin"></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Permission Statistics -->
+            <div class="permission-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="adminPermCount">32</div>
+                    <div class="stat-label">Admin Permissions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="managerPermCount">18</div>
+                    <div class="stat-label">Manager Permissions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="pharmacistPermCount">12</div>
+                    <div class="stat-label">Pharmacist Permissions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="cashierPermCount">8</div>
+                    <div class="stat-label">Cashier Permissions</div>
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="card" style="margin-top: var(--spacing-xl); background: var(--color-bg-light);">
+                <h3 class="card-title">Legend</h3>
+                <div class="card-body">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-lg);">
+                        <div>
+                            <p style="font-size: 12px; color: var(--color-text-light); margin-bottom: var(--spacing-sm);">👑 Admin</p>
+                            <p style="margin: 0; font-size: 13px;">Full system access. Can manage all features, users, and settings.</p>
+                        </div>
+                        <div>
+                            <p style="font-size: 12px; color: var(--color-text-light); margin-bottom: var(--spacing-sm);">💼 Manager</p>
+                            <p style="margin: 0; font-size: 13px;">Can manage inventory, billing, and reports. Limited user management.</p>
+                        </div>
+                        <div>
+                            <p style="font-size: 12px; color: var(--color-text-light); margin-bottom: var(--spacing-sm);">💊 Pharmacist</p>
+                            <p style="margin: 0; font-size: 13px;">Can view/manage inventory, create bills, and manage batches & expiry.</p>
+                        </div>
+                        <div>
+                            <p style="font-size: 12px; color: var(--color-text-light); margin-bottom: var(--spacing-sm);">🛒 Cashier</p>
+                            <p style="margin: 0; font-size: 13px;">Can create bills and view inventory. No deletion or settings access.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        const permissionPresets = {
+            admin: {
+                bill: { view: true, create: true, edit: true, delete: true, print: true },
+                inv: { view: true, create: true, edit: true, delete: true, adjust: true },
+                rep: { view: true, export: true, schedule: true, share: true, delete: true },
+                mas: { view: true, create: true, edit: true, delete: true },
+                acc: { view: true, create: true, edit: true },
+                ret: { view: true, create: true },
+                usr: { view: true, create: true, edit: true, delete: true },
+                set: { view: true, edit: true, logs: true, backup: true }
+            },
+            manager: {
+                bill: { view: true, create: true, edit: true, delete: false, print: true },
+                inv: { view: true, create: true, edit: true, delete: false, adjust: true },
+                rep: { view: true, export: true, schedule: false, share: true, delete: false },
+                mas: { view: true, create: true, edit: true, delete: false },
+                acc: { view: true, create: false, edit: true },
+                ret: { view: true, create: true },
+                usr: { view: true, create: false, edit: false, delete: false },
+                set: { view: true, edit: false, logs: true, backup: false }
+            },
+            pharmacist: {
+                bill: { view: true, create: true, edit: false, delete: false, print: true },
+                inv: { view: true, create: false, edit: false, delete: false, adjust: true },
+                rep: { view: true, export: false, schedule: false, share: false, delete: false },
+                mas: { view: true, create: false, edit: false, delete: false },
+                acc: { view: false, create: false, edit: false },
+                ret: { view: true, create: false },
+                usr: { view: false, create: false, edit: false, delete: false },
+                set: { view: false, edit: false, logs: false, backup: false }
+            },
+            cashier: {
+                bill: { view: true, create: true, edit: false, delete: false, print: true },
+                inv: { view: true, create: false, edit: false, delete: false, adjust: false },
+                rep: { view: false, export: false, schedule: false, share: false, delete: false },
+                mas: { view: false, create: false, edit: false, delete: false },
+                acc: { view: false, create: false, edit: false },
+                ret: { view: false, create: false },
+                usr: { view: false, create: false, edit: false, delete: false },
+                set: { view: false, edit: false, logs: false, backup: false }
+            }
+        };
+
+        function switchRole(btn, role) {
+            document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            updatePermissionDisplay(role);
+        }
+
+        function updatePermissionDisplay(role) {
+            document.querySelectorAll('.permission-check input').forEach(input => {
+                const checked = input.id.startsWith(role + '_');
+                if (checked) {
+                    input.style.display = 'inline-block';
+                } else {
+                    input.style.display = 'none';
+                }
+            });
+        }
+
+        function applyPreset(role) {
+            const preset = permissionPresets[role];
+            Object.entries(preset).forEach(([category, perms]) => {
+                Object.entries(perms).forEach(([perm, checked]) => {
+                    const id = `${role}_${category}_${perm}`;
+                    const elem = document.getElementById(id);
+                    if (elem) elem.checked = checked;
+                });
+            });
+            const alert = document.createElement('div');
+            alert.className = 'alert alert-success alert-toast';
+            alert.innerHTML = `<span class="alert-icon">✓</span><p class="alert-message">Preset applied for ${role.charAt(0).toUpperCase() + role.slice(1)}!</p>`;
+            document.body.appendChild(alert);
+            setTimeout(() => alert.remove(), 3000);
+        }
+
+        function savePermissions() {
+            const alert = document.createElement('div');
+            alert.className = 'alert alert-success alert-toast';
+            alert.innerHTML = `<span class="alert-icon">✓</span><p class="alert-message">Permissions saved successfully!</p>`;
+            document.body.appendChild(alert);
+            setTimeout(() => alert.remove(), 3000);
+        }
+
+        function resetToDefaults() {
+            if (confirm('Reset all permissions to default values?')) {
+                applyPreset('admin');
+                applyPreset('manager');
+                applyPreset('pharmacist');
+                applyPreset('cashier');
+            }
+        }
+
+        document.getElementById('sidebarToggle')?.addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('mobile-open');
+        });
+
+        document.getElementById('userToggle')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.getElementById('userMenu').classList.toggle('active');
+        });
+
+        document.addEventListener('click', () => {
+            document.getElementById('userMenu')?.classList.remove('active');
+        });
+
+        // Logout Handler
+        function handleLogout(event) {
+            event.preventDefault();
+            if (confirm('Are you sure you want to logout?')) {
+                fetch('http://localhost:5000/api/auth/logout', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                }).then(response => {
+                    if (response.ok) {
+                        window.location.href = '/homepage';
+                    } else {
+                        alert('Logout failed. Please try again.');
+                    }
+                }).catch(error => {
+                    console.error('Logout error:', error);
+                    alert('Logout error: ' + error.message);
+                });
+            }
+        }
+    </script>
+    <script src="system.js"></script>
+</body>
+</html>

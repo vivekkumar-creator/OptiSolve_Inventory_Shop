@@ -1,0 +1,6 @@
+{
+  "debug_traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Vivek\\Documents\\Workspace\\OptiSolve_Inventory_Shop\\app.py\", line 4868, in bootstrap_phase4_from_inventory\n    created = db.bootstrap_batches_from_inventory(user_id=uid)\n  File \"C:\\Users\\Vivek\\Documents\\Workspace\\OptiSolve_Inventory_Shop\\database.py\", line 1975, in bootstrap_batches_from_inventory\n    cursor.execute('''\n    ~~~~~~~~~~~~~~^^^^\n        INSERT INTO batch_ledger\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<2 lines>...\n        VALUES (?, ?, ?, NULL, ?, ?, ?, ?)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ''', (user_id, item_id, batch_number, expiry_date, qty, qty, status))\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.IntegrityError: NOT NULL constraint failed: batch_ledger.expiry_date\n",
+  "error": "Internal server error",
+  "exception": "NOT NULL constraint failed: batch_ledger.expiry_date",
+  "success": false
+}

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase Orders - OptiSolve</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .page-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #333;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            padding: 20px;
+        }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+        .tab-button {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        .tab-button.active {
+            color: #007bff;
+            border-bottom-color: #007bff;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #333;
+            font-size: 14px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .table thead {
+            background-color: #f9f9f9;
+        }
+        .table th,
+        .table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            font-size: 13px;
+        }
+        .table th {
+            font-weight: 600;
+            color: #333;
+        }
+        .table tr:hover {
+            background-color: #f5f5f5;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .status-draft {
+            background-color: #f0f0f0;
+            color: #666;
+        }
+        .status-approved {
+            background-color: #e3f2fd;
+            color: #1976d2;
+        }
+        .status-received {
+            background-color: #e8f5e9;
+            color: #388e3c;
+        }
+        .items-list {
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .item-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto;
+            gap: 10px;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .item-row:last-child {
+            border-bottom: none;
+        }
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn-remove {
+            background-color: #dc3545;
+            color: white;
+        }
+        .btn-remove:hover {
+            background-color: #c82333;
+        }
+        .summary-card {
+            background-color: #f9f9f9;
+            border-left: 4px solid #007bff;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+        }
+        .summary-label {
+            color: #666;
+            font-weight: 500;
+        }
+        .summary-value {
+            color: #333;
+            font-weight: 600;
+        }
+        .alert {
+            padding: 12px 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        .alert-info {
+            background-color: #e7f3ff;
+            color: #0066cc;
+            border-left: 4px solid #0066cc;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border-left: 4px solid #155724;
+        }
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #721c24;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-header {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .modal-close {
+            float: right;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+        .modal-close:hover {
+            color: #333;
+        }
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .item-row {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <div class="page-title">🛍️ Purchase Orders & GRN</div>
+            <button class="btn-primary" onclick="showNewPOModal()">+ New Purchase Order</button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab(event, 'po-tab')">Purchase Orders</button>
+            <button class="tab-button" onclick="switchTab(event, 'grn-tab')">GRN Receipt</button>
+            <button class="tab-button" onclick="switchTab(event, 'rates-tab')">Supplier Rates</button>
+        </div>
+
+        <!-- Purchase Orders Tab -->
+        <div id="po-tab" class="tab-content active">
+            <div class="card">
+                <h3>Purchase Orders</h3>
+                <div class="alert alert-info">📋 Create, manage, and track purchase orders from suppliers. Approve orders to send to suppliers.</div>
+                
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>PO Number</th>
+                            <th>Supplier</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="poListTable">
+                        <tr><td colspan="6" style="text-align: center; color: #999;">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- GRN Tab -->
+        <div id="grn-tab" class="tab-content">
+            <div class="card">
+                <h3>Goods Receipt Notes (GRN)</h3>
+                <div class="alert alert-info">📦 Receive goods from suppliers, validate batches, and track expiry dates. Finalize to auto-update inventory.</div>
+                
+                <button class="btn-primary" onclick="showNewGRNModal()" style="margin-bottom: 20px;">+ New GRN</button>
+                
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>GRN Number</th>
+                            <th>Supplier</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="grnListTable">
+                        <tr><td colspan="6" style="text-align: center; color: #999;">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Supplier Rates Tab -->
+        <div id="rates-tab" class="tab-content">
+            <div class="card">
+                <h3>Supplier Rates Master</h3>
+                <div class="alert alert-info">💰 Manage supplier-wise pricing, discounts, and minimum order quantities.</div>
+                
+                <button class="btn-primary" onclick="showRateModal()" style="margin-bottom: 20px;">+ Add Supplier Rate</button>
+                
+                <div id="ratesContainer">Loading rates...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New PO Modal -->
+    <div class="modal-overlay" id="poModal">
+        <div class="modal">
+            <span class="modal-close" onclick="closePOModal()">&times;</span>
+            <div class="modal-header">Create New Purchase Order</div>
+            
+            <div class="form-group">
+                <label>Supplier</label>
+                <select id="poSupplier" onchange="loadSupplierItems()">
+                    <option value="">Select Supplier</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>PO Date</label>
+                    <input type="date" id="poDate" value="">
+                </div>
+                <div class="form-group">
+                    <label>Expected Delivery Date</label>
+                    <input type="date" id="poDeliveryDate">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Items to Order</label>
+                <div id="poItems" class="items-list">
+                    <div style="color: #999; text-align: center; padding: 20px;">Select supplier first to add items</div>
+                </div>
+                <button class="btn-primary" onclick="addPOItem()" style="margin-top: 10px;">+ Add Item</button>
+            </div>
+
+            <div class="form-group">
+                <label>Notes</label>
+                <textarea id="poNotes" placeholder="Special instructions or notes..."></textarea>
+            </div>
+
+            <!-- Summary -->
+            <div class="summary-card">
+                <div class="summary-row">
+                    <span class="summary-label">Subtotal:</span>
+                    <span class="summary-value" id="poSubtotal">₹0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">GST:</span>
+                    <span class="summary-value" id="poGST">₹0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Total:</span>
+                    <span class="summary-value" id="poTotal" style="font-size: 16px;">₹0.00</span>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn-primary" onclick="createPO()">Create PO</button>
+                <button onclick="closePOModal()" style="padding: 10px 20px; border: 1px solid #ddd; border-radius: 4px; background: white; cursor: pointer;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- New GRN Modal -->
+    <div class="modal-overlay" id="grnModal">
+        <div class="modal">
+            <span class="modal-close" onclick="closeGRNModal()">&times;</span>
+            <div class="modal-header">Create New GRN</div>
+            
+            <div class="form-group">
+                <label>Supplier</label>
+                <select id="grnSupplier">
+                    <option value="">Select Supplier</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Link to PO (Optional)</label>
+                <select id="grnPO">
+                    <option value="">Select PO to link</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>GRN Date</label>
+                    <input type="date" id="grnDate" value="">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Items Received</label>
+                <div id="grnItems" class="items-list">
+                    <div style="color: #999; text-align: center; padding: 20px;">Add items below</div>
+                </div>
+                <button class="btn-primary" onclick="addGRNItem()" style="margin-top: 10px;">+ Add Item</button>
+            </div>
+
+            <div class="form-group">
+                <label>Notes</label>
+                <textarea id="grnNotes" placeholder="QC notes, damage details, etc..."></textarea>
+            </div>
+
+            <!-- Summary -->
+            <div class="summary-card">
+                <div class="summary-row">
+                    <span class="summary-label">Total Amount:</span>
+                    <span class="summary-value" id="grnTotal">₹0.00</span>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn-primary" onclick="createGRN()">Create GRN</button>
+                <button onclick="closeGRNModal()" style="padding: 10px 20px; border: 1px solid #ddd; border-radius: 4px; background: white; cursor: pointer;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rate Modal -->
+    <div class="modal-overlay" id="rateModal">
+        <div class="modal">
+            <span class="modal-close" onclick="closeRateModal()">&times;</span>
+            <div class="modal-header">Add Supplier Rate</div>
+            
+            <div class="form-group">
+                <label>Supplier</label>
+                <select id="rateSupplier">
+                    <option value="">Select Supplier</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Item</label>
+                <select id="rateItem">
+                    <option value="">Select Item</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Unit Cost</label>
+                    <input type="number" id="rateUnitCost" min="0" step="0.01" placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label>Min Order Qty</label>
+                    <input type="number" id="rateMinQty" min="0" step="0.01" placeholder="0">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Discount %</label>
+                    <input type="number" id="rateDiscount" min="0" max="100" step="0.01" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label>Effective From</label>
+                    <input type="date" id="rateEffectiveFrom">
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn-primary" onclick="saveRate()">Save Rate</button>
+                <button onclick="closeRateModal()" style="padding: 10px 20px; border: 1px solid #ddd; border-radius: 4px; background: white; cursor: pointer;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="purchase.js"></script>
+</body>
+</html>

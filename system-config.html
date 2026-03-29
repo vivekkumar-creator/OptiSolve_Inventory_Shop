@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Configuration - OptiSolve</title>
+    <link rel="stylesheet" href="system-base.css">
+    <link rel="stylesheet" href="system-layout.css">
+    <link rel="stylesheet" href="system-medical.css">
+    <style>
+        .config-section {
+            padding: var(--spacing-xl);
+            border-bottom: 2px solid var(--color-border);
+        }
+        .config-section:last-child {
+            border-bottom: none;
+        }
+        .config-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: var(--spacing-lg);
+        }
+        .config-subtitle {
+            font-size: 12px;
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-md);
+        }
+        .gst-slab-row {
+            display: grid;
+            grid-template-columns: 150px 1fr 100px;
+            gap: var(--spacing-md);
+            align-items: center;
+            padding: var(--spacing-md);
+            background: var(--color-bg-light);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-md);
+        }
+        .gst-slab-delete {
+            justify-self: end;
+        }
+        .toggle-group {
+            display: flex;
+            gap: var(--spacing-lg);
+            align-items: center;
+            padding: var(--spacing-lg);
+            background: var(--color-bg-light);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-md);
+        }
+        .toggle-group-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text);
+            min-width: 200px;
+        }
+        .form-switch {
+            position: relative;
+            width: 50px;
+            height: 24px;
+            background: var(--color-border);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background var(--transition);
+        }
+        .form-switch.active {
+            background: var(--color-success);
+        }
+        .toggle-description {
+            font-size: 12px;
+            color: var(--color-text-light);
+            margin-left: auto;
+        }
+        .units-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+        .unit-chip {
+            padding: var(--spacing-md);
+            background: var(--color-bg-light);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            position: relative;
+        }
+        .unit-chip:hover {
+            border-color: var(--color-primary);
+        }
+        .unit-chip .unit-delete {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            display: none;
+        }
+        .unit-chip:hover .unit-delete {
+            display: block;
+        }
+        .business-rule-row {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: var(--spacing-lg);
+            padding: var(--spacing-md);
+            background: var(--color-bg-light);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-md);
+            align-items: center;
+        }
+        .rule-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+        .rule-input {
+            display: flex;
+            gap: var(--spacing-sm);
+            align-items: center;
+        }
+        .rule-input input {
+            max-width: 120px;
+        }
+        .rule-unit {
+            font-size: 12px;
+            color: var(--color-text-light);
+        }
+        .alert-box {
+            padding: var(--spacing-lg);
+            background: #FFF8ED;
+            border-left: 4px solid #F97316;
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-lg);
+            font-size: 13px;
+            color: #7C2D12;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation Bar -->
+    <header class="app-header">
+        <div class="header-left">
+            <button class="header-burger" id="sidebarToggle" title="Toggle Menu">☰</button>
+            <a href="index.html" class="header-logo">OptiSolve</a>
+            <div class="header-shop">
+                <p class="header-shop-name">System Administration</p>
+                <p class="header-shop-type">Medical Inventory Management</p>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="header-tools">
+                <button class="header-tool-btn" title="Help & Support">❓</button>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar">AU</div>
+                <div class="user-info">
+                    <p class="user-name">Admin User</p>
+                    <p class="user-role">Super Admin</p>
+                </div>
+                <div class="dropdown">
+                    <button class="user-menu-toggle" id="userToggle">▼</button>
+                    <div class="dropdown-menu" id="userMenu">
+                        <a href="#" class="dropdown-item">👤 Profile</a>
+                        <a href="#" class="dropdown-item danger" id="logoutBtn" onclick="handleLogout(event)">🚪 Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <h2>OptiSolve</h2>
+                <p class="brand-tagline">System Admin</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="system-dashboard.html" class="menu-link">
+                        <span class="menu-icon">📊</span>
+                        <span class="menu-label">Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-company.html" class="menu-link">
+                        <span class="menu-icon">🏢</span>
+                        <span class="menu-label">Company</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-shops.html" class="menu-link">
+                        <span class="menu-icon">🏪</span>
+                        <span class="menu-label">Shops</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-users.html" class="menu-link">
+                        <span class="menu-icon">👥</span>
+                        <span class="menu-label">Users</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-roles.html" class="menu-link">
+                        <span class="menu-icon">🔐</span>
+                        <span class="menu-label">Roles & Permissions</span>
+                    </a>
+                </li>
+                <li class="menu-item active">
+                    <a href="system-config.html" class="menu-link">
+                        <span class="menu-icon">⚙️</span>
+                        <span class="menu-label">Configuration</span>
+                    </a>
+                </li>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="app-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">System Configuration</h1>
+                    <p class="page-subtitle">Tax settings, inventory rules, and business configurations</p>
+                </div>
+                <div class="page-header-actions">
+                    <button class="btn btn-outline" onclick="resetConfig()">↻ Reset to Defaults</button>
+                    <button class="btn btn-primary" onclick="saveConfig()">💾 Save Changes</button>
+                </div>
+            </div>
+
+            <!-- GST Configuration -->
+            <div class="card">
+                <div class="config-section">
+                    <div class="config-title">🧾 GST Tax Slabs</div>
+                    <p class="config-subtitle">Configure applicable GST rates for your medical practice</p>
+                    
+                    <div class="gst-slab-row">
+                        <div style="font-weight: 600;">0% (Exempt)</div>
+                        <input type="text" class="form-input" value="Essential medicines (WHO list)" placeholder="Category...">
+                        <input type="number" class="form-input" value="0" min="0" max="100" step="0.01">
+                    </div>
+
+                    <div class="gst-slab-row">
+                        <div style="font-weight: 600;">5% (Low)</div>
+                        <input type="text" class="form-input" value="OTC and basic medicines" placeholder="Category...">
+                        <input type="number" class="form-input" value="5" min="0" max="100" step="0.01">
+                    </div>
+
+                    <div class="gst-slab-row">
+                        <div style="font-weight: 600;">12% (Mid)</div>
+                        <input type="text" class="form-input" value="Premium branded drugs" placeholder="Category...">
+                        <input type="number" class="form-input" value="12" min="0" max="100" step="0.01">
+                    </div>
+
+                    <div class="gst-slab-row">
+                        <div style="font-weight: 600;">18% (High)</div>
+                        <input type="text" class="form-input" value="Special/imported medicines" placeholder="Category...">
+                        <input type="number" class="form-input" value="18" min="0" max="100" step="0.01">
+                    </div>
+
+                    <button class="btn btn-outline btn-sm" onclick="addGSTSlab()">+ Add Custom Slab</button>
+                </div>
+            </div>
+
+            <!-- Batch & Expiry Settings -->
+            <div class="card">
+                <div class="config-section">
+                    <div class="config-title">📦 Batch & Expiry Management</div>
+                    <p class="config-subtitle">Configure batch tracking and expiry alerts</p>
+                    
+                    <div class="toggle-group">
+                        <span class="toggle-group-label">🔄 Enable Batch Tracking</span>
+                        <button class="form-switch active" id="batchToggle" onclick="this.classList.toggle('active')"></button>
+                        <span class="toggle-description">Track medicine batches and serial numbers</span>
+                    </div>
+
+                    <div class="toggle-group">
+                        <span class="toggle-group-label">⏰ Enable Expiry Alerts</span>
+                        <button class="form-switch active" id="expiryToggle" onclick="this.classList.toggle('active')"></button>
+                        <span class="toggle-description">Alert before medicines expire</span>
+                    </div>
+
+                    <div class="alert-box">
+                        ⚠️ Alert Days Configuration: Set the number of days before expiry to trigger alerts
+                    </div>
+
+                    <div class="business-rule-row">
+                        <div class="rule-label">Alert before 30 days</div>
+                        <div class="rule-input">
+                            <input type="checkbox" class="form-check-input" checked>
+                            <span class="rule-unit">Show yellow alert for medicines expiring in 30 days</span>
+                        </div>
+                    </div>
+
+                    <div class="business-rule-row">
+                        <div class="rule-label">Alert before 60 days</div>
+                        <div class="rule-input">
+                            <input type="checkbox" class="form-check-input" checked>
+                            <span class="rule-unit">Show orange alert for medicines expiring in 60 days</span>
+                        </div>
+                    </div>
+
+                    <div class="business-rule-row">
+                        <div class="rule-label">Alert before 90 days</div>
+                        <div class="rule-input">
+                            <input type="checkbox" class="form-check-input">
+                            <span class="rule-unit">Show red alert for medicines expiring in 90 days</span>
+                        </div>
+                    </div>
+
+                    <div class="business-rule-row">
+                        <div class="rule-label">Auto-hide expired items</div>
+                        <div class="rule-input">
+                            <input type="checkbox" class="form-check-input" checked>
+                            <span class="rule-unit">Automatically hide expired items from sale</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Units Master -->
+            <div class="card">
+                <div class="config-section">
+                    <div class="config-title">📏 Units of Measurement</div>
+                    <p class="config-subtitle">Pre-defined units for inventory management</p>
+                    
+                    <div class="units-grid">
+                        <div class="unit-chip">
+                            Piece (Pc)
+                            <span class="unit-delete" onclick="deleteUnit(this)">×</span>
+                        </div>
+                        <div class="unit-chip">
+                            Strip (Str)
+                            <span class="unit-delete" onclick="deleteUnit(this)">×</span>
+                        </div>
+                        <div class="unit-chip">
+                            Bottle (Bot)
+                            <span class="unit-delete" onclick="deleteUnit(this)">×</span>
+                        </div>
+                        <div class="unit-chip">
+                            Vial (V)
+                            <span class="unit-delete" onclick="deleteUnit(this)">×</span>
+                        </div>
+                        <div class="unit-chip">
+                            Carton (Ctn)
+                            <span class="unit-delete" onclick="deleteUnit(this)">×</span>
+                        </div>
+                        <div class="unit-chip">
+                            Box (Box)
+                            <span class="unit-delete" onclick="deleteUnit(this)">×</span>
+                        </div>
+                        <div class="unit-chip">
+                            Ounce (Oz)
+                            <span class="unit-delete" onclick="deleteUnit(this)">×</span>
+                        </div>
+                        <div class="unit-chip">
+                            Gram (g)
+                            <span class="unit-delete" onclick="deleteUnit(this)">×</span>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: var(--spacing-md);">
+                        <input type="text" class="form-input" id="newUnit" placeholder="New unit name (e.g., Jar)">
+                        <button class="btn btn-outline btn-sm" onclick="addUnit()">Add Unit</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Packing Types -->
+            <div class="card">
+                <div class="config-section">
+                    <div class="config-title">📫 Packing Types</div>
+                    <p class="config-subtitle">Standard packaging formats for medicines</p>
+                    
+                    <div class="units-grid">
+                        <div class="unit-chip">
+                            Blister Strip
+                            <span class="unit-delete" onclick="deleteUnit(this)">×</span>
+                        </div>
+                        <div class="unit-chip">
+                            Glass Bottle
+                            <span class="unit-delete" onclick="deleteUnit(this)">×</span>
+                        </div>
+                        <div class="unit-chip">
+                            PET Jar
+                            <span class="unit-delete" onclick="deleteUnit(this)">×</span>
+                        </div>
+                        <div class="unit-chip">
+                            Aluminium Tube
+                            <span class="unit-delete" onclick="deleteUnit(this)">×</span>
+                        </div>
+                        <div class="unit-chip">
+                            Plastic Container
+                            <span class="unit-delete" onclick="deleteUnit(this)">×</span>
+                        </div>
+                        <div class="unit-chip">
+                            Sachet
+                            <span class="unit-delete" onclick="deleteUnit(this)">×</span>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: var(--spacing-md);">
+                        <input type="text" class="form-input" id="newPacking" placeholder="New packing type">
+                        <button class="btn btn-outline btn-sm" onclick="addPacking()">Add Type</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Business Rules -->
+            <div class="card">
+                <div class="config-section">
+                    <div class="config-title">💼 Business Rules</div>
+                    <p class="config-subtitle">Default business policies and limits</p>
+
+                    <div class="business-rule-row">
+                        <div class="rule-label">Default Credit Limit</div>
+                        <div class="rule-input">
+                            <span class="rule-unit">₹</span>
+                            <input type="number" class="form-input" value="50000" placeholder="0">
+                            <span class="rule-unit">for new customers</span>
+                        </div>
+                    </div>
+
+                    <div class="business-rule-row">
+                        <div class="rule-label">Return Validity Days</div>
+                        <div class="rule-input">
+                            <input type="number" class="form-input" value="7" placeholder="0">
+                            <span class="rule-unit">days from purchase to return</span>
+                        </div>
+                    </div>
+
+                    <div class="business-rule-row">
+                        <div class="rule-label">Min Order Value</div>
+                        <div class="rule-input">
+                            <span class="rule-unit">₹</span>
+                            <input type="number" class="form-input" value="100" placeholder="0">
+                            <span class="rule-unit">minimum per transaction</span>
+                        </div>
+                    </div>
+
+                    <div class="toggle-group">
+                        <span class="toggle-group-label">Allow Backdated Bills</span>
+                        <button class="form-switch" id="backdateToggle" onclick="this.classList.toggle('active')"></button>
+                        <span class="toggle-description">Permit billing for past transactions</span>
+                    </div>
+
+                    <div class="toggle-group">
+                        <span class="toggle-group-label">Require Bill Approval</span>
+                        <button class="form-switch active" id="approvalToggle" onclick="this.classList.toggle('active')"></button>
+                        <span class="toggle-description">Bills need manager approval before finalization</span>
+                    </div>
+
+                    <div class="toggle-group">
+                        <span class="toggle-group-label">Auto-generate Purchase Orders</span>
+                        <button class="form-switch" id="poToggle" onclick="this.classList.toggle('active')"></button>
+                        <span class="toggle-description">Create POs when stock falls below reorder point</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Discount Configuration -->
+            <div class="card">
+                <div class="config-section">
+                    <div class="config-title">🏷️ Standard Discount Rates by Role</div>
+                    <p class="config-subtitle">Default discount percentage for each user role</p>
+
+                    <div class="business-rule-row">
+                        <div class="rule-label">Pharmacist Discount</div>
+                        <div class="rule-input">
+                            <input type="number" class="form-input" value="5" min="0" max="100" step="0.1" placeholder="0">
+                            <span class="rule-unit">%</span>
+                        </div>
+                    </div>
+
+                    <div class="business-rule-row">
+                        <div class="rule-label">Manager Discount</div>
+                        <div class="rule-input">
+                            <input type="number" class="form-input" value="10" min="0" max="100" step="0.1" placeholder="0">
+                            <span class="rule-unit">%</span>
+                        </div>
+                    </div>
+
+                    <div class="business-rule-row">
+                        <div class="rule-label">Cashier Discount (Max)</div>
+                        <div class="rule-input">
+                            <input type="number" class="form-input" value="2" min="0" max="100" step="0.1" placeholder="0">
+                            <span class="rule-unit">%</span>
+                        </div>
+                    </div>
+
+                    <div class="toggle-group">
+                        <span class="toggle-group-label">Require Approval for Discounts above 10%</span>
+                        <button class="form-switch active" id="discountToggle" onclick="this.classList.toggle('active')"></button>
+                        <span class="toggle-description">Higher discounts need manager approval</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backup & Data -->
+            <div class="card">
+                <div class="config-section">
+                    <div class="config-title">💾 Backup & Data Management</div>
+                    <p class="config-subtitle">Database backups and data retention policies</p>
+
+                    <div style="padding: var(--spacing-lg); background: var(--color-bg-light); border-radius: var(--radius-md); margin-bottom: var(--spacing-lg);">
+                        <p style="margin: 0 0 var(--spacing-md); font-size: 12px; font-weight: 600;">Last Backup: <span style="color: var(--color-success);">Today, 02:30 AM</span></p>
+                        <p style="margin: 0; font-size: 12px; color: var(--color-text-light);">Next scheduled backup: Tomorrow, 02:30 AM</p>
+                    </div>
+
+                    <button class="btn btn-outline" onclick="runBackup()">💾 Run Backup Now</button>
+
+                    <div style="margin-top: var(--spacing-xl);">
+                        <h4 style="margin-bottom: var(--spacing-md);">Backup Frequency</h4>
+                        <select class="form-select">
+                            <option>Daily (at 2:30 AM)</option>
+                            <option>Every 6 Hours</option>
+                            <option>Weekly (Sunday at 2:30 AM)</option>
+                            <option>Monthly (1st of month at 2:30 AM)</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-top: var(--spacing-xl);">
+                        <h4 style="margin-bottom: var(--spacing-md);">Backup Retention</h4>
+                        <div class="business-rule-row">
+                            <div class="rule-label">Keep backups for</div>
+                            <div class="rule-input">
+                                <input type="number" class="form-input" value="30" placeholder="0">
+                                <span class="rule-unit">days (auto-delete older)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: var(--spacing-xl);">
+                        <h4 style="margin-bottom: var(--spacing-md);">Data Export</h4>
+                        <button class="btn btn-outline" onclick="exportData()">📥 Export All Data (CSV/Excel)</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function saveConfig() {
+            const alert = document.createElement('div');
+            alert.className = 'alert alert-success alert-toast';
+            alert.innerHTML = `<span class="alert-icon">✓</span><p class="alert-message">Configuration saved successfully!</p>`;
+            document.body.appendChild(alert);
+            setTimeout(() => alert.remove(), 3000);
+        }
+
+        function resetConfig() {
+            if (confirm('Reset all settings to factory defaults?')) {
+                location.reload();
+            }
+        }
+
+        function addGSTSlab() {
+            const alert = document.createElement('div');
+            alert.className = 'alert alert-success alert-toast';
+            alert.innerHTML = `<span class="alert-icon">✓</span><p class="alert-message">GST slab added!</p>`;
+            document.body.appendChild(alert);
+            setTimeout(() => alert.remove(), 3000);
+        }
+
+        function deleteUnit(elem) {
+            elem.parentElement.remove();
+        }
+
+        function addUnit() {
+            const name = document.getElementById('newUnit').value;
+            if (!name) return;
+            const units = document.querySelector('.units-grid');
+            const chip = document.createElement('div');
+            chip.className = 'unit-chip';
+            chip.innerHTML = `${name}<span class="unit-delete" onclick="deleteUnit(this)">×</span>`;
+            units.appendChild(chip);
+            document.getElementById('newUnit').value = '';
+        }
+
+        function addPacking() {
+            const name = document.getElementById('newPacking').value;
+            if (!name) return;
+            const alert = document.createElement('div');
+            alert.className = 'alert alert-success alert-toast';
+            alert.innerHTML = `<span class="alert-icon">✓</span><p class="alert-message">Packing type added!</p>`;
+            document.body.appendChild(alert);
+            setTimeout(() => alert.remove(), 3000);
+            document.getElementById('newPacking').value = '';
+        }
+
+        function runBackup() {
+            const alert = document.createElement('div');
+            alert.className = 'alert alert-success alert-toast';
+            alert.innerHTML = `<span class="alert-icon">✓</span><p class="alert-message">Backup started! This may take a few minutes...</p>`;
+            document.body.appendChild(alert);
+            setTimeout(() => alert.remove(), 3000);
+        }
+
+        function exportData() {
+            const alert = document.createElement('div');
+            alert.className = 'alert alert-success alert-toast';
+            alert.innerHTML = `<span class="alert-icon">✓</span><p class="alert-message">Data export started! File will download shortly...</p>`;
+            document.body.appendChild(alert);
+            setTimeout(() => alert.remove(), 3000);
+        }
+
+        document.getElementById('sidebarToggle')?.addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('mobile-open');
+        });
+
+        document.getElementById('userToggle')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.getElementById('userMenu').classList.toggle('active');
+        });
+
+        document.addEventListener('click', () => {
+            document.getElementById('userMenu')?.classList.remove('active');
+        });
+
+        // Logout Handler
+        function handleLogout(event) {
+            event.preventDefault();
+            if (confirm('Are you sure you want to logout?')) {
+                fetch('http://localhost:5000/api/auth/logout', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                }).then(response => {
+                    if (response.ok) {
+                        window.location.href = '/homepage';
+                    } else {
+                        alert('Logout failed. Please try again.');
+                    }
+                }).catch(error => {
+                    console.error('Logout error:', error);
+                    alert('Logout error: ' + error.message);
+                });
+            }
+        }
+    </script>
+    <script src="system.js"></script>
+</body>
+</html>

@@ -74,15 +74,15 @@ class MedicalInventoryOptimizer:
             annual_demand: Forecasted annual demand
             strategy: 'eoq', 'periodic_monthly', 'periodic_quarterly', 'periodic_biannual', 'min_max', 'ven_critical'
             ordering_cost: Fixed cost per order
-            holding_cost_rate: Holding cost as % of unit cost
+            holding_cost_rate: Holding cost as % of unit cost (e.g., 0.2 = 20%)
             unit_cost: Unit cost of item
         """
-        holding_cost = unit_cost * holding_cost_rate
+        holding_cost_per_unit = unit_cost * holding_cost_rate
         
         if strategy == 'eoq':
             # Standard EOQ formula
-            if holding_cost > 0:
-                eoq = math.sqrt((2 * annual_demand * ordering_cost) / holding_cost)
+            if holding_cost_per_unit > 0:
+                eoq = math.sqrt((2 * annual_demand * ordering_cost) / holding_cost_per_unit)
                 return round(eoq, 2)
             return annual_demand / 12  # Fallback to monthly
         
@@ -139,9 +139,12 @@ class MedicalInventoryOptimizer:
             or ''
         )
         lead_time = item_data.get('lead_time', item_data.get('lead_time_days', 5))
-        demand_std = item_data.get('demand_std', annual_demand * 0.2 / 365)  # Daily std
+        # demand_std from callers is annual std; convert to daily for safety stock formula
+        annual_demand_std = item_data.get('demand_std', annual_demand * 0.2)
+        demand_std = annual_demand_std / math.sqrt(365)  # Daily std
         ordering_cost = item_data.get('ordering_cost', 100)
-        holding_cost = item_data.get('holding_cost', unit_cost * 0.2)
+        holding_cost_rate = item_data.get('holding_cost', 0.2)  # This is the rate (e.g., 0.2 = 20%)
+        holding_cost_per_unit = unit_cost * holding_cost_rate  # Annual holding cost per unit
         
         # Classify item
         ven_class = MedicalInventoryOptimizer.classify_ven(item_name)
@@ -156,26 +159,34 @@ class MedicalInventoryOptimizer:
         
         # Calculate order quantity
         order_qty = MedicalInventoryOptimizer.calculate_order_quantity(
-            annual_demand, strategy, ordering_cost, 0.2, unit_cost
+            annual_demand, strategy, ordering_cost, holding_cost_rate, unit_cost
         )
         
         # Calculate safety stock
         z_scores = {0.90: 1.28, 0.95: 1.645, 0.99: 2.33}
         z = z_scores.get(service_level, 1.645)
         safety_stock = z * demand_std * math.sqrt(lead_time)
+        # Safety stock is a physical unit count — always round up to nearest whole unit,
+        # with a minimum of 1 (can't hold fractional inventory).
+        safety_stock = max(math.ceil(safety_stock), 1)
         
         # Calculate reorder point
         daily_demand = annual_demand / 365
         reorder_point = (daily_demand * lead_time) + safety_stock
         
-        # Calculate total cost
+        # Calculate costs
         if order_qty > 0:
             ordering_cost_total = (annual_demand / order_qty) * ordering_cost
-            holding_cost_total = (order_qty / 2) * holding_cost
+            holding_cost_total = (order_qty / 2) * holding_cost_per_unit
             purchase_cost = annual_demand * unit_cost
-            total_cost = ordering_cost_total + holding_cost_total + purchase_cost
+            optimization_cost = ordering_cost_total + holding_cost_total  # Just ordering + holding
+            total_cost = optimization_cost + purchase_cost  # Total including purchase
         else:
-            total_cost = annual_demand * unit_cost
+            ordering_cost_total = 0
+            holding_cost_total = 0
+            purchase_cost = annual_demand * unit_cost
+            optimization_cost = 0
+            total_cost = purchase_cost
         
         # Generate recommendation
         recommendation = MedicalInventoryOptimizer._generate_recommendation(
@@ -184,11 +195,16 @@ class MedicalInventoryOptimizer:
         
         return {
             'item_name': item_name,
+            'unit_cost': round(unit_cost, 2),
             'order_quantity': round(order_qty, 2),
             'reorder_point': round(reorder_point, 2),
-            'safety_stock': round(safety_stock, 2),
+            'safety_stock': int(safety_stock),
             'ven_class': ven_class,
             'service_level': service_level,
+            'ordering_cost': round(ordering_cost_total, 2),
+            'holding_cost': round(holding_cost_total, 2),
+            'optimization_cost': round(optimization_cost, 2),  # Ordering + Holding only
+            'purchase_cost': round(purchase_cost, 2),
             'total_annual_cost': round(total_cost, 2),
             'orders_per_year': round(annual_demand / order_qty, 2) if order_qty > 0 else 0,
             'recommendation': recommendation,

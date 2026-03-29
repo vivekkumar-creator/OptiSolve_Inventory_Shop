@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Settings - OptiSolve</title>
+    <link rel="stylesheet" href="system-base.css">
+    <link rel="stylesheet" href="system-layout.css">
+    <link rel="stylesheet" href="system-medical.css">
+</head>
+<body>
+    <!-- Header Navigation Bar -->
+    <header class="app-header">
+        <div class="header-left">
+            <button class="header-burger" id="sidebarToggle" title="Toggle Menu">☰</button>
+            <a href="index.html" class="header-logo">OptiSolve</a>
+            <div class="header-shop">
+                <p class="header-shop-name">System Administration</p>
+                <p class="header-shop-type">Medical Inventory Management</p>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="header-tools">
+                <button class="header-tool-btn" title="Help & Support">❓</button>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar" title="Admin User">AU</div>
+                <div class="user-info">
+                    <p class="user-name">Admin User</p>
+                    <p class="user-role">Super Admin</p>
+                </div>
+                <div class="dropdown">
+                    <button class="user-menu-toggle" id="userToggle">▼</button>
+                    <div class="dropdown-menu" id="userMenu">
+                        <a href="#" class="dropdown-item">👤 Profile</a>
+                        <a href="#" class="dropdown-item">⚙️ Settings</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item danger" id="logoutBtn" onclick="handleLogout(event)">🚪 Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <h2>OptiSolve</h2>
+                <p class="brand-tagline">System Admin</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="system-dashboard.html" class="menu-link">
+                        <span class="menu-icon">📊</span>
+                        <span class="menu-label">Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item active">
+                    <a href="system-company.html" class="menu-link">
+                        <span class="menu-icon">🏢</span>
+                        <span class="menu-label">Company</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-shops.html" class="menu-link">
+                        <span class="menu-icon">🏪</span>
+                        <span class="menu-label">Shops</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-users.html" class="menu-link">
+                        <span class="menu-icon">👥</span>
+                        <span class="menu-label">Users</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-roles.html" class="menu-link">
+                        <span class="menu-icon">🔐</span>
+                        <span class="menu-label">Roles & Permissions</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="system-config.html" class="menu-link">
+                        <span class="menu-icon">⚙️</span>
+                        <span class="menu-label">Configuration</span>
+                    </a>
+                </li>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="app-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Company Settings</h1>
+                    <p class="page-subtitle">Manage your business profile and legal information</p>
+                </div>
+            </div>
+
+            <!-- Alert for License Alert -->
+            <div class="alert alert-warning" style="margin-bottom: var(--spacing-2xl);">
+                <span class="alert-icon">⚠️</span>
+                <p class="alert-message"><strong>License Renewal:</strong> Your drug license expires in 68 days. Please renew before 31-Dec-2026.</p>
+            </div>
+
+            <!-- Company Information Card -->
+            <div class="card" style="max-width: 900px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-lg);">
+                    <h3 class="card-title" style="margin: 0;">Company Information</h3>
+                    <button class="btn btn-secondary btn-sm" onclick="toggleEditMode()">✏️ Edit</button>
+                </div>
+
+                <div class="card-body">
+                    <form id="companyForm" class="grid-2">
+                        <!-- Business Name -->
+                        <div class="form-group">
+                            <label class="form-label">Business Name <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="businessName" placeholder="Your pharmacy name" value="Demo Medical Shop" disabled>
+                        </div>
+
+                        <!-- Owner Name -->
+                        <div class="form-group">
+                            <label class="form-label">Owner Name <span class="required">*</span></label>
+                            <input type="text" class="form-input" placeholder="Owner full name" value="John Pharma" disabled>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label class="form-label">Email <span class="required">*</span></label>
+                            <input type="email" class="form-input" placeholder="Business email" value="pharmacy@example.com" disabled>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="form-group">
+                            <label class="form-label">Phone <span class="required">*</span></label>
+                            <input type="tel" class="form-input" placeholder="Business phone" value="+91 98765 43210" disabled>
+                        </div>
+
+                        <!-- Business Type -->
+                        <div class="form-group">
+                            <label class="form-label">Business Type <span class="required">*</span></label>
+                            <select class="form-select" disabled>
+                                <option>Retail</option>
+                                <option>Wholesale</option>
+                                <option selected>Retail + Wholesale</option>
+                            </select>
+                        </div>
+
+                        <!-- GST Number -->
+                        <div class="form-group">
+                            <label class="form-label">GST Registration Number <span class="required">*</span></label>
+                            <input type="text" class="form-input" placeholder="27ABCDE1234F1Z5" value="27AABCD1234E1Z9" disabled>
+                        </div>
+
+                        <!-- Address (Full Width) -->
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label class="form-label">Address <span class="required">*</span></label>
+                            <textarea class="form-textarea" placeholder="Business address" disabled>123 Medical Street,
+Pharmacy Lane,
+Mumbai - 400001,
+Maharashtra, India</textarea>
+                        </div>
+
+                        <!-- Drug License Number -->
+                        <div class="form-group">
+                            <label class="form-label">Drug License Number <span class="required">*</span></label>
+                            <input type="text" class="form-input" placeholder="DL/MH/123456789" value="DL/MH/2024/D-456789" disabled>
+                        </div>
+
+                        <!-- License Validity -->
+                        <div class="form-group">
+                            <label class="form-label">License Valid Till <span class="required">*</span></label>
+                            <input type="date" class="form-input" value="2026-12-31" disabled>
+                        </div>
+
+                        <!-- Business Registration Number -->
+                        <div class="form-group">
+                            <label class="form-label">PAN Number <span class="required">*</span></label>
+                            <input type="text" class="form-input" placeholder="ABCDE1234F" value="ABCDE1234F" disabled>
+                        </div>
+
+                        <!-- Status -->
+                        <div class="form-group">
+                            <label class="form-label">Status</label>
+                            <div class="form-check">
+                                <input type="checkbox" id="isActive" class="form-check-input" checked disabled>
+                                <label for="isActive" class="form-check-label">Active Business</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Action Buttons -->
+                <div style="display: flex; gap: var(--spacing-lg); justify-content: flex-end; padding-top: var(--spacing-lg); border-top: 1px solid var(--color-border);" id="actionButtons" style="display: none;">
+                    <button class="btn btn-outline" onclick="toggleEditMode()">Cancel</button>
+                    <button class="btn btn-primary" onclick="saveCompanyInfo()">💾 Save Changes</button>
+                </div>
+            </div>
+
+            <!-- Additional Information Section -->
+            <div class="card" style="max-width: 900px; margin-top: var(--spacing-2xl);">
+                <h3 class="card-title">Banking Information</h3>
+                <div class="card-body">
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Bank Name</label>
+                            <input type="text" class="form-input" placeholder="Bank name" value="ICICI Bank" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Account Number</label>
+                            <input type="text" class="form-input" placeholder="Account number" value="1234567890" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">IFSC Code</label>
+                            <input type="text" class="form-input" placeholder="IFSC code" value="ICIC0000001" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Account Holder Name</label>
+                            <input type="text" class="form-input" placeholder="Account holder" value="Demo Medical Shop" disabled>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function toggleEditMode() {
+            const inputs = document.querySelectorAll('#companyForm input, #companyForm textarea, #companyForm select');
+            const actionButtons = document.getElementById('actionButtons');
+            const isDisabled = inputs[0].disabled;
+            
+            inputs.forEach(input => input.disabled = !isDisabled);
+            actionButtons.style.display = isDisabled ? 'flex' : 'none';
+        }
+
+        function saveCompanyInfo() {
+            // Show success message
+            const alert = document.createElement('div');
+            alert.className = 'alert alert-success alert-toast';
+            alert.innerHTML = `<span class="alert-icon">✓</span><p class="alert-message">Company information saved successfully!</p><button class="alert-close" onclick="this.parentElement.remove();">×</button>`;
+            document.body.appendChild(alert);
+            
+            setTimeout(() => alert.remove(), 5000);
+            toggleEditMode();
+        }
+
+        // Dropdown Toggle
+        document.getElementById('userToggle')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.getElementById('userMenu').classList.toggle('active');
+        });
+
+        document.addEventListener('click', () => {
+            document.getElementById('userMenu')?.classList.remove('active');
+        });
+
+        // Sidebar Toggle
+        document.getElementById('sidebarToggle')?.addEventListener('click', () => {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('mobile-open');
+        });
+
+        // Logout Handler
+        function handleLogout(event) {
+            event.preventDefault();
+            if (confirm('Are you sure you want to logout?')) {
+                fetch('http://localhost:5000/api/auth/logout', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                }).then(response => {
+                    if (response.ok) {
+                        window.location.href = '/homepage';
+                    } else {
+                        alert('Logout failed. Please try again.');
+                    }
+                }).catch(error => {
+                    console.error('Logout error:', error);
+                    alert('Logout error: ' + error.message);
+                });
+            }
+        }
+    </script>
+    <script src="system.js"></script>
+</body>
+</html>

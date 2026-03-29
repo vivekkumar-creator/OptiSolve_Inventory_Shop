@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiSolve - Pharmacy Inventory Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            min-height: calc(100vh - 80px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-logo {
+            font-size: 80px;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero {
+            padding: 14px 32px;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-hero:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .btn-hero.primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-hero.primary:hover {
+            background: transparent;
+            color: white;
+        }
+
+        .features-list {
+            margin-top: 60px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            opacity: 0.9;
+        }
+
+        .feature-item {
+            text-align: left;
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .feature-item h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .feature-item p {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        /* Auth Modal */
+        .auth-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .auth-modal-box {
+            background: white;
+            border-radius: 12px;
+            max-width: 450px;
+            width: 100%;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .auth-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #718096;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-modal-close:hover {
+            color: #1a202c;
+        }
+
+        .auth-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .auth-header h2 {
+            font-size: 24px;
+            color: #1a202c;
+            margin-bottom: 8px;
+        }
+
+        .auth-header p {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        /* Auth Tabs */
+        .auth-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #718096;
+            font-size: 14px;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.3s ease;
+        }
+
+        .auth-tab:hover {
+            color: #667eea;
+        }
+
+        .auth-tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        /* Auth Form */
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .auth-field {
+            margin-bottom: 20px;
+        }
+
+        .auth-field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .auth-field input,
+        .auth-field select {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .auth-field input:focus,
+        .auth-field select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .auth-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .auth-grid .auth-field {
+            margin-bottom: 0;
+        }
+
+        .auth-submit {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+        }
+
+        .auth-submit:hover {
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .auth-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .auth-message {
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .auth-message.error {
+            background: #fed7d7;
+            color: #c53030;
+            border-left: 4px solid #c53030;
+            display: block;
+        }
+
+        .auth-message.success {
+            background: #c6f6d5;
+            color: #22543d;
+            border-left: 4px solid #48bb78;
+            display: block;
+        }
+
+        .auth-help {
+            text-align: center;
+            font-size: 12px;
+            color: #718096;
+            margin-top: 15px;
+        }
+
+        .auth-help strong {
+            color: #2d3748;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero-logo {
+                font-size: 60px;
+            }
+
+            .features-list {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-modal-box {
+                padding: 30px 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 40px 15px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .hero-logo {
+                font-size: 48px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-hero {
+                width: 100%;
+            }
+
+            .auth-modal-box {
+                padding: 25px 20px;
+            }
+
+            .auth-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>💊 OptiSolve</h1>
+                <p class="tagline">Pharmacy Inventory Management</p>
+            </div>
+            <!-- Auth buttons -->
+            <div class="nav-auth" id="navAuthButtons">
+                <button class="btn-nav-login" id="navLoginBtn" type="button">Login</button>
+                <button class="btn-nav-signup" id="navSignupBtn" type="button">Sign Up</button>
+            </div>
+            <!-- User panel (hidden initially) -->
+            <div class="nav-user-panel" id="navUserPanel" style="display:none;">
+                <span class="nav-user-name" id="navUserName"></span>
+                <button class="btn-nav-logout" id="navLogoutBtn" type="button">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-logo">💊</div>
+            <h1>OptiSolve</h1>
+            <p>Professional Pharmacy Inventory & Sales Management System</p>
+            
+            <div class="hero-buttons">
+                <button class="btn-hero primary" id="heroLoginBtn">Login to Account</button>
+                <button class="btn-hero" id="heroSignupBtn">Create New Account</button>
+            </div>
+
+            <div class="features-list">
+                <div class="feature-item">
+                    <div class="feature-icon">📦</div>
+                    <h3>Inventory Management</h3>
+                    <p>Track stock levels and items</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💰</div>
+                    <h3>Sales & Billing</h3>
+                    <p>Create bills with GST</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <h3>Real-time Reports</h3>
+                    <p>Analyze sales data</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🏪</div>
+                    <h3>Multi-Shop</h3>
+                    <p>Manage multiple locations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auth Modal Overlay -->
+    <div id="authModal" class="auth-modal-overlay" style="display:none;">
+        <div class="auth-modal-box">
+            <button class="auth-modal-close" id="authModalClose" type="button">&times;</button>
+            
+            <div class="auth-header">
+                <h2>Welcome to OptiSolve</h2>
+                <p>Manage your pharmacy inventory and sales</p>
+            </div>
+
+            <!-- Auth Tabs -->
+            <div class="auth-tabs">
+                <button id="loginTabBtn" class="auth-tab active" type="button">Login</button>
+                <button id="signupTabBtn" class="auth-tab" type="button">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <div class="auth-message" id="loginError"></div>
+                <div class="auth-message" id="loginSuccess"></div>
+
+                <div class="auth-field">
+                    <label for="loginEmail">Email Address</label>
+                    <input id="loginEmail" type="email" required placeholder="admin@optisol.test">
+                </div>
+
+                <div class="auth-field">
+                    <label for="loginPassword">Password</label>
+                    <input id="loginPassword" type="password" required placeholder="Enter your password">
+                </div>
+
+                <button type="submit" class="auth-submit" id="loginSubmit">Login</button>
+
+                <div class="auth-help">
+                    Demo: <strong>admin@optisol.test</strong> / <strong>admin@123</strong>
+                </div>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signupForm" class="auth-form">
+                <div class="auth-message" id="signupError"></div>
+                <div class="auth-message" id="signupSuccess"></div>
+
+                <div class="auth-field">
+                    <label for="signupName">Full Name</label>
+                    <input id="signupName" type="text" required placeholder="Your full name">
+                </div>
+
+                <div class="auth-field">
+                    <label for="signupEmail">Email Address</label>
+                    <input id="signupEmail" type="email" required placeholder="your.email@example.com">
+                </div>
+
+                <div class="auth-field">
+                    <label for="signupPhone">Phone Number</label>
+                    <input id="signupPhone" type="tel" required placeholder="10-digit phone number">
+                </div>
+
+                <div class="auth-field">
+                    <label for="signupShopName">Your Shop Name</label>
+                    <input id="signupShopName" type="text" required placeholder="e.g., Main Medical Store, Care Pharmacy" autocomplete="off">
+                </div>
+
+                <div style="background: #f0fdf4; border: 1px solid #86efac; border-radius: 6px; padding: 12px; margin: 15px 0; color: #166534; font-size: 13px;">
+                    <strong>👤 You're registering as an Owner</strong><br>
+                    After login, you can invite staff from your profile settings.
+                </div>
+
+                <div class="auth-field">
+                    <label for="signupPassword">Password</label>
+                    <input id="signupPassword" type="password" required placeholder="At least 6 characters">
+                </div>
+
+                <button type="submit" class="auth-submit" id="signupSubmit">Create Account</button>
+
+                <div class="auth-help">
+                    Creating an owner account. Manage staff and billing from settings.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const BASE_URL = window.location.origin;
+
+        // Modal Controls
+        const authModal = document.getElementById('authModal');
+        const authModalClose = document.getElementById('authModalClose');
+        const loginTabBtn = document.getElementById('loginTabBtn');
+        const signupTabBtn = document.getElementById('signupTabBtn');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+
+        // Hero Buttons
+        const heroLoginBtn = document.getElementById('heroLoginBtn');
+        const heroSignupBtn = document.getElementById('heroSignupBtn');
+        const navLoginBtn = document.getElementById('navLoginBtn');
+        const navSignupBtn = document.getElementById('navSignupBtn');
+
+        // Open modal for login
+        [heroLoginBtn, navLoginBtn].forEach(btn => {
+            btn.addEventListener('click', () => {
+                authModal.style.display = 'flex';
+                loginTabBtn.click();
+            });
+        });
+
+        // Open modal for signup
+        [heroSignupBtn, navSignupBtn].forEach(btn => {
+            btn.addEventListener('click', () => {
+                authModal.style.display = 'flex';
+                signupTabBtn.click();
+                loadShops();
+            });
+        });
+
+        // Close modal
+        authModalClose.addEventListener('click', () => {
+            authModal.style.display = 'none';
+        });
+
+        authModal.addEventListener('click', (e) => {
+            if (e.target === authModal) {
+                authModal.style.display = 'none';
+            }
+        });
+
+        // Tab switching
+        loginTabBtn.addEventListener('click', () => {
+            loginForm.classList.add('active');
+            signupForm.classList.remove('active');
+            loginTabBtn.classList.add('active');
+            signupTabBtn.classList.remove('active');
+            clearMessages();
+        });
+
+        signupTabBtn.addEventListener('click', () => {
+            signupForm.classList.add('active');
+            loginForm.classList.remove('active');
+            signupTabBtn.classList.add('active');
+            loginTabBtn.classList.remove('active');
+            clearMessages();
+        });
+
+        // Login
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearMessages();
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const password = document.getElementById('loginPassword').value;
+            const submitBtn = document.getElementById('loginSubmit');
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Logging in...';
+
+            try {
+                const response = await fetch(`${BASE_URL}/api/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    showMessage('loginSuccess', 'Login successful! Redirecting...');
+                    const role = data.user?.role;
+                    setTimeout(() => {
+                        window.location.href = (role === 'owner') ? '/shop-dashboard' : '/system-dashboard';
+                    }, 1000);
+                } else {
+                    showMessage('loginError', data.message || 'Invalid credentials', 'error');
+                }
+            } catch (error) {
+                showMessage('loginError', 'Network error. Please try again.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Login';
+            }
+        });
+
+        // Signup
+        signupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearMessages();
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+            const phone = document.getElementById('signupPhone').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const shop_name = document.getElementById('signupShopName').value.trim();
+            const submitBtn = document.getElementById('signupSubmit');
+
+            if (!name || name.length < 3) {
+                showMessage('signupError', 'Name must be at least 3 characters', 'error');
+                return;
+            }
+            if (!email || !email.includes('@')) {
+                showMessage('signupError', 'Invalid email address', 'error');
+                return;
+            }
+            if (!phone || phone.length < 10) {
+                showMessage('signupError', 'Phone number must be at least 10 digits', 'error');
+                return;
+            }
+            if (!password || password.length < 6) {
+                showMessage('signupError', 'Password must be at least 6 characters', 'error');
+                return;
+            }
+            if (!shop_name || shop_name.length < 2) {
+                showMessage('signupError', 'Please enter a shop name', 'error');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Creating Account...';
+
+            try {
+                const response = await fetch(`${BASE_URL}/api/auth/signup`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ name, email, phone, password, shop_name: shop_name, role: 'owner' })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    showMessage('signupSuccess', 'Account created! Preparing dashboard...');
+                    
+                    // Store user data in localStorage for success page
+                    localStorage.setItem('signupName', name);
+                    localStorage.setItem('signupEmail', email);
+                    localStorage.setItem('signupShop', shop_name);
+                    localStorage.setItem('signupRole', 'Owner');
+                    
+                    // Redirect to success page with user details
+                    setTimeout(() => {
+                        const params = new URLSearchParams({
+                            name: name,
+                            email: email,
+                            shop: shop_name,
+                            role: 'Owner'
+                        });
+                        window.location.href = `/signup-success?${params.toString()}`;
+                    }, 500);
+                } else {
+                    showMessage('signupError', data.message || 'Signup failed', 'error');
+                }
+            } catch (error) {
+                showMessage('signupError', 'Network error. Please try again.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Create Account';
+            }
+        });
+
+        // Utility functions
+        function showMessage(elementId, message, type = 'success') {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = `auth-message ${type}`;
+        }
+
+        function clearMessages() {
+            document.querySelectorAll('.auth-message').forEach(el => {
+                el.textContent = '';
+                el.className = 'auth-message';
+            });
+        }
+
+        // Check if already logged in
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch(`${BASE_URL}/api/auth/me`, {
+                    credentials: 'include'
+                });
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success && data.user) {
+                        window.location.href = (data.user.role === 'owner') ? '/shop-dashboard' : '/system-dashboard';
+                    }
+                }
+            } catch (error) {
+                console.log('Not logged in');
+            }
+        });
+    </script>
+</body>
+</html>
